@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Site público de estudos para CETESB, Coren-SP, Câmara de Sertãozinho e Receita Federal, com lições, exercícios, leitura em voz alta, plano, simulados e conta com progresso salvo na nuvem (Firebase), acompanhando você em qualquer aparelho.">
+<meta name="description" content="Site público de estudos para CETESB, Coren-SP, Câmara de Sertãozinho e Receita Federal, com lições, exercícios, leitura em voz alta, plano, simulados, conta com progresso salvo na nuvem (Firebase) e aba para pedir uma nova trilha de concurso.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5563'/%3E%3Cpath d='M18 14h22a8 8 0 0 1 8 8v28H26a8 8 0 0 0-8 8z' fill='%23fff'/%3E%3Cpath d='M18 14v36a8 8 0 0 1 8-8h22' fill='none' stroke='%23f2a541' stroke-width='5'/%3E%3C/svg%3E">
 <title>Estudos Concursos — CETESB, Coren-SP, Sertãozinho e Receita Federal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +74,7 @@ h3{font-size:1.12rem;margin:.2em 0 .4em}
 .stat{font-size:2rem;font-weight:900;letter-spacing:-.04em;line-height:1}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 14px}
 .section-head p{margin:0;color:var(--muted)}
-.nav{position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:6px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.nav{position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:6px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .nav button{border:0;background:transparent;color:var(--muted);border-radius:16px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;font-weight:800;padding:4px 2px}
 .nav button.active{background:var(--brand);color:#fff}
 .nav .icon{width:21px;height:21px}
@@ -87,7 +87,22 @@ h3{font-size:1.12rem;margin:.2em 0 .4em}
 .field{margin:14px 0}
 .field label{display:block;font-weight:800;margin-bottom:6px}
 .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);padding:12px 14px}
-.field input:focus,.field select:focus{border-color:var(--brand);outline:3px solid color-mix(in srgb,var(--brand) 22%,transparent)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);outline:3px solid color-mix(in srgb,var(--brand) 22%,transparent)}
+.field textarea{resize:vertical;min-height:110px}
+.field .hint{display:block;color:var(--muted);font-weight:600;font-size:.86rem;margin-top:5px}
+.request-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:18px;align-items:start}
+.request-steps{margin:0;padding-left:22px;display:grid;gap:12px}
+.request-item h3{margin-bottom:2px}
+.choice-grid{display:grid;gap:10px;margin:10px 0 4px}
+.choice-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:15px;padding:14px 16px;background:var(--surface2);cursor:pointer}
+.choice-card input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:none}
+.choice-card strong{display:block;color:var(--ink)}
+.choice-card span{color:var(--muted);font-size:.92rem}
+.choice-card:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 25%,transparent)}
+.choice-card:has(input:checked) span{color:var(--ink)}
+fieldset.field{border:0;padding:0;margin-left:0;margin-right:0}
+fieldset.field legend{font-weight:800;padding:0;margin-bottom:2px}
+@media(max-width:900px){.request-layout{grid-template-columns:1fr}}
 .notice{border-radius:15px;padding:14px 16px;background:var(--warn-bg);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
 .notice strong{color:var(--warn)}
 .error{background:var(--bad-bg);color:var(--bad);border-radius:13px;padding:12px 14px;font-weight:700;margin:12px 0}
@@ -160,7 +175,7 @@ th{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.
 .hidden{display:none!important}
 @media(min-width:900px){
   .user-chip{display:flex}
-  .nav{left:50%;right:auto;transform:translateX(-50%);width:min(760px,calc(100% - 32px))}
+  .nav{left:50%;right:auto;transform:translateX(-50%);width:min(880px,calc(100% - 32px))}
   .hero{grid-template-columns:1.25fr .75fr}
 }
 @media(max-width:900px){
@@ -6171,6 +6186,21 @@ let syncStatus = "";
 let saveTimer = null;
 let pendingSave = false;
 let pendingRegisterName = "";
+let returnAfterAuth = "";
+let studyRequestDraft = {concurso:"",tipoPedido:"geral",cargo:"",cidadeUf:"",banca:"",editalUrl:"",dataProva:"",observacoes:""};
+let studyRequests = null;
+let studyRequestsUid = null;
+let studyRequestsLoading = false;
+let studyRequestsError = "";
+let studyRequestError = "";
+let studyRequestSuccess = "";
+let studyRequestBusy = false;
+let adminRequests = null;
+let adminRequestsKey = null;
+let adminRequestsLoading = false;
+let adminRequestsError = "";
+let adminMessage = "";
+let adminSavingId = "";
 
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function normalizeEmail(v){return String(v||"").trim().toLowerCase();}
@@ -6206,6 +6236,7 @@ function icon(name){
     download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
     upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
     alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
     chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>'
   };
   return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.book)+'</svg>';
@@ -6316,16 +6347,19 @@ async function handleAuthState(user){
   if(!user){
     if(guestMode)return;
     currentUser=null;progress=null;cloudReady=false;pendingSave=false;syncStatus="";
+    studyRequests=null;studyRequestsUid=null;studyRequestsError="";
     render();
     return;
   }
   guestMode=false;
   const name=pendingRegisterName||user.displayName||(user.email?user.email.split("@")[0]:"estudante");
   currentUser={uid:user.uid,name:name,email:normalizeEmail(user.email)};
+  if(studyRequestsUid!==user.uid){studyRequests=null;studyRequestsUid=null;studyRequestsError="";}
   progress=normalizeProgress(legacyProgress(currentUser.email));
   cloudReady=false;
   syncStatus="Carregando…";
-  if(!location.hash||location.hash==="#/entrar")location.hash="#/inicio";
+  if(returnAfterAuth){const dest=returnAfterAuth;returnAfterAuth="";location.hash=dest;}
+  else if(!location.hash||location.hash==="#/entrar")location.hash="#/inicio";
   render();
   try{
     await loadCloudProgress();
@@ -6390,6 +6424,9 @@ function enterGuest(){
 }
 async function logout(switchAccount){
   stopSpeech();stopSimTimer();
+  studyRequestDraft={concurso:"",tipoPedido:"geral",cargo:"",cidadeUf:"",banca:"",editalUrl:"",dataProva:"",observacoes:""};
+  studyRequests=null;studyRequestsUid=null;studyRequestsError="";studyRequestError="";studyRequestSuccess="";returnAfterAuth="";
+  adminRequests=null;adminRequestsKey=null;adminRequestsError="";adminMessage="";adminSavingId="";
   authMode="login";authError="";
   authMessage=switchAccount?"Entre com outra conta. Seu progresso continua salvo na nuvem, na sua conta.":"Você saiu. Seu progresso continua salvo na nuvem e volta quando você entrar, em qualquer aparelho.";
   if(guestMode||!auth||!auth.currentUser){
@@ -6514,10 +6551,11 @@ function renderNav(active){
   if(!currentUser){nav.className="nav hidden";nav.innerHTML="";return;}
   const items=[
     ["inicio","Início","home","#/inicio"],["concursos","Concursos","book","#/concursos"],["plano","Plano","calendar","#/plano"],
-    ["simulado","Simulado","target","#/simulado"],["desempenho","Desempenho","chart","#/desempenho"],["revisao","Erros","refresh","#/revisao"]
+    ["simulado","Simulado","target","#/simulado"],["desempenho","Desempenho","chart","#/desempenho"],["revisao","Erros","refresh","#/revisao"],
+    ["pedir","Pedir","send","#/pedir"]
   ];
   nav.className="nav";
-  nav.innerHTML=items.map(i=>'<button type="button" data-go="'+i[3]+'" class="'+(active===i[0]?"active":"")+'" aria-current="'+(active===i[0]?"page":"false")+'">'+icon(i[2])+'<span>'+i[1]+'</span></button>').join("");
+  nav.innerHTML=items.map(i=>'<button type="button" data-go="'+i[3]+'" class="'+(active===i[0]?"active":"")+'" aria-current="'+(active===i[0]?"page":"false")+'" '+(i[0]==="pedir"?'aria-label="Pedir um concurso" title="Pedir um concurso"':"")+'>'+icon(i[2])+'<span>'+i[1]+'</span></button>').join("");
   $$("[data-go]",nav).forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 }
 function pageShell(active,html){
@@ -6554,6 +6592,7 @@ function bindConcursoButtons(root=document){
   $$("[data-open-concurso]",root).forEach(b=>b.addEventListener("click",()=>go("#/concurso/"+b.dataset.openConcurso)));
   $$("[data-open-simulado]",root).forEach(b=>b.addEventListener("click",()=>go("#/simulado/"+b.dataset.openSimulado)));
   $$("[data-open-lesson]",root).forEach(b=>b.addEventListener("click",()=>go("#/licao/"+b.dataset.openLesson)));
+  $$("[data-go-pedir]",root).forEach(b=>b.addEventListener("click",()=>go("#/pedir")));
 }
 function lessonRow(lesson,index){
   const done=!!progress.completed[lesson.id];
@@ -6578,7 +6617,8 @@ function renderAuth(){
       '<div class="card"><div class="stat">'+BANCO.length+'</div><p class="muted" style="margin-bottom:0">exercícios originais com correção explicada</p></div>'+
       '<div class="card"><h3>'+icon("volume")+' Ouvir a lição</h3><p class="muted" style="margin-bottom:0">Leitura em voz alta em português, com pausa, velocidade e avanço por trechos.</p></div>'+
       '<div class="card"><h3>'+icon("target")+' Simulados e erros</h3><p class="muted" style="margin-bottom:0">Provas cronometradas, painel de desempenho e revisão do que você errou.</p></div>'+
-    '</div><p class="notice" style="margin-top:18px"><strong>Atenção ao dia 21/03/2027:</strong> Receita Federal e Câmara de Sertãozinho caem no mesmo dia. As duas trilhas estão completas aqui para você estudar e decidir com o desempenho na mão.</p></section>'+
+    '</div><p class="notice" style="margin-top:18px"><strong>Atenção ao dia 21/03/2027:</strong> Receita Federal e Câmara de Sertãozinho caem no mesmo dia. As duas trilhas estão completas aqui para você estudar e decidir com o desempenho na mão.</p>'+
+    '<p class="muted" style="margin-top:14px"><strong>Quer outro concurso?</strong> Depois de entrar, use a aba <strong>Pedir</strong> para solicitar uma nova trilha — nem precisa já saber o cargo: dá para pedir a visão geral e decidir depois.</p></section>'+
     '<section class="card auth-card" aria-labelledby="authTitle"><div class="tabs" role="tablist" aria-label="Entrar ou criar conta">'+
       '<button type="button" role="tab" aria-selected="'+(!isRegister)+'" class="'+(!isRegister?"active":"")+'" data-auth-mode="login">Entrar</button>'+
       '<button type="button" role="tab" aria-selected="'+isRegister+'" class="'+(isRegister?"active":"")+'" data-auth-mode="register">Criar conta</button></div>'+
@@ -6682,6 +6722,7 @@ function renderHome(){
       '<div class="card"><div class="stat">'+s.wrong+'</div><p class="muted">erros para revisar</p></div></section>'+
     '<div class="section-head"><div><h2>Suas quatro trilhas</h2><p>Cada concurso tem matérias comuns e específicos do edital.</p></div><button class="btn" data-go-plan type="button">Ver plano semanal</button></div>'+
     '<section class="grid two">'+CONCURSOS.map(concursoCard).join("")+'</section>'+
+    '<section class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:min(320px,100%)"><h2 style="font-size:1.35rem;margin-top:0">Não achou o seu concurso?</h2><p class="muted" style="margin-bottom:0">Peça uma nova trilha. Vamos verificar a possibilidade de adicionar conforme o edital vigente e provas anteriores.</p></div><button class="btn accent" type="button" data-go-pedir>'+icon("send")+' Pedir um concurso</button></section>'+
     '<p class="notice" style="margin-top:18px"><strong>Conflito de agenda:</strong> Receita Federal e Câmara de Sertãozinho são no mesmo dia, 21/03/2027. Estude as duas trilhas, compare simulados e escolha a prova com dados — não no impulso.</p>'+
     '<footer class="footer">Conteúdo de estudo original, organizado a partir dos editais oficiais. Confira sempre datas, locais e retificações nas páginas das bancas. <a href="#/fontes">Ver fontes oficiais</a>.</footer>');
   bindConcursoButtons();
@@ -6700,7 +6741,8 @@ function renderHome(){
 }
 function renderConcursos(){
   pageShell("concursos",'<p class="eyebrow">Trilhas por edital</p><h1>Escolha o concurso</h1><p class="lead">Português e Matemática servem para várias provas. Informática pesa em CETESB e Coren-SP. Na Receita, entram Inglês, Fluência em Dados, Contabilidade, Tributário, Previdenciário e Aduaneira. Em Sertãozinho, não há Informática separada para Escriturário.</p>'+
-    '<section class="grid two" style="margin-top:22px">'+CONCURSOS.map(concursoCard).join("")+'</section>');
+    '<section class="grid two" style="margin-top:22px">'+CONCURSOS.map(concursoCard).join("")+'</section>'+
+    '<section class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:min(320px,100%)"><h2 style="font-size:1.35rem;margin-top:0">Quer estudar para outro concurso?</h2><p class="muted" style="margin-bottom:0">Conte qual é o órgão e o cargo. Vamos verificar a possibilidade de montar a trilha a partir do edital vigente e de provas anteriores.</p></div><button class="btn accent" type="button" data-go-pedir>'+icon("send")+' Pedir um concurso</button></section>');
   bindConcursoButtons();
 }
 function renderConcurso(id){
@@ -6942,6 +6984,393 @@ function renderSources(){
     '<section class="card" style="margin-top:16px"><h2 style="font-size:1.35rem">Como usar bem</h2><ul><li>Estude pela trilha do concurso e marque a lição só depois de responder aos exercícios.</li><li>Use “Ouvir a lição” para revisar sem olhar a tela; pause e explique o trecho com suas palavras.</li><li>Faça simulado cronometrado e corrija questão por questão.</li><li>Seu progresso fica salvo na nuvem: entre com a mesma conta em outro aparelho e continue de onde parou. Em Desempenho você também pode baixar um backup.</li><li>Antes da prova, confirme data, local, documento e material permitido na fonte oficial.</li></ul></section>');
 }
 
+/* ---------- pedir um concurso (pedido de estudo) ---------- */
+/* Os pedidos vão para a coleção studyRequests do Firestore. As regras já
+   permitem: cada pessoa logada cria e lê só os próprios pedidos; a conta
+   administradora taypietro4@gmail.com lê todos e atualiza o status.
+   A área de administração abaixo só é montada para essa conta — para qualquer
+   outra, ela nem entra na página. */
+const TIPO_PEDIDO_LABELS={
+  cargoEspecifico:"Um cargo específico",
+  geral:"Ainda não sei / visão geral",
+  todasAsVagas:"Todas as vagas do edital"
+};
+function tipoPedidoLabel(tipo,cargo){
+  if(tipo==="cargoEspecifico")return "Cargo específico"+(cargo?": "+cargo:"");
+  if(tipo==="todasAsVagas")return "Todas as vagas do edital";
+  if(tipo==="geral")return "Visão geral — matérias comuns, cargo a decidir depois";
+  return cargo?("Cargo: "+cargo):"Visão geral — matérias comuns, cargo a decidir depois";
+}
+function captureStudyRequestDraft(){
+  const get=id=>{const el=document.getElementById(id);return el?el.value:undefined;};
+  const checked=document.querySelector('input[name="tipoPedido"]:checked');
+  const fields={concurso:"srConcurso",cargo:"srCargo",cidadeUf:"srCidadeUf",banca:"srBanca",editalUrl:"srEditalUrl",dataProva:"srDataProva",observacoes:"srObservacoes"};
+  Object.entries(fields).forEach(([key,id])=>{const v=get(id);if(v!==undefined)studyRequestDraft[key]=v;});
+  if(checked)studyRequestDraft.tipoPedido=checked.value;
+  return studyRequestDraft;
+}
+function goToAuthForRequest(mode){
+  captureStudyRequestDraft();
+  returnAfterAuth="#/pedir";
+  guestMode=false;currentUser=null;progress=null;syncStatus="";
+  authMode=mode;authError="";
+  authMessage="Entre ou crie sua conta para enviar o pedido. O que você já preencheu continua guardado aqui e volta com você para a aba Pedir.";
+  location.hash="#/entrar";render();
+}
+function studyRequestStatusLabel(status){
+  const labels={
+    novo:"Novo — aguardando verificação",
+    "em-analise":"Em análise",
+    analisando:"Em análise",
+    aprovado:"Aprovado — trilha a caminho",
+    adicionado:"Trilha adicionada ao site",
+    concluido:"Trilha adicionada ao site",
+    recusado:"Não foi possível por enquanto",
+    inviavel:"Não foi possível por enquanto"
+  };
+  return labels[String(status||"novo").toLowerCase()]||String(status||"novo");
+}
+function studyRequestStatusClass(status){
+  const s=String(status||"novo").toLowerCase();
+  if(["adicionado","concluido","aprovado"].includes(s))return "good";
+  if(["recusado","inviavel"].includes(s))return "bad";
+  return "warn";
+}
+function studyRequestTime(createdAt){
+  if(!createdAt)return 0;
+  if(typeof createdAt.toDate==="function")return createdAt.toDate().getTime();
+  if(typeof createdAt.seconds==="number")return createdAt.seconds*1000;
+  const t=new Date(createdAt).getTime();
+  return Number.isNaN(t)?0:t;
+}
+function studyRequestDateLabel(createdAt){
+  const t=studyRequestTime(createdAt);
+  return t?fmtDateTime(t):"agora há pouco";
+}
+function examDateLabel(iso){
+  const parts=String(iso||"").split("-");
+  return parts.length===3?(parts[2]+"/"+parts[1]+"/"+parts[0]):String(iso||"");
+}
+async function loadStudyRequests(force){
+  if(!currentUser||!currentUser.uid||guestMode||studyRequestsLoading)return;
+  if(!force&&studyRequestsUid===currentUser.uid)return;
+  const uid=currentUser.uid;
+  studyRequestsUid=uid;
+  studyRequestsLoading=true;
+  studyRequestsError="";
+  if(!db){
+    studyRequestsLoading=false;
+    studyRequestsError="Não consegui conectar ao banco de dados agora. Confira sua internet e toque em tentar de novo.";
+    return;
+  }
+  try{
+    /* Sem orderBy de propósito: assim não precisa criar índice composto no
+       Firestore. A ordenação por data é feita aqui, no navegador. */
+    const snap=await db.collection("studyRequests").where("uid","==",uid).get();
+    if(!currentUser||currentUser.uid!==uid)return;
+    studyRequests=snap.docs.map(doc=>Object.assign({id:doc.id},doc.data()))
+      .sort((a,b)=>studyRequestTime(b.createdAt)-studyRequestTime(a.createdAt));
+  }catch(e){
+    if(!currentUser||currentUser.uid!==uid)return;
+    studyRequestsError="Não consegui carregar seus pedidos agora. Confira sua internet e toque em tentar de novo.";
+  }
+  studyRequestsLoading=false;
+  if(route().name==="pedir"){
+    const y=window.scrollY;
+    renderStudyRequest();
+    window.scrollTo({top:y});
+  }
+}
+async function handleStudyRequestSubmit(event){
+  event.preventDefault();
+  if(studyRequestBusy)return;
+  captureStudyRequestDraft();
+  studyRequestError="";studyRequestSuccess="";
+  const concurso=studyRequestDraft.concurso.trim().slice(0,160);
+  const tipoPedido=["cargoEspecifico","geral","todasAsVagas"].includes(studyRequestDraft.tipoPedido)?studyRequestDraft.tipoPedido:"geral";
+  const cargo=tipoPedido==="cargoEspecifico"?studyRequestDraft.cargo.trim().slice(0,160):"";
+  const editalUrl=studyRequestDraft.editalUrl.trim().slice(0,500);
+  if(!concurso){
+    studyRequestError="Conte qual é o concurso ou órgão — é o único campo obrigatório para a gente saber o que verificar.";
+    renderStudyRequest();
+    const el=$("#srConcurso");if(el)el.focus();
+    return;
+  }
+  if(tipoPedido==="cargoEspecifico"&&!cargo){
+    studyRequestError="Você escolheu “Um cargo específico”, então escreva o cargo — ou troque para “Ainda não sei / visão geral” e decida depois, sem problema.";
+    renderStudyRequest();
+    const el=$("#srCargo");if(el)el.focus();
+    return;
+  }
+  if(editalUrl){
+    let valid=false;
+    try{const u=new URL(editalUrl);valid=(u.protocol==="https:"||u.protocol==="http:");}catch(e){valid=false;}
+    if(!valid){
+      studyRequestError="O link do edital parece incompleto. Cole o endereço inteiro, começando com https:// — ou deixe o campo vazio, que a gente procura o edital.";
+      renderStudyRequest();
+      const el=$("#srEditalUrl");if(el)el.focus();
+      return;
+    }
+  }
+  if(!currentUser||!currentUser.uid||guestMode){
+    studyRequestError="Falta só entrar na sua conta para enviar. O que você preencheu fica guardado nesta tela: toque em Entrar ou Criar conta, faça login e você volta direto para cá, com tudo preenchido.";
+    renderStudyRequest();
+    const el=$("#srAuthLogin");if(el)el.focus();
+    return;
+  }
+  if(!db||firebaseUnavailable){
+    studyRequestError="Não consegui conectar ao serviço agora. Confira sua internet e toque em “Tentar enviar de novo” — seu pedido continua preenchido aqui.";
+    renderStudyRequest();
+    return;
+  }
+  studyRequestBusy=true;
+  renderStudyRequest();
+  const payload={
+    uid:currentUser.uid,
+    nome:currentUser.name,
+    email:currentUser.email,
+    concurso:concurso,
+    tipoPedido:tipoPedido,
+    cargo:cargo,
+    cidadeUf:studyRequestDraft.cidadeUf.trim().slice(0,120),
+    banca:studyRequestDraft.banca.trim().slice(0,120),
+    editalUrl:editalUrl,
+    dataProva:studyRequestDraft.dataProva||"",
+    observacoes:studyRequestDraft.observacoes.trim().slice(0,2000),
+    status:"novo",
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+  try{
+    const ref=await db.collection("studyRequests").add(payload);
+    studyRequestBusy=false;
+    studyRequestSuccess="Pedido recebido, "+firstName(currentUser.name)+"! Você pediu: "+concurso+" — "+tipoPedidoLabel(tipoPedido,cargo)+". Vamos verificar a possibilidade de adicionar essa trilha conforme o edital vigente e provas anteriores. Isso não é garantia de inclusão nem prazo fechado: se a trilha entrar, ela aparece aqui no site e o status do seu pedido muda nesta aba, em “Meus pedidos”.";
+    studyRequestDraft={concurso:"",tipoPedido:"geral",cargo:"",cidadeUf:"",banca:"",editalUrl:"",dataProva:"",observacoes:""};
+    if(Array.isArray(studyRequests)){
+      studyRequests=[Object.assign({},payload,{id:ref.id,createdAt:Date.now()})].concat(studyRequests);
+    }
+    renderStudyRequest();
+    toast("Pedido de concurso enviado.");
+    loadStudyRequests(true);
+    if(isStudyRequestAdmin())loadAdminRequests(true);
+  }catch(e){
+    studyRequestBusy=false;
+    studyRequestError=(e&&e.code==="permission-denied")
+      ?"O banco de dados ainda não liberou o envio de pedidos para as contas do site. Seu pedido continua preenchido aqui — tente de novo mais tarde ou avise quem administra o site."
+      :"Não consegui enviar seu pedido agora. Confira sua internet e toque em “Tentar enviar de novo” — o que você preencheu continua aqui, nada se perdeu.";
+    renderStudyRequest();
+  }
+}
+function studyRequestItem(req){
+  const meta=[];
+  if(req.cidadeUf)meta.push("Cidade/UF: "+req.cidadeUf);
+  if(req.banca)meta.push("Banca: "+req.banca);
+  if(req.dataProva)meta.push("Prova prevista: "+examDateLabel(req.dataProva));
+  const link=(req.editalUrl&&/^https?:\/\//i.test(req.editalUrl))
+    ?'<p style="margin:8px 0 0"><a href="'+esc(req.editalUrl)+'" target="_blank" rel="noopener noreferrer">Link do edital que você enviou</a></p>':"";
+  return '<article class="card request-item"><div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap"><div><h3>'+esc(req.concurso||"Concurso sem nome")+'</h3><p class="muted" style="margin:0">'+esc(tipoPedidoLabel(req.tipoPedido,req.cargo))+'</p></div>'+
+    '<span class="pill '+studyRequestStatusClass(req.status)+'">'+esc(studyRequestStatusLabel(req.status))+'</span></div>'+
+    (meta.length?'<p class="small muted" style="margin:10px 0 0">'+esc(meta.join(" · "))+'</p>':"")+
+    (req.observacoes?'<p style="margin:10px 0 0">'+esc(req.observacoes)+'</p>':"")+link+
+    '<p class="tiny muted" style="margin:12px 0 0">Enviado em '+esc(studyRequestDateLabel(req.createdAt))+'</p></article>';
+}
+const STUDY_REQUEST_ADMIN_EMAIL="taypietro4@gmail.com";
+const ADMIN_STATUS_OPTIONS=[
+  ["novo","Novo"],
+  ["em-analise","Em análise"],
+  ["aprovado","Aprovado"],
+  ["adicionado","Adicionado"],
+  ["recusado","Recusado"]
+];
+function isStudyRequestAdmin(){
+  return !!(currentUser&&currentUser.uid&&!guestMode&&normalizeEmail(currentUser.email)===STUDY_REQUEST_ADMIN_EMAIL);
+}
+function normalizedRequestStatus(status){
+  const s=String(status||"novo").toLowerCase();
+  if(s==="analisando"||s==="em análise")return "em-analise";
+  if(s==="concluido"||s==="concluído")return "adicionado";
+  if(s==="inviavel"||s==="inviável")return "recusado";
+  return ADMIN_STATUS_OPTIONS.some(o=>o[0]===s)?s:"novo";
+}
+async function loadAdminRequests(force){
+  if(!isStudyRequestAdmin()||adminRequestsLoading)return;
+  const key=currentUser.uid;
+  if(!force&&adminRequestsKey===key)return;
+  adminRequestsKey=key;
+  adminRequestsLoading=true;
+  adminRequestsError="";
+  if(!db){
+    adminRequestsLoading=false;
+    adminRequestsError="Não consegui conectar ao banco de dados agora. Confira sua internet e toque em atualizar.";
+    return;
+  }
+  try{
+    const snap=await db.collection("studyRequests").get();
+    if(!isStudyRequestAdmin()||currentUser.uid!==key)return;
+    adminRequests=snap.docs.map(doc=>Object.assign({id:doc.id},doc.data()))
+      .sort((a,b)=>studyRequestTime(b.createdAt)-studyRequestTime(a.createdAt));
+  }catch(e){
+    if(!isStudyRequestAdmin()||currentUser.uid!==key)return;
+    adminRequestsError="Não consegui carregar os pedidos recebidos agora. Confira sua internet e toque em atualizar.";
+  }
+  adminRequestsLoading=false;
+  if(route().name==="pedir"||route().name==="admin"){
+    const y=window.scrollY;
+    renderStudyRequest();
+    window.scrollTo({top:y});
+  }
+}
+async function handleAdminStatusChange(event){
+  const select=event.currentTarget;
+  const id=select.dataset.adminStatus;
+  const status=select.value;
+  const req=(adminRequests||[]).find(r=>r.id===id);
+  if(!req||!isStudyRequestAdmin()||adminSavingId)return;
+  const previous=req.status;
+  adminSavingId=id;adminMessage="";adminRequestsError="";
+  select.disabled=true;
+  try{
+    await db.collection("studyRequests").doc(id).update({status:status});
+    req.status=status;
+    if(Array.isArray(studyRequests)){
+      const own=studyRequests.find(r=>r.id===id);
+      if(own)own.status=status;
+    }
+    adminMessage="Status de “"+(req.concurso||"pedido")+"” atualizado para "+studyRequestStatusLabel(status)+".";
+  }catch(e){
+    req.status=previous;
+    adminRequestsError="Não consegui salvar o novo status agora. Confira sua internet e tente de novo.";
+  }
+  adminSavingId="";
+  const y=window.scrollY;
+  renderStudyRequest();
+  window.scrollTo({top:y});
+}
+function adminRequestItem(req){
+  const status=normalizedRequestStatus(req.status);
+  const rows=[
+    ["Nome",req.nome||"—"],
+    ["E-mail",req.email||"—"],
+    ["Tipo de pedido",tipoPedidoLabel(req.tipoPedido,req.cargo)],
+    ["Cidade/UF",req.cidadeUf||"—"],
+    ["Banca",req.banca||"—"],
+    ["Data prevista da prova",req.dataProva?examDateLabel(req.dataProva):"—"],
+    ["Pedido enviado em",studyRequestDateLabel(req.createdAt)]
+  ];
+  const link=(req.editalUrl&&/^https?:\/\//i.test(req.editalUrl))
+    ?'<a href="'+esc(req.editalUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(req.editalUrl)+'</a>'
+    :esc(req.editalUrl||"—");
+  return '<article class="card request-item"><div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap"><div><h3>'+esc(req.concurso||"Concurso sem nome")+'</h3><p class="muted" style="margin:0">'+esc(req.nome||"")+(req.email?' · <a href="mailto:'+esc(req.email)+'">'+esc(req.email)+'</a>':"")+'</p></div>'+
+    '<span class="pill '+studyRequestStatusClass(status)+'">'+esc(studyRequestStatusLabel(status))+'</span></div>'+
+    '<div class="meta-list">'+rows.map(r=>'<div class="meta"><strong style="min-width:170px">'+esc(r[0])+'</strong><span class="grow">'+esc(r[1])+'</span></div>').join("")+
+    '<div class="meta"><strong style="min-width:170px">Link do edital</strong><span class="grow" style="overflow-wrap:anywhere">'+link+'</span></div>'+
+    '<div class="meta"><strong style="min-width:170px">Observações</strong><span class="grow">'+esc(req.observacoes||"—")+'</span></div></div>'+
+    '<div class="field" style="margin-bottom:0"><label for="adminStatus-'+esc(req.id)+'">Mudar status deste pedido</label>'+
+    '<select id="adminStatus-'+esc(req.id)+'" data-admin-status="'+esc(req.id)+'" '+(adminSavingId?"disabled":"")+'>'+
+    ADMIN_STATUS_OPTIONS.map(o=>'<option value="'+o[0]+'" '+(status===o[0]?"selected":"")+'>'+o[1]+'</option>').join("")+
+    '</select><span class="hint">'+(adminSavingId===req.id?"Salvando…":"Ao trocar, o novo status é salvo na hora e a pessoa vê a mudança em “Meus pedidos”.")+'</span></div></article>';
+}
+function adminRequestsSection(){
+  if(!isStudyRequestAdmin())return "";
+  let body="";
+  if(adminRequestsLoading&&!adminRequests){
+    body='<p class="muted" aria-busy="true">Carregando todos os pedidos recebidos…</p>';
+  }else if(adminRequests&&adminRequests.length){
+    const counts=ADMIN_STATUS_OPTIONS.map(o=>{
+      const n=adminRequests.filter(r=>normalizedRequestStatus(r.status)===o[0]).length;
+      return '<span class="pill">'+o[1]+': '+n+'</span>';
+    }).join(" ");
+    body='<p style="display:flex;gap:6px;flex-wrap:wrap">'+counts+'</p><section class="grid" style="margin-top:14px">'+adminRequests.map(adminRequestItem).join("")+'</section>';
+  }else if(adminRequestsError){
+    body="";
+  }else{
+    body='<p class="muted">Nenhum pedido recebido ainda. Quando alguém enviar pela aba Pedir, aparece aqui.</p>';
+  }
+  return '<div class="section-head"><div><h2>Administração — pedidos recebidos</h2><p>Todos os pedidos de estudo, mais recentes primeiro. Só a sua conta vê esta área.</p></div>'+
+    '<button class="btn" type="button" id="refreshAdminRequests" '+(adminRequestsLoading?"disabled":"")+'>'+icon("refresh")+' '+(adminRequestsLoading?"Atualizando…":"Atualizar lista")+'</button></div>'+
+    (adminMessage?'<div class="success" role="status">'+esc(adminMessage)+'</div>':"")+
+    (adminRequestsError?'<div class="error" role="alert">'+esc(adminRequestsError)+'</div>':"")+body;
+}
+function renderStudyRequest(){
+  const loggedIn=!!(currentUser&&currentUser.uid&&!guestMode);
+  if(loggedIn)loadStudyRequests(false);
+  if(isStudyRequestAdmin())loadAdminRequests(false);
+  const d=studyRequestDraft;
+  const tipo=["cargoEspecifico","geral","todasAsVagas"].includes(d.tipoPedido)?d.tipoPedido:"geral";
+  const choice=(value,title,desc)=>'<label class="choice-card"><input type="radio" name="tipoPedido" value="'+value+'" aria-label="'+esc(title)+'" '+(tipo===value?"checked":"")+'><span><strong>'+title+'</strong><span>'+desc+'</span></span></label>';
+  let myRequests="";
+  if(!loggedIn){
+    myRequests='<section class="card" style="margin-top:18px"><h2 style="font-size:1.35rem;margin-top:0">Meus pedidos</h2><p class="muted">Entre na sua conta para enviar um pedido e acompanhar aqui o status dele. Você pode preencher o formulário agora: ao entrar, volta para esta aba com tudo preenchido.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-request-auth="login">Entrar</button><button class="btn" type="button" data-request-auth="register">Criar conta</button></div></section>';
+  }else if(studyRequestsLoading&&!studyRequests){
+    myRequests='<section class="card" style="margin-top:18px" aria-busy="true"><h2 style="font-size:1.35rem;margin-top:0">Meus pedidos</h2><p class="muted">Carregando seus pedidos…</p></section>';
+  }else if(studyRequests&&studyRequests.length){
+    myRequests='<div class="section-head"><div><h2>Meus pedidos</h2><p>Pedidos enviados pela sua conta, do mais recente para o mais antigo.</p></div></div>'+(studyRequestsError?'<div class="error" role="alert">'+esc(studyRequestsError)+'</div>':"")+'<section class="grid two">'+studyRequests.map(studyRequestItem).join("")+'</section>';
+  }else if(studyRequestsError){
+    myRequests='<section class="card" style="margin-top:18px"><h2 style="font-size:1.35rem;margin-top:0">Meus pedidos</h2><div class="error" role="alert">'+esc(studyRequestsError)+'</div><button class="btn" type="button" id="retryLoadRequests">Tentar carregar de novo</button></section>';
+  }else{
+    myRequests='<section class="card" style="margin-top:18px"><h2 style="font-size:1.35rem;margin-top:0">Meus pedidos</h2><p class="muted" style="margin-bottom:0">Você ainda não pediu nenhum concurso. Quando enviar, o pedido aparece aqui com o status da verificação.</p></section>';
+  }
+  pageShell("pedir",
+    '<p class="eyebrow">Pedido de estudo</p><h1>Pedir um concurso</h1>'+
+    '<p class="lead">Quer estudar para um concurso que ainda não está no site? Conte qual é. Vamos verificar a possibilidade de adicionar a trilha conforme o edital vigente e provas anteriores — começando pelas matérias comuns e depois focando no cargo, se você ainda estiver decidindo.</p>'+
+    '<div class="request-layout" style="margin-top:22px">'+
+    '<section class="card" aria-labelledby="requestFormTitle"><h2 id="requestFormTitle" style="font-size:1.4rem;margin-top:0">Qual concurso você quer?</h2>'+
+    (loggedIn
+      ?'<p class="small muted">Pedido em nome de <strong>'+esc(currentUser.name)+'</strong> · '+esc(currentUser.email)+' — usamos os dados da sua conta, não precisa digitar de novo.</p>'
+      :'<div class="notice"><strong>Você pode preencher agora, sem conta.</strong> Para enviar, é só entrar ou criar conta: você volta para esta aba com tudo preenchido, sem perder nada.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary small" type="button" id="srAuthLogin" data-request-auth="login">Entrar</button><button class="btn small" type="button" data-request-auth="register">Criar conta</button></div></div>')+
+    (studyRequestSuccess?'<div class="success" role="status" style="margin-top:14px">'+esc(studyRequestSuccess)+'</div>':"")+
+    (studyRequestError?'<div class="error" role="alert" style="margin-top:14px">'+esc(studyRequestError)+'</div>':"")+
+    '<form id="studyRequestForm" novalidate>'+
+    '<div class="field"><label for="srConcurso">Concurso ou órgão *</label><input id="srConcurso" name="concurso" autocomplete="organization" maxlength="160" placeholder="Ex.: Prefeitura de Ribeirão Preto, Banco do Brasil, TJ-SP…" value="'+esc(d.concurso)+'" required aria-required="true"><span class="hint">O único campo obrigatório. Se souber o nome do edital, melhor ainda.</span></div>'+
+    '<fieldset class="field"><legend>Você já sabe o cargo?</legend><p class="small muted" style="margin:2px 0 0">Não precisa decidir agora. Dá para pedir a visão geral, começar pelas matérias comuns do concurso e escolher o cargo depois.</p><div class="choice-grid" role="radiogroup" aria-label="Tipo de pedido">'+
+      choice("cargoEspecifico","Um cargo específico","Você já sabe o cargo que quer e escreve qual é, logo abaixo.")+
+      choice("geral","Ainda não sei / quero uma visão geral","Para estudar as matérias comuns do concurso e decidir o cargo depois.")+
+      choice("todasAsVagas","Todas as vagas do edital","Para a trilha considerar todas as vagas disponíveis; você escolhe onde se candidatar depois.")+
+    '</div></fieldset>'+
+    '<div class="field" id="srCargoField" '+(tipo==="cargoEspecifico"?"":'hidden')+'><label for="srCargo">Cargo pretendido *</label><input id="srCargo" name="cargo" maxlength="160" placeholder="Ex.: Escriturário, Técnico Administrativo, Agente…" value="'+esc(d.cargo)+'" '+(tipo==="cargoEspecifico"?'required aria-required="true"':"")+'></div>'+
+    '<div class="grid two">'+
+      '<div class="field"><label for="srCidadeUf">Cidade/UF da prova ou lotação</label><input id="srCidadeUf" name="cidadeUf" maxlength="120" placeholder="Ex.: Ribeirão Preto/SP" value="'+esc(d.cidadeUf)+'"><span class="hint">Se souber. Ajuda a confirmar qual edital é.</span></div>'+
+      '<div class="field"><label for="srBanca">Banca organizadora</label><input id="srBanca" name="banca" maxlength="120" placeholder="Ex.: Vunesp, FCC, FGV, Cebraspe…" value="'+esc(d.banca)+'"><span class="hint">Se souber. Se não souber, deixe vazio.</span></div>'+
+    '</div>'+
+    '<div class="grid two">'+
+      '<div class="field"><label for="srEditalUrl">Link do edital</label><input id="srEditalUrl" name="editalUrl" type="url" inputmode="url" maxlength="500" placeholder="https://…" value="'+esc(d.editalUrl)+'"><span class="hint">Se tiver. Sem link, a gente procura o edital vigente.</span></div>'+
+      '<div class="field"><label for="srDataProva">Data prevista da prova</label><input id="srDataProva" name="dataProva" type="date" value="'+esc(d.dataProva)+'"><span class="hint">Se já tiver data. Se não, deixe vazio.</span></div>'+
+    '</div>'+
+    '<div class="field"><label for="srObservacoes">Observações</label><textarea id="srObservacoes" name="observacoes" maxlength="2000" placeholder="Ex.: já saiu o edital, prova em março, quero focar em Português e Informática, ainda estou entre dois cargos…">'+esc(d.observacoes)+'</textarea></div>'+
+    '<button class="btn accent" style="width:100%" type="submit" '+(studyRequestBusy?"disabled":"")+'>'+icon("send")+' '+(studyRequestBusy?"Enviando…":(studyRequestError&&loggedIn?"Tentar enviar de novo":"Enviar pedido"))+'</button>'+
+    '<p class="small muted" style="margin-bottom:0">Ao enviar, vamos verificar a possibilidade de adicionar a trilha conforme o edital vigente e provas anteriores. Não é garantia de inclusão nem prazo fechado.</p>'+
+    '</form></section>'+
+    '<aside class="card"><h2 style="font-size:1.35rem;margin-top:0">Como funciona</h2><ol class="request-steps">'+
+      '<li><strong>Você pede.</strong> Só o concurso é obrigatório. Cargo, banca, link e data ajudam, mas são opcionais.</li>'+
+      '<li><strong>A gente verifica.</strong> Conferimos se há edital vigente (ou prova anterior recente), quais matérias caem e se dá para montar lições e exercícios no estilo da banca.</li>'+
+      '<li><strong>A trilha entra no site.</strong> Se for possível, ela aparece junto das outras trilhas, começando pelas matérias comuns e depois focando no cargo escolhido. O status do seu pedido muda aqui, em “Meus pedidos”.</li>'+
+    '</ol><p class="notice" style="margin-top:16px"><strong>Sem compromisso dos dois lados:</strong> pedir não garante que a trilha entre, nem um prazo fechado. E você não precisa decidir o cargo agora — peça a visão geral e escolha depois, com calma.</p></aside>'+
+    '</div>'+myRequests+adminRequestsSection()+
+    '<footer class="footer">As trilhas atuais são CETESB, Coren-SP, Câmara de Sertãozinho e Receita Federal. <a href="#/concursos">Ver as trilhas</a>.</footer>');
+  const form=$("#studyRequestForm");
+  if(form){
+    form.addEventListener("submit",handleStudyRequestSubmit);
+    $$("input,textarea",form).forEach(el=>el.addEventListener("input",captureStudyRequestDraft));
+    $$('input[name="tipoPedido"]',form).forEach(radio=>radio.addEventListener("change",()=>{
+      captureStudyRequestDraft();
+      const specific=studyRequestDraft.tipoPedido==="cargoEspecifico";
+      const cargoField=$("#srCargoField"),cargoInput=$("#srCargo");
+      if(cargoField)cargoField.hidden=!specific;
+      if(cargoInput){
+        cargoInput.required=specific;
+        if(specific)cargoInput.setAttribute("aria-required","true");else cargoInput.removeAttribute("aria-required");
+        if(specific)cargoInput.focus();
+      }
+    }));
+  }
+  $$("[data-request-auth]").forEach(b=>b.addEventListener("click",()=>goToAuthForRequest(b.dataset.requestAuth)));
+  const retry=$("#retryLoadRequests");
+  if(retry)retry.addEventListener("click",()=>{studyRequestsUid=null;loadStudyRequests(true);renderStudyRequest();});
+  $$("[data-admin-status]").forEach(sel=>sel.addEventListener("change",handleAdminStatusChange));
+  const refreshAdmin=$("#refreshAdminRequests");
+  if(refreshAdmin)refreshAdmin.addEventListener("click",()=>{adminRequestsKey=null;adminMessage="";loadAdminRequests(true);renderStudyRequest();});
+  if(loggedIn)loadStudyRequests(false);
+}
+
 /* ---------- simulados ---------- */
 function seededShuffle(arr,seed){
   const a=arr.slice();let s=seed||1;
@@ -7098,6 +7527,7 @@ function renderSimuladoResult(){
 /* ---------- roteador ---------- */
 function render(){
   const r=route();
+  if(!currentUser&&(r.name==="pedir"||r.name==="pedido"||r.name==="pedir-concurso"))returnAfterAuth="#/pedir";
   if(!authReady&&!currentUser){stopSimTimer();renderAuth();return;}
   if(!currentUser){stopSimTimer();renderAuth();return;}
   if(r.name==="entrar"||r.name==="login"){go("#/inicio");return;}
@@ -7110,6 +7540,7 @@ function render(){
   else if(r.name==="simulado"){if(r.arg)renderSimuladoIntro(r.arg);else renderSimuladoHome();}
   else if(r.name==="desempenho")renderPerformance();
   else if(r.name==="revisao")renderReview();
+  else if(r.name==="pedir"||r.name==="pedido"||r.name==="pedir-concurso"||r.name==="admin")renderStudyRequest();
   else if(r.name==="fontes")renderSources();
   else renderHome();
 }
