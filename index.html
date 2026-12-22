@@ -10132,6 +10132,23 @@ function tutorFonteLabel(){
 function tutorFormat(text){
   return esc(text).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").split(/\n{2,}/).map(p=>"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
 }
+/* O servidor do tutor tem limite de tamanho por pedido: contexto de lição
+   inteiro (mais o histórico da conversa) estourava esse limite e o pedido
+   era recusado. Todo contexto enviado passa por aqui e fica em no máximo
+   cerca de 8.000 caracteres, mantendo começo e fim (o fim costuma trazer
+   macete, pegadinha e a questão em foco) com aviso interno para o tutor
+   não inventar o trecho cortado. */
+const TUTOR_CONTEXT_LIMIT=8000;
+function tutorTrimContext(text,limit){
+  const s=String(text||"");
+  const max=limit||TUTOR_CONTEXT_LIMIT;
+  if(s.length<=max)return s;
+  const aviso="\n\n[Nota interna: este texto foi cortado no meio para caber no limite do servidor do tutor. Use o começo e o fim abaixo; se faltar um detalhe do meio, avise o aluno em vez de inventar.]\n\n";
+  const budget=Math.max(0,max-aviso.length);
+  const head=Math.floor(budget*0.72);
+  const tail=budget-head;
+  return s.slice(0,head)+aviso+(tail>0?s.slice(s.length-tail):"");
+}
 function tutorHTML(contextKey,title,subtitle){
   const cfg=tutorConfig();
   const chat=tutorChats[contextKey]||[];
@@ -10167,29 +10184,41 @@ function tutorHTML(contextKey,title,subtitle){
 }
 function tutorErrorMessage(status,bodyText){
   const cfg=tutorConfig();
+  /* Se o servidor respondeu com uma mensagem de erro, ela aparece para o
+     aluno em vez da genérica de internet: é ela que diz o que houve
+     (limite de tamanho, modelo fora do ar, chave recusada etc.). */
+  const real=String(bodyText||"").replace(/\s+/g," ").trim().slice(0,320);
+  if(real){
+    let msg=(cfg.proxy?"O servidor do tutor":"O OpenRouter")+" respondeu com erro "+status+": “"+real+"”";
+    if(status===429)msg+=" Modelo gratuito cheio é comum: espere um minuto e tente de novo, sua pergunta não se perdeu.";
+    else if(status===401||status===403)msg+=cfg.usandoProxyPadrao?" Se continuar, avise o dono do site.":" Confira se copiou a chave inteira do OpenRouter, sem espaços.";
+    else msg+=" Tente de novo daqui a pouco; se repetir, mostre esta mensagem ao dono do site.";
+    return msg;
+  }
   if(status===401||status===403)return cfg.usandoProxyPadrao
-    ?"O servidor do tutor recusou o pedido agora. Tente de novo daqui a pouco; se continuar, avise o dono do site."
-    :"A chave foi recusada. Confira se copiou a chave inteira do OpenRouter, sem espaços.";
-  if(status===402)return "O OpenRouter respondeu que falta crédito ou que o modelo não é gratuito. Use um modelo com :free no nome.";
-  if(status===404)return "Esse modelo não foi encontrado. Confira o nome do modelo ou volte para o padrão gratuito.";
-  if(status===429)return "O modelo gratuito está cheio ou houve muitas perguntas em pouco tempo. Isso é comum no plano grátis: espere um minuto e tente de novo, sua pergunta não se perdeu.";
-  if(status>=500)return "O serviço do tutor está instável agora (modelo gratuito oscila mesmo). Tente de novo daqui a pouco.";
-  return "Não consegui falar com o tutor (erro "+status+"). Confira a internet e tente de novo.";
+    ?"O servidor do tutor recusou o pedido agora (erro "+status+"). Tente de novo daqui a pouco; se continuar, avise o dono do site."
+    :"A chave foi recusada (erro "+status+"). Confira se copiou a chave inteira do OpenRouter, sem espaços.";
+  if(status===402)return "O OpenRouter respondeu que falta crédito ou que o modelo não é gratuito (erro 402). Use um modelo com :free no nome.";
+  if(status===404)return "Esse modelo não foi encontrado (erro 404). Confira o nome do modelo ou volte para o padrão gratuito.";
+  if(status===413)return "A pergunta com o contexto da lição ficou grande demais para o servidor do tutor (erro 413). Tente de novo: o site já resume o contexto, mas uma pergunta mais curta ajuda.";
+  if(status===429)return "O modelo gratuito está cheio ou houve muitas perguntas em pouco tempo (erro 429). Isso é comum no plano grátis: espere um minuto e tente de novo, sua pergunta não se perdeu.";
+  if(status>=500)return "O serviço do tutor está instável agora (erro "+status+"; modelo gratuito oscila mesmo). Tente de novo daqui a pouco.";
+  return "O tutor respondeu com erro "+status+". Tente de novo daqui a pouco; se repetir, avise o dono do site.";
 }
 /* Modelo gratuito pode levar alguns segundos: avisa a espera com calma,
    em vez de deixar a tela muda achando que travou. */
 function tutorWaitTicker(statusEl,base){
   const inicio=Date.now();
   const frases=[
-    base,
-    base+" Modelo gratuito às vezes demora um pouco, é normal.",
-    base+" Ainda pensando… pode levar até um minuto nos horários cheios.",
-    base+" Quase lá. Se passar muito disso, tente de novo com uma pergunta mais curta."
+    base+" Modelo gratuito pode levar de 1 a 2 minutos para responder: o site espera, não feche esta tela.",
+    base+" Ainda esperando o modelo gratuito… demora assim é normal nos horários cheios.",
+    base+" Continua pensando. A espera vai até alguns minutos antes de desistir, sua pergunta não se perdeu.",
+    base+" Quase no limite da espera. Se não responder desta vez, tente de novo com uma pergunta mais curta."
   ];
   statusEl.textContent=frases[0];
   const timer=setInterval(()=>{
     const seg=Math.floor((Date.now()-inicio)/1000);
-    const i=seg>=35?3:seg>=18?2:seg>=7?1:0;
+    const i=seg>=90?3:seg>=45?2:seg>=15?1:0;
     statusEl.textContent=frases[i]+" ("+seg+"s)";
   },1000);
   return ()=>clearInterval(timer);
@@ -10198,13 +10227,17 @@ async function tutorAsk(contextKey,question,opts){
   opts=opts||{};
   const cfg=tutorConfig();
   const builder=tutorBuilders[contextKey];
-  const ctx=builder?builder():"";
+  /* Contexto (lição, perfil ou simulado) sempre resumido/cortado para no
+     máximo cerca de 8.000 caracteres antes de sair do navegador. */
+  const ctx=tutorTrimContext(builder?builder():"",TUTOR_CONTEXT_LIMIT);
   const system=opts.system||("Você é um professor brasileiro experiente em concursos públicos (FCC, Quadrix, Vunesp e FGV), paciente e direto. "+
     "Explique passo a passo, com exemplo, comparando conceitos que confundem e avisando a pegadinha da banca. "+
     "Responda em português do Brasil, de forma curta e clara (no máximo cerca de 350 palavras). "+
     "Se não tiver certeza de lei, prazo ou número, diga que é preciso conferir na fonte oficial. Nunca invente gabarito. "+
     "Contexto do aluno:\n"+ctx);
-  const history=opts.noHistory?[]:(tutorChats[contextKey]||[]).slice(-6).map(m=>({role:m.role==="user"?"user":"assistant",content:m.text}));
+  /* Histórico curto e cortado também: respostas anteriores longas somadas
+     ao contexto da lição estouravam o limite do servidor. */
+  const history=opts.noHistory?[]:(tutorChats[contextKey]||[]).slice(-4).map(m=>({role:m.role==="user"?"user":"assistant",content:tutorTrimContext(m.text,1200)}));
   const messages=[{role:"system",content:system},...history,{role:"user",content:question}];
   let url,payload,headers={"Content-Type":"application/json"};
   if(cfg.proxy){
@@ -10218,27 +10251,38 @@ async function tutorAsk(contextKey,question,opts){
     headers["Authorization"]="Bearer "+cfg.key;
     headers["X-Title"]="Estudos Concursos";
   }
+  /* Modelo gratuito lento não é erro: espera de pelo menos 120 segundos
+     (150 por padrão) antes de desistir da chamada. */
+  const timeoutMs=Math.max(120000,opts.timeoutMs||150000);
   const controller=("AbortController" in window)?new AbortController():null;
-  const timer=controller?setTimeout(()=>controller.abort(),opts.timeoutMs||60000):null;
+  const timer=controller?setTimeout(()=>controller.abort(),timeoutMs):null;
   let res;
   try{
     res=await fetch(url,{method:"POST",headers,body:JSON.stringify(payload),signal:controller?controller.signal:undefined});
   }catch(e){
     if(timer)clearTimeout(timer);
-    if(e&&e.name==="AbortError")throw new Error("O tutor demorou demais desta vez (modelo gratuito congestionado). Tente de novo com uma pergunta mais curta.");
+    if(e&&e.name==="AbortError")throw new Error("O tutor demorou mais de "+Math.round(timeoutMs/1000)+" segundos desta vez (modelo gratuito congestionado) e o site desistiu de esperar. Tente de novo com uma pergunta mais curta.");
     throw new Error(cfg.usandoProxyPadrao?"Não consegui falar com o servidor do tutor. Confira sua internet e tente de novo daqui a pouco."
       :cfg.proxy?"Não consegui falar com o servidor intermediário. Confira o endereço e se ele aceita pedidos deste site (CORS)."
       :"Sem conexão com o OpenRouter. Confira sua internet e tente de novo.");
   }
   if(timer)clearTimeout(timer);
-  let data=null;try{data=await res.json();}catch(e){}
+  /* Lê o corpo como texto primeiro: se o servidor responder erro fora do
+     formato JSON, a mensagem real dele ainda chega ao aluno em vez de
+     virar a genérica de internet. */
+  let data=null,rawText="";
+  try{rawText=await res.text();}catch(e){}
+  if(rawText){try{data=JSON.parse(rawText);}catch(e){}}
   /* Proxy responde {text, model} ou {error}; OpenRouter direto responde
      {choices:[...]} ou {error:{message}}. Aceita os dois formatos. */
-  const erroServidor=data&&data.error?(typeof data.error==="string"?data.error:String(data.error.message||"")):"";
+  let erroServidor="";
+  if(data&&data.error)erroServidor=typeof data.error==="string"?data.error:String(data.error.message||data.error.code||"");
+  else if(!res.ok&&data&&data.message)erroServidor=String(data.message);
+  else if(!res.ok&&rawText)erroServidor=rawText;
   if(!res.ok||erroServidor)throw new Error(tutorErrorMessage(res.ok?502:res.status,erroServidor));
   const text=data&&data.choices&&data.choices[0]&&data.choices[0].message?data.choices[0].message.content:
     (data&&(data.reply||data.text||data.content))||"";
-  if(!text)throw new Error("O tutor respondeu vazio. Tente perguntar de outro jeito.");
+  if(!text)throw new Error("O tutor respondeu vazio"+(rawText?(" (resposta do servidor: "+String(rawText).replace(/\s+/g," ").trim().slice(0,200)+")"):"")+". Tente perguntar de outro jeito.");
   const clean=String(text).trim();
   const maxChars=opts.maxChars||6000;
   return clean.length>maxChars?clean.slice(0,maxChars)+"\n\n[Resposta cortada no limite de tamanho. Gere de novo pedindo um tema por vez para ver o restante.]":clean;
@@ -10305,15 +10349,20 @@ function bindTutor(contextKey,builder){
 }
 function lessonTutorContext(lesson){
   return ()=>{
+    /* Ordem por importância: se o contexto precisar ser cortado para caber
+       nos cerca de 8.000 caracteres (tutorTrimContext, na hora do envio),
+       resumo, macete, pegadinha e a questão em foco ficam no começo e
+       sobrevivem ao corte; as seções longas vêm por último. */
     let ctx="Lição: "+lesson.titulo+" ("+MATERIAS[lesson.materia].nome+"). Resumo: "+lesson.resumo+"\n"+lesson.intro+"\n";
-    lesson.secoes.forEach(s=>{ctx+=s.titulo+": "+s.paragrafos.join(" ")+"\n";});
-    ctx+="Macete: "+lesson.macete+"\nPegadinha: "+lesson.pegadinha;
+    ctx+="Macete: "+lesson.macete+"\nPegadinha: "+lesson.pegadinha+"\n";
     if(tutorQuestionFocus){
       const q=lesson.questoes.find(x=>x.id===tutorQuestionFocus);
-      if(q)ctx+="\nO aluno está olhando esta questão: "+q.enunciado+" Alternativas: "+q.alternativas.map((a,i)=>LETRAS[i]+") "+a).join(" ")+
-        (progress.attempts[q.id]?" Gabarito: letra "+LETRAS[q.correta]+". Explicação da lição: "+q.explicacao:" O aluno ainda não respondeu: dê dica e conduza o raciocínio, sem entregar a letra do gabarito.");
+      if(q)ctx+="O aluno está olhando esta questão: "+q.enunciado+" Alternativas: "+q.alternativas.map((a,i)=>LETRAS[i]+") "+a).join(" ")+
+        (progress.attempts[q.id]?" Gabarito: letra "+LETRAS[q.correta]+". Explicação da lição: "+q.explicacao:" O aluno ainda não respondeu: dê dica e conduza o raciocínio, sem entregar a letra do gabarito.")+"\n";
     }
-    return ctx.slice(0,7000);
+    ctx+="Conteúdo da lição:\n";
+    lesson.secoes.forEach(s=>{ctx+=s.titulo+": "+s.paragrafos.join(" ")+"\n";});
+    return ctx;
   };
 }
 
@@ -10406,7 +10455,9 @@ function perfilAlunoTexto(p,lessonFocus){
     const respLicao=lessonFocus.questoes.filter(q=>progress.attempts[q.id]).length;
     txt+="Lição que o aluno está estudando agora: \""+lessonFocus.titulo+"\" ("+MATERIAS[lessonFocus.materia].nome+"). Resumo: "+lessonFocus.resumo+" Nesta lição ele respondeu "+respLicao+" de "+lessonFocus.questoes.length+" exercícios, com "+errosLicao+" erro(s). Pegadinha da banca nesta lição: "+lessonFocus.pegadinha+"\n";
   }
-  return txt.slice(0,6500);
+  /* Cortado com começo e fim preservados (a lição em foco fica no fim),
+     para o perfil somado às instruções caber no limite do servidor. */
+  return tutorTrimContext(txt,6000);
 }
 function tutorReforcoHTML(contextKey,p,opts){
   opts=opts||{};
@@ -10591,7 +10642,7 @@ function bindTutorReforco(contextKey,getContext){
         "Seja preciso, honesto com os dados do perfil e didático como uma aula de verdade. Responda em português do Brasil, seguindo exatamente as seções pedidas. "+
         "Nunca invente desempenho do aluno, lei, prazo, número ou gabarito; em caso de dúvida, avise para conferir na fonte oficial.";
       const texto=await tutorAsk(contextKey,tutorReforcoPrompt(tipo,p,lesson),
-        {system,noHistory:true,maxTokens:tipo==="plano"?1500:2300,maxChars:14000,timeoutMs:90000,temperature:0.45});
+        {system,noHistory:true,maxTokens:tipo==="plano"?1500:2300,maxChars:14000,timeoutMs:180000,temperature:0.45});
       const temaPrincipal=lesson?temaLabel(lesson):(p.prioridades.length?p.prioridades[0].tema:p.concurso.nome);
       const material={
         id:"mat-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*100000).toString(36),
