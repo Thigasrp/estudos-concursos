@@ -72,12 +72,15 @@ img,svg{max-width:100%}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;color:var(--ink);text-decoration:none;min-width:0}
 .brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,var(--brand),var(--brand-strong));display:grid;place-items:center;color:#fff;flex:none;box-shadow:var(--shadow)}
 .brand-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brand small{display:block;color:var(--muted);font-weight:600;font-size:.72rem;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}
 .sync-pill{white-space:nowrap;font-size:.75rem}
 .user-chip{display:none;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;font-weight:700}
 .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#231300;display:grid;place-items:center;font-weight:900;font-size:.82rem;flex:none}
 #installBtn[hidden]{display:none}
+#installBtn{flex:none}
+#installBtn .icon{width:18px;height:18px}
 
 /* ---------- botões ---------- */
 .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:10px 18px;min-height:48px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center;transition:background .15s,border-color .15s,transform .1s}
@@ -423,13 +426,16 @@ body.speech-on .toast{bottom:calc(var(--nav-h) + 92px + max(env(safe-area-inset-
   .lead{font-size:1rem}
   .grid.two{grid-template-columns:1fr}
   .brand small{display:none}
-  .brand{font-size:.96rem}
+  .topbar-in{gap:7px}
+  .brand{gap:8px;font-size:.92rem;letter-spacing:-.03em}
   .brand>span{white-space:nowrap}
-  #installBtn{white-space:nowrap;padding:7px 11px;font-size:.84rem;min-height:42px;border-radius:12px}
+  #installBtn{width:42px;height:42px;min-height:42px;padding:0;border-radius:12px}
+  #installBtn .install-label{display:none}
+  #installBtn .icon{width:20px;height:20px}
   .brand-name{font-size:.98rem}
-  .brand-mark{width:35px;height:35px;border-radius:10px}
-  .top-actions{gap:5px}
-  .top-actions .btn{padding:7px 11px;font-size:.85rem;min-height:42px;border-radius:12px}
+  .brand-mark{width:34px;height:34px;border-radius:10px}
+  .top-actions{gap:4px}
+  .top-actions .btn{width:42px;height:42px;padding:0;font-size:.85rem;min-height:42px;border-radius:12px}
   .top-actions .btn-label{display:none}
   #switchAccountBtn{display:none}
   .sync-pill{display:none}
@@ -464,6 +470,9 @@ body.speech-on .toast{bottom:calc(var(--nav-h) + 92px + max(env(safe-area-inset-
   .modal{border-radius:24px 24px 0 0;max-width:none;padding:24px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .speechbar{left:8px;right:8px}
   .speechbar .speech-label span{display:none}
+}
+@media(max-width:359px){
+  .brand-mark{display:none}
 }
 
 /* ---------- computador: menu lateral ---------- */
@@ -523,9 +532,9 @@ body.speech-on .toast{bottom:calc(var(--nav-h) + 92px + max(env(safe-area-inset-
   <div class="wrap topbar-in">
     <a class="brand" href="#/inicio" aria-label="Estudos Concursos, ir para o início">
       <span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-      <span>Estudos Concursos<small>CETESB · Coren-SP · Sertãozinho · Receita Federal</small></span>
+      <span class="brand-text">Estudos Concursos<small>CETESB · Coren-SP · Sertãozinho · Receita Federal</small></span>
     </a>
-    <button class="btn small accent" id="installBtn" type="button" hidden>Instalar app</button>
+    <button class="btn small accent" id="installBtn" type="button" hidden aria-label="Instalar aplicativo" title="Instalar aplicativo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span class="install-label">Instalar app</span></button>
     <div class="top-actions" id="topActions"></div>
   </div>
 </header>
