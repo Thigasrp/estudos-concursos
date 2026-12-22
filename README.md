@@ -135,6 +135,17 @@ Como os modelos são gratuitos, a resposta pode levar de alguns segundos a cerca
 - A qualidade da voz depende das vozes instaladas no aparelho de cada pessoa.
 - Não há garantia de aprovação, de prazo para novas trilhas nem de disponibilidade contínua dos serviços gratuitos usados.
 
+## Quer participar e ajudar?
+
+Toda ajuda é bem-vinda: revisar conteúdo, apontar erro em lição ou exercício, sugerir concurso novo, melhorar o código ou testar o site em aparelhos diferentes. Os canais são estes:
+
+- **Pedir um concurso ou trilha nova**: pela aba **"Pedir"** dentro do próprio site, com sua conta logada. É o canal principal para pedidos de conteúdo, e cada pedido pode ser acompanhado pelo status.
+- **Apontar erro, sugerir melhoria ou oferecer ajuda**: abra uma **Issue** neste repositório, em https://github.com/Thigasrp/estudos-concursos/issues — descreva o que você encontrou ou o que quer fazer, e, se for erro de conteúdo, diga o concurso, o cargo, a lição ou a questão. Se tiver a fonte oficial (edital, gabarito, lei), cole o link: isso acelera muito a correção.
+- **Contribuir com código ou conteúdo**: faça um fork do repositório, monte sua alteração e abra um **Pull Request** explicando o que mudou e por quê. Alterações de conteúdo devem seguir o edital vigente e citar a fonte.
+- **Testar e dar retorno**: use o site no seu celular e computador e conte na Issue o que travou, o que ficou confuso e o que funcionou bem. Print da tela ajuda demais.
+
+Não envie senha, chave de API nem dados pessoais por Issue ou Pull Request: esses canais são públicos. Dúvida sobre sua conta ou seus dados também vai pela Issue, sem expor informações sensíveis, e o administrador responde por lá.
+
 ## Licença e uso
 
 Projeto pessoal, público para estudo. Se você encontrou este repositório e quer estudar, o caminho é o site: https://thigasrp.github.io/estudos-concursos/ — crie sua conta, escolha seu concurso e bons estudos.
