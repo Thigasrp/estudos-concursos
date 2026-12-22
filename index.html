@@ -291,6 +291,20 @@ th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.
 .speechbar button.main-play{background:var(--accent);color:#231300;width:48px;height:48px}
 .speechbar button.main-play:hover{background:var(--accent-strong);color:#fff}
 .speechbar button.rate{border-radius:999px;width:auto;padding:0 12px;font-weight:900;font-size:.88rem;background:rgba(255,255,255,.14)}
+@media(max-width:640px){.speechbar .row{gap:2px;padding:7px 6px}.speechbar button{width:40px;height:40px;min-height:40px}.speechbar button.main-play{width:46px;height:46px}.speechbar button.rate{padding:0 9px}}
+.voice-btn{display:inline-flex;align-items:center;gap:7px}
+.voice-current{font-weight:800;color:var(--ink)}
+.voice-form .field{margin:14px 0}
+.voice-range-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;margin:14px 0}
+.voice-range-row label{font-weight:800}
+.voice-range-value{font-weight:900;color:var(--brand);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.voice-range-row input[type="range"]{grid-column:1/-1;width:100%;min-height:44px;accent-color:var(--brand);margin:0}
+.voice-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.voice-actions .btn{flex:1 1 140px}
+.voice-warn{border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:var(--warn-bg);border-radius:14px;padding:14px 16px;margin:14px 0}
+.voice-warn h3{margin:0 0 6px;font-size:1.02rem}
+.voice-warn ul{margin:8px 0 0;padding-left:20px}
+.voice-warn li{margin:.35em 0}
 
 /* ---------- questões ---------- */
 .question{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--surface);margin:16px 0;box-shadow:var(--shadow)}
@@ -8673,6 +8687,7 @@ function icon(name){
     send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
     shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/>',
     chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>',
+    sliders:'<path d="M3 6h9M19 6h2M3 12h2M9 12h12M3 18h11M18 18h3"/><circle cx="15.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="16.5" cy="18" r="2.5"/>',
     more:'<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>'
   };
   return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.book)+'</svg>';
@@ -8685,16 +8700,17 @@ function showModal(title,body,actions){
   $$("[data-modal-action]",box).forEach(btn=>btn.addEventListener("click",()=>{const a=actions[Number(btn.dataset.modalAction)];closeModal();if(a.onClick)a.onClick();}));
   const first=$("button",box); if(first)first.focus();
 }
-function closeModal(){$("#modalBackdrop").classList.remove("show");}
+function closeModal(){$("#modalBackdrop").classList.remove("show");if(typeof speech!=="undefined"&&speech.testing){speech.generation++;speech.testing=false;if(speechSupported())speechSynthesis.cancel();}}
 $("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
 /* ---------- conta e progresso na nuvem (Firebase) ---------- */
-function defaultProgress(){return {completed:{},attempts:{},plan:{},simulados:[],cargoChoices:{},tutorMaterials:[],lastLesson:null,lastConcurso:null,totalAnswers:0,createdAt:Date.now(),updatedAt:Date.now()};}
+function defaultProgress(){return {completed:{},attempts:{},plan:{},simulados:[],cargoChoices:{},tutorMaterials:[],voicePrefs:null,lastLesson:null,lastConcurso:null,totalAnswers:0,createdAt:Date.now(),updatedAt:Date.now()};}
 function normalizeProgress(saved){
   const out=Object.assign(defaultProgress(),saved||{});
   out.completed=out.completed||{};out.attempts=out.attempts||{};out.plan=out.plan||{};out.simulados=Array.isArray(out.simulados)?out.simulados:[];out.cargoChoices=(out.cargoChoices&&typeof out.cargoChoices==="object"&&!Array.isArray(out.cargoChoices))?out.cargoChoices:{};
   out.tutorMaterials=(Array.isArray(out.tutorMaterials)?out.tutorMaterials:[]).filter(m=>m&&m.id&&m.texto).map(m=>({...m,texto:String(m.texto).slice(0,14000)})).slice(-12);
+  out.voicePrefs=normalizeVoicePrefs(out.voicePrefs);
   return out;
 }
 function mergeProgress(cloud,local){
@@ -8707,6 +8723,7 @@ function mergeProgress(cloud,local){
   const tutorMaterials=a.tutorMaterials.slice();
   b.tutorMaterials.forEach(m=>{if(!tutorMaterials.some(x=>x.id===m.id))tutorMaterials.push(m);});
   tutorMaterials.sort((x,y)=>(x.at||0)-(y.at||0));
+  const voicePrefs=[a.voicePrefs,b.voicePrefs].filter(Boolean).sort((x,y)=>(y.updatedAt||0)-(x.updatedAt||0))[0]||null;
   return normalizeProgress({
     completed:Object.assign({},a.completed,b.completed),
     attempts:Object.assign({},a.attempts,b.attempts),
@@ -8714,6 +8731,7 @@ function mergeProgress(cloud,local){
     simulados,
     cargoChoices,
     tutorMaterials:tutorMaterials.slice(-12),
+    voicePrefs,
     lastLesson:b.lastLesson||a.lastLesson,
     lastConcurso:b.lastConcurso||a.lastConcurso,
     totalAnswers:Math.max(a.totalAnswers||0,b.totalAnswers||0),
@@ -8766,6 +8784,7 @@ async function flushSave(){
 async function loadCloudProgress(){
   const snap=await userDocRef().get();
   const legacy=legacyProgress(currentUser.email);
+  const cloudVoiceAt=snap.exists?(((snap.data()||{}).progress||{}).voicePrefs||{}).updatedAt||0:0;
   if(snap.exists){
     const data=snap.data()||{};
     if(data.name)currentUser.name=data.name;
@@ -8784,6 +8803,8 @@ async function loadCloudProgress(){
     cloudReady=true;
     if(legacy){try{localStorage.removeItem(LS_LEGACY_PROGRESS_PREFIX+currentUser.email);}catch(e){}}
   }
+  if(progress.voicePrefs)applyVoicePrefs(progress.voicePrefs);
+  if(snap.exists&&progress.voicePrefs&&(progress.voicePrefs.updatedAt||0)>cloudVoiceAt){pendingSave=true;saveProgress();}
   return progress;
 }
 async function handleAuthState(user){
@@ -8800,6 +8821,9 @@ async function handleAuthState(user){
   currentUser={uid:user.uid,name:name,email:normalizeEmail(user.email)};
   if(studyRequestsUid!==user.uid){studyRequests=null;studyRequestsUid=null;studyRequestsError="";}
   progress=normalizeProgress(legacyProgress(currentUser.email));
+  const devicePrefs=deviceVoicePrefs();
+  if(devicePrefs&&(!progress.voicePrefs||(devicePrefs.updatedAt||0)>(progress.voicePrefs.updatedAt||0)))progress.voicePrefs=devicePrefs;
+  if(progress.voicePrefs)applyVoicePrefs(progress.voicePrefs);
   cloudReady=false;
   syncStatus="Carregando…";
   if(returnAfterAuth){const dest=returnAfterAuth;returnAfterAuth="";location.hash=dest;}
@@ -8862,6 +8886,7 @@ function enterGuest(){
   guestMode=true;authError="";authMessage="";
   currentUser={uid:null,name:"Visitante",email:"",guest:true};
   progress=defaultProgress();cloudReady=false;
+  const guestPrefs=deviceVoicePrefs();if(guestPrefs){progress.voicePrefs=guestPrefs;applyVoicePrefs(guestPrefs);}
   syncStatus="Modo leitura";
   location.hash="#/inicio";render();
   toast("Modo leitura: progresso não salvo.");
@@ -8883,15 +8908,177 @@ async function logout(switchAccount){
 }
 
 /* ---------- fala ---------- */
-const speech={chunks:[],index:0,rate:1,active:false,paused:false,generation:0,voice:null};
+/* A voz é sempre a do aparelho/navegador (não há servidor de voz): o que o
+   site faz é escolher a mais natural em português que existir nele, deixar
+   a pessoa trocar/testar e salvar voz, velocidade e tom na conta e no
+   aparelho. */
+const VOICE_LS_KEY="estudosConcursos.voicePrefs";
+const speech={chunks:[],index:0,rate:1,pitch:1,active:false,paused:false,generation:0,voice:null,voiceName:"",voiceLang:"",testing:false};
 function speechSupported(){return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;}
+function clampNumber(v,min,max,fallback){const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;}
+function normalizeVoicePrefs(saved){
+  if(!saved||typeof saved!=="object"||Array.isArray(saved))return null;
+  return {
+    voiceName:String(saved.voiceName||"").slice(0,160),
+    voiceLang:String(saved.voiceLang||"").slice(0,24),
+    rate:clampNumber(saved.rate,0.6,1.6,1),
+    pitch:clampNumber(saved.pitch,0.7,1.3,1),
+    updatedAt:Number(saved.updatedAt)||0
+  };
+}
+function deviceVoicePrefs(){
+  try{const raw=localStorage.getItem(VOICE_LS_KEY);return raw?normalizeVoicePrefs(JSON.parse(raw)):null;}catch(e){return null;}
+}
+function currentVoicePrefs(updatedAt){
+  return {voiceName:speech.voiceName||"",voiceLang:speech.voiceLang||"",rate:speech.rate,pitch:speech.pitch,updatedAt:updatedAt||Date.now()};
+}
+function applyVoicePrefs(prefs){
+  const p=normalizeVoicePrefs(prefs);if(!p)return false;
+  speech.voiceName=p.voiceName;speech.voiceLang=p.voiceLang;speech.rate=p.rate;speech.pitch=p.pitch;
+  try{localStorage.setItem(VOICE_LS_KEY,JSON.stringify(p));}catch(e){}
+  pickVoice();refreshVoiceLabels();
+  return true;
+}
+function persistVoicePrefs(){
+  const prefs=currentVoicePrefs(Date.now());
+  try{localStorage.setItem(VOICE_LS_KEY,JSON.stringify(prefs));}catch(e){}
+  if(progress){progress.voicePrefs=prefs;saveProgress();}
+  refreshVoiceLabels();
+  return prefs;
+}
+/* Pontuação de naturalidade: vozes neurais/naturais (Francisca e Antonio do
+   Edge, Google português do Brasil no Chrome/Android, Luciana aprimorada no
+   iPhone/Mac) na frente; robóticas (eSpeak e afins) no fim. */
+function voiceScore(voice){
+  const name=String(voice.name||"").toLowerCase();
+  const lang=String(voice.lang||"").toLowerCase().replace("_","-");
+  let score=0;
+  if(lang.startsWith("pt-br"))score+=40;else if(lang.startsWith("pt"))score+=18;
+  if(/natural|neural/.test(name))score+=70;
+  if(/francisca|antonio|antônio/.test(name))score+=65;
+  if(/google/.test(name)&&/portugu/.test(name))score+=60;
+  if(/luciana/.test(name))score+=55;
+  if(/felipe|fernanda/.test(name))score+=45;
+  if(/microsoft/.test(name))score+=35;
+  if(/premium|enhanced|aprimorad/.test(name))score+=30;
+  if(/siri/.test(name))score+=25;
+  if(voice.localService===false)score+=6;
+  if(voice.default)score+=2;
+  if(/espeak|festival|compact/.test(name))score-=60;
+  return score;
+}
+function portugueseVoices(){
+  if(!speechSupported())return [];
+  return speechSynthesis.getVoices()
+    .filter(v=>String(v.lang||"").toLowerCase().replace("_","-").startsWith("pt"))
+    .sort((a,b)=>voiceScore(b)-voiceScore(a)||String(a.name).localeCompare(String(b.name),"pt-BR"));
+}
 function pickVoice(){
   if(!speechSupported())return null;
-  const voices=speechSynthesis.getVoices();
-  speech.voice=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("pt-br"))||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("pt"))||voices[0]||null;
-  return speech.voice;
+  const pt=portugueseVoices();
+  let chosen=null;
+  if(speech.voiceName){
+    chosen=pt.find(v=>v.name===speech.voiceName&&(!speech.voiceLang||v.lang===speech.voiceLang))||pt.find(v=>v.name===speech.voiceName)||null;
+  }
+  if(!chosen)chosen=pt[0]||speechSynthesis.getVoices()[0]||null;
+  speech.voice=chosen;
+  return chosen;
 }
-if(speechSupported()){pickVoice();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",pickVoice);}
+function currentVoiceLabel(){
+  if(!speechSupported())return "leitura não disponível neste navegador";
+  if(!speechSynthesis.getVoices().length)return speech.voicesWaited?"nenhuma voz encontrada neste aparelho":"carregando as vozes do aparelho…";
+  const voice=pickVoice();
+  if(!voice)return "nenhuma voz disponível";
+  if(!portugueseVoices().length)return voice.name+" (sem voz em português neste aparelho)";
+  return voice.name;
+}
+function refreshVoiceLabels(){
+  $$("[data-voice-current]").forEach(el=>{el.textContent=currentVoiceLabel();});
+}
+if(speechSupported()){
+  const savedPrefs=deviceVoicePrefs();
+  if(savedPrefs){speech.voiceName=savedPrefs.voiceName;speech.voiceLang=savedPrefs.voiceLang;speech.rate=savedPrefs.rate;speech.pitch=savedPrefs.pitch;}
+  pickVoice();
+  setTimeout(()=>{speech.voicesWaited=true;refreshVoiceLabels();},2500);
+  if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",()=>{
+    pickVoice();refreshVoiceLabels();
+    const sel=$("#voiceSelect");
+    if(sel&&sel.options.length<=1&&$("#modalBackdrop").classList.contains("show"))openVoiceSettings();
+  });
+}
+function fmtRate(v){return Number(v).toFixed(2).replace(".",",")+"x";}
+function fmtPitch(v){const n=Number(v);if(Math.abs(n-1)<0.01)return "normal";return (n<1?"mais grave ":"mais agudo ")+n.toFixed(2).replace(".",",");}
+function testVoice(){
+  if(!speechSupported()){toast("Este navegador não oferece leitura em voz alta.");return;}
+  stopSpeech();
+  const gen=++speech.generation;speech.testing=true;
+  const utter=new SpeechSynthesisUtterance("Olá! É assim que eu vou ler suas lições. Respire, acompanhe com calma e bons estudos: você consegue!");
+  const voice=pickVoice();utter.lang=(voice&&voice.lang)||"pt-BR";if(voice)utter.voice=voice;utter.rate=speech.rate;utter.pitch=speech.pitch;
+  utter.onend=()=>{if(gen===speech.generation)speech.testing=false;};
+  utter.onerror=()=>{if(gen===speech.generation)speech.testing=false;};
+  setTimeout(()=>{if(gen===speech.generation)speechSynthesis.speak(utter);},60);
+}
+function openVoiceSettings(){
+  if(!speechSupported()){toast("Este navegador não oferece leitura em voz alta.");return;}
+  const pt=portugueseVoices();
+  let selectedIndex=-1;
+  if(speech.voiceName){
+    selectedIndex=pt.findIndex(v=>v.name===speech.voiceName&&(!speech.voiceLang||v.lang===speech.voiceLang));
+    if(selectedIndex<0)selectedIndex=pt.findIndex(v=>v.name===speech.voiceName);
+  }
+  const savedMissing=!!(speech.voiceName&&pt.length&&selectedIndex<0);
+  const options='<option value=""'+(selectedIndex<0&&!savedMissing?" selected":"")+'>Automática — a mais natural deste aparelho</option>'+
+    pt.map((v,i)=>'<option value="'+i+'"'+(i===selectedIndex?" selected":"")+'>'+esc(v.name)+' · '+esc(v.lang||"pt")+(i===0?" · mais natural deste aparelho":"")+'</option>').join("");
+  const noPortuguese=pt.length?"":'<div class="voice-warn"><h3>Este aparelho ainda não tem voz em português</h3>'+
+    '<p style="margin:0">Por isso a leitura pode sair com sotaque de outro idioma. Instale uma voz em português do Brasil (é grátis) e volte aqui:</p><ul>'+
+    '<li><strong>Android:</strong> Configurações → Acessibilidade → Saída de texto para voz (ou Texto para fala) → engrenagem do mecanismo de voz → Instalar dados de voz → Português (Brasil).</li>'+
+    '<li><strong>iPhone/iPad:</strong> Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Português (Brasil) → baixe uma voz; as marcadas como Aprimorada ou Premium soam bem melhor.</li>'+
+    '<li><strong>Windows:</strong> Configurações → Hora e Idioma → Fala → Adicionar vozes → Português (Brasil). No Microsoft Edge, as vozes Francisca e Antonio (Natural) costumam aparecer sozinhas e são as mais naturais.</li>'+
+    '</ul></div>';
+  const box=$("#modalBox");
+  box.innerHTML='<h2 id="modalTitle">Voz da leitura</h2>'+
+    '<p class="muted">A voz vem do seu aparelho ou navegador. O site já escolhe automaticamente a mais natural em português que encontrar — aqui você pode trocar, testar e ajustar do seu jeito. A escolha fica salva '+(currentUser&&!guestMode?"na sua conta e neste aparelho.":"neste aparelho e, quando você entrar, também na sua conta.")+'</p>'+
+    noPortuguese+
+    '<div class="voice-form">'+
+    '<div class="field"><label for="voiceSelect">Voz em português</label>'+
+    '<select id="voiceSelect" '+(pt.length?"":"disabled")+'>'+options+'</select>'+
+    '<span class="hint">Usando agora: <strong data-voice-current>'+esc(currentVoiceLabel())+'</strong>'+
+    (savedMissing?'<br>A voz salva na sua conta ('+esc(speech.voiceName)+') não existe neste aparelho, então estou usando a melhor daqui. Sua escolha continua salva para os outros aparelhos.':"")+
+    '</span></div>'+
+    '<div class="voice-range-row"><label for="voiceRate">Velocidade</label><span class="voice-range-value" id="voiceRateValue">'+fmtRate(speech.rate)+'</span>'+
+    '<input type="range" id="voiceRate" min="0.6" max="1.6" step="0.05" value="'+speech.rate+'" aria-label="Velocidade da leitura"></div>'+
+    '<div class="voice-range-row"><label for="voicePitch">Tom da voz</label><span class="voice-range-value" id="voicePitchValue">'+fmtPitch(speech.pitch)+'</span>'+
+    '<input type="range" id="voicePitch" min="0.7" max="1.3" step="0.05" value="'+speech.pitch+'" aria-label="Tom da voz"></div>'+
+    '</div>'+
+    '<div class="voice-actions">'+
+    '<button class="btn primary" type="button" id="voiceTestBtn">'+icon("volume")+' Testar a voz</button>'+
+    '<button class="btn ghost" type="button" id="voiceResetBtn">Voltar ao padrão</button>'+
+    '<button class="btn" type="button" id="voiceCloseBtn">Fechar</button></div>'+
+    '<p class="tiny muted" style="margin-top:12px">As mudanças valem na hora. Se uma lição estiver tocando, trocar a voz, a velocidade ou o tom recomeça o trecho atual já do jeito novo; o teste para a leitura atual.</p>';
+  $("#modalBackdrop").classList.add("show");
+  const sel=$("#voiceSelect",box);
+  sel.addEventListener("change",()=>{
+    if(sel.value===""){speech.voiceName="";speech.voiceLang="";}
+    else{const v=portugueseVoices()[Number(sel.value)];if(v){speech.voiceName=v.name;speech.voiceLang=v.lang||"";}}
+    pickVoice();persistVoicePrefs();
+    if(speech.active)speakCurrent();
+  });
+  const rateInput=$("#voiceRate",box),pitchInput=$("#voicePitch",box);
+  rateInput.addEventListener("input",()=>{$("#voiceRateValue",box).textContent=fmtRate(rateInput.value);});
+  rateInput.addEventListener("change",()=>{speech.rate=clampNumber(rateInput.value,0.6,1.6,1);persistVoicePrefs();if(speech.active)speakCurrent();else renderSpeechbar();});
+  pitchInput.addEventListener("input",()=>{$("#voicePitchValue",box).textContent=fmtPitch(pitchInput.value);});
+  pitchInput.addEventListener("change",()=>{speech.pitch=clampNumber(pitchInput.value,0.7,1.3,1);persistVoicePrefs();if(speech.active)speakCurrent();});
+  $("#voiceTestBtn",box).addEventListener("click",testVoice);
+  $("#voiceResetBtn",box).addEventListener("click",()=>{
+    speech.voiceName="";speech.voiceLang="";speech.rate=1;speech.pitch=1;
+    pickVoice();persistVoicePrefs();
+    if(speech.active)speakCurrent();
+    openVoiceSettings();
+    toast("Voz voltou ao padrão: automática, velocidade e tom normais.");
+  });
+  $("#voiceCloseBtn",box).addEventListener("click",closeModal);
+  (pt.length?sel:$("#voiceTestBtn",box)).focus();
+}
 function cleanSpeech(text){
   return String(text||"").replace(/[“”"]/g,"").replace(/m³/g," metros cúbicos ").replace(/m²/g," metros quadrados ").replace(/cm³/g," centímetros cúbicos ").replace(/cm²/g," centímetros quadrados ").replace(/km²/g," quilômetros quadrados ").replace(/x²/g," x ao quadrado ").replace(/²/g," ao quadrado ").replace(/³/g," ao cubo ").replace(/×/g," vezes ").replace(/÷/g," dividido por ").replace(/→/g,", ").replace(/≠/g," diferente de ").replace(/≥/g," maior ou igual a ").replace(/≤/g," menor ou igual a ").replace(/√/g," raiz quadrada de ").replace(/Δ/g," delta ").replace(/π/g," pi ").replace(/[█░│|]/g," ").replace(/\s+/g," ").trim();
 }
@@ -8906,7 +9093,7 @@ function speakCurrent(){
   speechSynthesis.cancel();
   const chunk=speech.chunks[speech.index];
   const utter=new SpeechSynthesisUtterance(cleanSpeech(chunk.text));
-  const voice=pickVoice(); utter.lang=(voice&&voice.lang)||"pt-BR"; if(voice)utter.voice=voice; utter.rate=speech.rate;
+  const voice=pickVoice(); utter.lang=(voice&&voice.lang)||"pt-BR"; if(voice)utter.voice=voice; utter.rate=speech.rate; utter.pitch=speech.pitch;
   utter.onend=()=>{if(gen!==speech.generation)return;if(speech.index+1<speech.chunks.length){speech.index++;speakCurrent();}else stopSpeech();};
   utter.onerror=ev=>{if(gen!==speech.generation)return;if(ev.error==="canceled"||ev.error==="interrupted")return;if(speech.index+1<speech.chunks.length){speech.index++;speakCurrent();}else stopSpeech();};
   speech.active=true;speech.paused=false;renderSpeechbar();highlightSpeech();
@@ -8934,7 +9121,7 @@ function moveSpeech(delta){
   else if(next>=speech.chunks.length)stopSpeech();
   else{speech.index=next;speakCurrent();}
 }
-function setSpeechRate(rate){speech.rate=rate;if(speech.active)speakCurrent();else renderSpeechbar();}
+function setSpeechRate(rate){speech.rate=clampNumber(rate,0.6,1.6,1);persistVoicePrefs();if(speech.active)speakCurrent();else renderSpeechbar();}
 function highlightSpeech(){
   $$(".speaking").forEach(el=>el.classList.remove("speaking"));
   const chunk=speech.chunks[speech.index];if(!chunk||!chunk.targetId)return;
@@ -8953,7 +9140,8 @@ function renderSpeechbar(){
     '<div class="speech-label"><strong>'+esc(chunk.label||"Lendo")+'</strong><span>Trecho '+(speech.index+1)+' de '+speech.chunks.length+(speech.paused?" · pausado":"")+'</span></div>'+
     '<button type="button" data-speech="prev" aria-label="Trecho anterior">'+icon("chevL")+'</button>'+
     '<button type="button" data-speech="next" aria-label="Próximo trecho">'+icon("chevR")+'</button>'+
-    '<button type="button" class="rate" data-speech="rate" aria-label="Velocidade da leitura: '+String(speech.rate).replace(".",",")+' vezes. Toque para mudar">'+String(speech.rate).replace(".",",")+'x</button>'+
+    '<button type="button" class="rate" data-speech="rate" aria-label="Velocidade da leitura: '+fmtRate(speech.rate)+'. Toque para mudar">'+fmtRate(speech.rate)+'</button>'+
+    '<button type="button" data-speech="voice" aria-label="Escolher a voz, a velocidade e o tom">'+icon("sliders")+'</button>'+
     '<button type="button" data-speech="stop" aria-label="Parar a leitura">'+icon("x")+'</button></div>';
   $$("[data-speech]",bar).forEach(b=>b.addEventListener("click",()=>{
     const a=b.dataset.speech;
@@ -8961,7 +9149,8 @@ function renderSpeechbar(){
     else if(a==="stop")stopSpeech();
     else if(a==="prev")moveSpeech(-1);
     else if(a==="next")moveSpeech(1);
-    else if(a==="rate"){const rates=[0.75,1,1.25,1.5];setSpeechRate(rates[(rates.indexOf(speech.rate)+1)%rates.length]);}
+    else if(a==="voice")openVoiceSettings();
+    else if(a==="rate"){const rates=[0.75,1,1.25,1.5];setSpeechRate(rates.find(r=>r>speech.rate+0.001)||rates[0]);}
   }));
 }
 
@@ -9234,7 +9423,7 @@ function renderAuth(){
     '<div class="auth-stats">'+
       '<div class="card"><div class="stat">'+LICOES.length+'</div><p class="muted" style="margin-bottom:0">lições explicadas passo a passo</p></div>'+
       '<div class="card"><div class="stat">'+BANCO.length+'</div><p class="muted" style="margin-bottom:0">exercícios originais com correção explicada</p></div>'+
-      '<div class="card"><h3>'+icon("volume")+' Ouvir a lição</h3><p class="muted" style="margin-bottom:0">Leitura em voz alta em português, com pausa, velocidade e avanço por trechos.</p></div>'+
+      '<div class="card"><h3>'+icon("volume")+' Ouvir a lição</h3><p class="muted" style="margin-bottom:0">Leitura em voz alta em português, com a voz mais natural do seu aparelho, pausa, velocidade, tom e avanço por trechos.</p></div>'+
       '<div class="card"><h3>'+icon("target")+' Simulados e erros</h3><p class="muted" style="margin-bottom:0">Provas cronometradas, painel de desempenho e revisão do que você errou.</p></div>'+
     '</div><p class="notice" style="margin-top:18px"><strong>Atenção ao dia 21/03/2027:</strong> Receita Federal e Câmara de Sertãozinho caem no mesmo dia. As trilhas completas dos dois cargos principais estão aqui para você estudar e decidir com o desempenho na mão.</p>'+
     '<p class="muted" style="margin-top:14px"><strong>Quer outro concurso?</strong> Depois de entrar, use a aba <strong>Pedir</strong> para solicitar uma nova trilha — nem precisa já saber o cargo: dá para pedir a visão geral e decidir depois.</p></section>'+
@@ -9439,7 +9628,7 @@ function renderLesson(id){
     '<div class="lesson-layout"><article class="lesson-body">'+
       '<p class="eyebrow" style="color:'+materiaColor(lesson.materia)+'">'+esc(MATERIAS[lesson.materia].nome)+' · '+lesson.minutos+' minutos</p>'+
       '<h1>'+esc(lesson.titulo)+'</h1><p class="lead">'+esc(lesson.resumo)+'</p>'+
-       '<p>'+lesson.concursos.map(cid=>'<span class="pill">'+esc(concursoById(cid).nome)+'</span>').join(" ")+' '+(done?'<span class="pill good">'+icon("check")+' Concluída</span>':"")+'</p>'+(speechSupported()?'<div class="listen-row"><button class="listen-btn" type="button" data-listen-lesson><span class="play-dot" aria-hidden="true">'+icon("play")+'</span>Ouvir a lição</button><span class="listen-hint">Voz do aparelho · cerca de '+lesson.minutos+' min · controles na barrinha inferior</span></div>':'')+
+       '<p>'+lesson.concursos.map(cid=>'<span class="pill">'+esc(concursoById(cid).nome)+'</span>').join(" ")+' '+(done?'<span class="pill good">'+icon("check")+' Concluída</span>':"")+'</p>'+(speechSupported()?'<div class="listen-row"><button class="listen-btn" type="button" data-listen-lesson><span class="play-dot" aria-hidden="true">'+icon("play")+'</span>Ouvir a lição</button><button class="btn small ghost voice-btn" type="button" data-voice-settings aria-label="Escolher a voz, a velocidade e o tom da leitura">'+icon("sliders")+' Voz</button><span class="listen-hint">Voz: <span class="voice-current" data-voice-current>'+esc(currentVoiceLabel())+'</span> · cerca de '+lesson.minutos+' min · controles na barrinha inferior</span></div>':'')+
       '<section id="speech-intro"><h2 style="font-size:1.35rem">Para começar</h2><p>'+esc(lesson.intro)+'</p><p class="small muted"><strong>Referência do edital:</strong> '+esc(lesson.edital)+'</p></section>'+
       (lesson.professorAbertura?'<section class="callout professor"><h3>Aula do professor: como esta matéria cai</h3><p>'+esc(lesson.professorAbertura)+'</p></section>':"")+
       lesson.secoes.map((s,i)=>'<section id="speech-sec-'+i+'"><h2 style="font-size:1.45rem;margin-top:28px">'+esc(s.titulo)+'</h2>'+s.paragrafos.map(p=>'<p>'+esc(p)+'</p>').join("")+(s.lista?'<ul>'+s.lista.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul>':"")+'</section>').join("")+
@@ -9457,10 +9646,11 @@ function renderLesson(id){
         (prev?'<button class="btn" data-open-lesson="'+prev.id+'" type="button">← Anterior</button>':"")+
         (next?'<button class="btn primary" data-open-lesson="'+next.id+'" type="button">Próxima lição →</button>':"")+'</nav>'+
     '</article>'+
-    '<aside class="sticky"><section class="card"><h3>Nesta lição</h3><p class="muted">'+lesson.secoes.length+' seções · '+lesson.questoes.length+' exercícios · cerca de '+lesson.minutos+' minutos.</p><p class="small muted">Dica: ouça uma seção, pause na barrinha inferior e tente explicar com suas palavras antes de continuar.</p>'+(speechSupported()?'<p class="tiny muted">Se a voz sair em outro idioma, instale ou selecione uma voz em português do Brasil nas configurações de acessibilidade do aparelho.</p>':'<p class="error">Este navegador não oferece leitura em voz alta.</p>')+'</section></aside></div>');
+    '<aside class="sticky"><section class="card"><h3>Nesta lição</h3><p class="muted">'+lesson.secoes.length+' seções · '+lesson.questoes.length+' exercícios · cerca de '+lesson.minutos+' minutos.</p><p class="small muted">Dica: ouça uma seção, pause na barrinha inferior e tente explicar com suas palavras antes de continuar.</p>'+(speechSupported()?'<p class="small muted">Voz da leitura: <span class="voice-current" data-voice-current>'+esc(currentVoiceLabel())+'</span></p><button class="btn small ghost voice-btn" type="button" data-voice-settings>'+icon("sliders")+' Escolher voz, velocidade e tom</button>':'<p class="error">Este navegador não oferece leitura em voz alta.</p>')+'</section></aside></div>');
   bindConcursoButtons();
   $("[data-back-concurso]").addEventListener("click",()=>go("#/concurso/"+progress.lastConcurso));
   $$("[data-listen-lesson]").forEach(btn=>btn.addEventListener("click",()=>speakChunks(lessonSpeechChunks(lesson),0)));
+  $$("[data-voice-settings]").forEach(btn=>btn.addEventListener("click",openVoiceSettings));
   bindQuestions(lesson);
   tutorQuestionFocus=null;
   bindTutor("licao",lessonTutorContext(lesson));
