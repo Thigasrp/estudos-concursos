@@ -104,6 +104,19 @@ h3{font-size:1.12rem;margin:.2em 0 .4em}
 .choice-card:has(input:checked) span{color:var(--ink)}
 fieldset.field{border:0;padding:0;margin-left:0;margin-right:0}
 fieldset.field legend{font-weight:800;padding:0;margin-bottom:2px}
+.cargo-selector{margin-top:18px;border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.cargo-current{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:14px 16px;margin:14px 0}
+.cargo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.cargo-option{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface2)}
+.cargo-option.selected{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 25%,transparent)}
+.cargo-option h3{margin:0;font-size:1.08rem}
+.cargo-option p{margin:0}
+.cargo-option .spacer{flex:1}
+.cargo-option input{width:100%;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);padding:12px 14px}
+.cargo-option input:focus{border-color:var(--brand);outline:3px solid color-mix(in srgb,var(--brand) 22%,transparent)}
+.cargo-materias{display:flex;flex-wrap:wrap;gap:6px}
+#licoesTrilha{scroll-margin-top:84px}
+@media(max-width:900px){.cargo-grid{grid-template-columns:1fr}}
 @media(max-width:900px){.request-layout{grid-template-columns:1fr}}
 .notice{border-radius:15px;padding:14px 16px;background:var(--warn-bg);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
 .notice strong{color:var(--warn)}
@@ -6263,10 +6276,10 @@ $("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
 /* ---------- conta e progresso na nuvem (Firebase) ---------- */
-function defaultProgress(){return {completed:{},attempts:{},plan:{},simulados:[],lastLesson:null,lastConcurso:null,totalAnswers:0,createdAt:Date.now(),updatedAt:Date.now()};}
+function defaultProgress(){return {completed:{},attempts:{},plan:{},simulados:[],cargoChoices:{},lastLesson:null,lastConcurso:null,totalAnswers:0,createdAt:Date.now(),updatedAt:Date.now()};}
 function normalizeProgress(saved){
   const out=Object.assign(defaultProgress(),saved||{});
-  out.completed=out.completed||{};out.attempts=out.attempts||{};out.plan=out.plan||{};out.simulados=Array.isArray(out.simulados)?out.simulados:[];
+  out.completed=out.completed||{};out.attempts=out.attempts||{};out.plan=out.plan||{};out.simulados=Array.isArray(out.simulados)?out.simulados:[];out.cargoChoices=(out.cargoChoices&&typeof out.cargoChoices==="object"&&!Array.isArray(out.cargoChoices))?out.cargoChoices:{};
   return out;
 }
 function mergeProgress(cloud,local){
@@ -6274,11 +6287,14 @@ function mergeProgress(cloud,local){
   const simulados=a.simulados.slice();
   b.simulados.forEach(sim=>{if(!simulados.some(x=>x.at===sim.at&&x.concurso===sim.concurso))simulados.push(sim);});
   simulados.sort((x,y)=>(x.at||0)-(y.at||0));
+  const cargoChoices={};
+  [a.cargoChoices,b.cargoChoices].forEach(choices=>{Object.entries(choices||{}).forEach(([id,choice])=>{if(choice&&(!cargoChoices[id]||(choice.updatedAt||0)>=(cargoChoices[id].updatedAt||0)))cargoChoices[id]=choice;});});
   return normalizeProgress({
     completed:Object.assign({},a.completed,b.completed),
     attempts:Object.assign({},a.attempts,b.attempts),
     plan:Object.assign({},a.plan,b.plan),
     simulados,
+    cargoChoices,
     lastLesson:b.lastLesson||a.lastLesson,
     lastConcurso:b.lastConcurso||a.lastConcurso,
     totalAnswers:Math.max(a.totalAnswers||0,b.totalAnswers||0),
@@ -6591,15 +6607,118 @@ function countdownLabel(iso){
   const d=daysUntil(iso);
   if(d>1)return "faltam "+d+" dias";if(d===1)return "falta 1 dia";if(d===0)return "é hoje";return "data já passou";
 }
+
+/* ---------- escolha de cargo por concurso ----------
+   Cada concurso tem hoje UMA trilha pronta, de um cargo. A pessoa pode
+   estudar esse cargo, ficar na visão geral (matérias comuns, específicos
+   separados) ou pedir outro cargo do mesmo edital. A escolha fica em
+   progress.cargoChoices e salva na conta (Firestore) como o resto do
+   progresso; trocar de opção nunca apaga lições nem exercícios. */
+const COMMON_MATERIAS=["portugues","matematica","informatica"];
+function cargoChoiceFor(concursoId){
+  const choice=progress&&progress.cargoChoices?progress.cargoChoices[concursoId]:null;
+  if(!choice||!["cargo","geral","outro"].includes(choice.mode))return null;
+  return choice;
+}
+function cargoChoiceLabel(c,choice){
+  if(!choice)return "Você ainda não escolheu o cargo neste concurso";
+  if(choice.mode==="cargo")return "Cargo escolhido: "+c.cargo+" (trilha pronta)";
+  if(choice.mode==="geral")return "Visão geral do concurso — cargo ainda a decidir";
+  return "Outro cargo pedido: "+(choice.cargo||"a informar")+" (sem trilha pronta ainda)";
+}
+function commonMateriasFor(c){
+  return COMMON_MATERIAS.map(id=>({id,nome:MATERIAS[id].nome,count:lessonsFor(c.id,id).length})).filter(m=>m.count>0);
+}
+function setCargoChoice(c,mode,cargoName){
+  if(!progress.cargoChoices)progress.cargoChoices={};
+  progress.cargoChoices[c.id]={mode:mode,cargo:mode==="cargo"?c.cargo:(mode==="outro"?(cargoName||""):""),updatedAt:Date.now()};
+  progress.lastConcurso=c.id;
+  saveProgress();
+}
+function prefillRequestForOtherCargo(c,cargoName){
+  studyRequestDraft={
+    concurso:c.nome,
+    tipoPedido:"cargoEspecifico",
+    cargo:cargoName||"",
+    cidadeUf:c.id==="receita"?"":c.local,
+    banca:c.banca,
+    editalUrl:(c.fontes&&c.fontes[0])?c.fontes[0].url:"",
+    dataProva:c.dataProva||"",
+    observacoes:"Quero estudar para outro cargo do mesmo edital do concurso "+c.nome+". A trilha pronta hoje no site é a de "+c.cargo+", mas o cargo que eu quero é "+(cargoName||"(escrever o cargo)")+". Podem verificar a possibilidade de adicionar essa trilha conforme o edital vigente e provas anteriores?"
+  };
+  studyRequestError="";studyRequestSuccess="";
+}
+function cargoSelectorHTML(c){
+  const choice=cargoChoiceFor(c.id);
+  const mode=choice?choice.mode:"";
+  const common=commonMateriasFor(c);
+  const commonCount=common.reduce((n,m)=>n+m.count,0);
+  const specificCount=lessonsFor(c.id,"especificos").length;
+  const totalCount=lessonsFor(c.id).length;
+  const savedNote=guestMode
+    ?"No modo leitura a escolha vale só nesta visita. Crie uma conta para ela ficar salva e acompanhar você em qualquer aparelho."
+    :"A escolha fica salva na sua conta e você pode trocar quando quiser — trocar não apaga lições concluídas, exercícios nem simulados.";
+  const selectedPill='<span class="pill good">'+icon("check")+' Sua escolha atual</span>';
+  return '<section class="card cargo-selector" id="escolhaCargo" aria-labelledby="cargoTitle">'+
+    '<p class="eyebrow">Antes de estudar</p><h2 id="cargoTitle" style="font-size:1.5rem;margin-top:0">Qual cargo você quer estudar neste concurso?</h2>'+
+    '<div class="cargo-current" role="status"><div><strong>'+esc(cargoChoiceLabel(c,choice))+'</strong><p class="small muted" style="margin:4px 0 0">'+esc(savedNote)+'</p></div>'+
+    (choice?'<span class="pill '+(choice.mode==="outro"?"warn":"good")+'">'+(choice.mode==="cargo"?"Trilha pronta":choice.mode==="geral"?"Matérias comuns":"Aguardando verificação")+'</span>':'<span class="pill warn">Escolha uma opção abaixo</span>')+'</div>'+
+    '<div class="cargo-grid">'+
+    '<article class="cargo-option '+(mode==="cargo"?"selected":"")+'"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill good">Trilha pronta</span>'+(mode==="cargo"?selectedPill:"")+'</div>'+
+      '<h3>'+esc(c.cargo)+'</h3><p class="muted small">É o cargo que já tem trilha completa neste concurso: matérias comuns mais os conhecimentos específicos dele, no formato da prova.</p>'+
+      '<p class="small"><strong>'+totalCount+' lições</strong> · '+commonCount+' comuns + '+specificCount+' específicas</p><div class="spacer"></div>'+
+      '<button class="btn primary" type="button" data-cargo-mode="cargo" aria-pressed="'+(mode==="cargo")+'">'+(mode==="cargo"?"Continuar neste cargo":"Estudar para "+esc(c.cargo))+'</button></article>'+
+    '<article class="cargo-option '+(mode==="geral"?"selected":"")+'"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">Ainda não decidi</span>'+(mode==="geral"?selectedPill:"")+'</div>'+
+      '<h3>Visão geral do concurso</h3><p class="muted small">Comece pelas matérias comuns, que servem para os cargos do edital, e decida o cargo depois, com calma. Os específicos do cargo pronto ficam separados, mais abaixo.</p>'+
+      '<div class="cargo-materias">'+common.map(m=>'<span class="pill"><span class="materia-dot" style="background:'+materiaColor(m.id)+'"></span> '+esc(m.nome)+' · '+m.count+'</span>').join("")+'</div>'+
+      '<p class="small"><strong>'+commonCount+' lições comuns</strong> para começar agora</p><div class="spacer"></div>'+
+      '<button class="btn '+(mode==="geral"?"primary":"")+'" type="button" data-cargo-mode="geral" aria-pressed="'+(mode==="geral")+'">'+(mode==="geral"?"Continuar na visão geral":"Estudar a visão geral")+'</button></article>'+
+    '<article class="cargo-option '+(mode==="outro"?"selected":"")+'"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill warn">Sem trilha pronta</span>'+(mode==="outro"?selectedPill:"")+'</div>'+
+      '<h3>Outro cargo deste edital</h3><p class="muted small">Quer outro cargo do '+esc(c.nome)+'? Ele ainda <strong>não tem lições prontas</strong> aqui. Escreva o cargo e peça: vamos verificar a possibilidade conforme o edital vigente e provas anteriores.</p>'+
+      '<div class="field" style="margin:0"><label for="outroCargoInput">Cargo que você quer</label><input id="outroCargoInput" maxlength="160" placeholder="Ex.: outro cargo do edital…" value="'+esc(mode==="outro"?(choice.cargo||""):"")+'" autocomplete="off">'+
+      '<span class="hint" id="outroCargoHint">Ao pedir, o formulário da aba Pedir já vai preenchido com este concurso.</span></div>'+
+      '<p class="error hidden" id="outroCargoError" role="alert" style="margin:0"></p><div class="spacer"></div>'+
+      '<button class="btn accent" type="button" data-cargo-request>'+icon("send")+' Pedir este cargo</button></article>'+
+    '</div></section>';
+}
+function bindCargoSelector(c){
+  $$("[data-cargo-mode]").forEach(btn=>btn.addEventListener("click",()=>{
+    const mode=btn.dataset.cargoMode;
+    setCargoChoice(c,mode,"");
+    toast(mode==="cargo"?("Cargo escolhido: "+c.cargo+". Trilha pronta liberada abaixo."):"Visão geral escolhida: comece pelas matérias comuns abaixo.");
+    renderConcurso(c.id);
+    const target=$("#licoesTrilha");if(target)requestAnimationFrame(()=>window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-84),behavior:"instant"}));
+  }));
+  const input=$("#outroCargoInput");
+  const requestBtn=$("[data-cargo-request]");
+  function requestOtherCargo(){
+    const cargoName=input?input.value.trim().replace(/\s+/g," "):"";
+    if(!cargoName){
+      const err=$("#outroCargoError");
+      if(err){err.textContent="Escreva o cargo que você quer estudar — ou escolha a visão geral acima e decida depois, sem problema.";err.classList.remove("hidden");}
+      if(input)input.focus();
+      return;
+    }
+    setCargoChoice(c,"outro",cargoName);
+    prefillRequestForOtherCargo(c,cargoName);
+    toast("Cargo anotado. Confira o pedido já preenchido e toque em Enviar.");
+    go("#/pedir");
+  }
+  if(requestBtn)requestBtn.addEventListener("click",requestOtherCargo);
+  if(input)input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();requestOtherCargo();}});
+}
+
 function concursoCard(c){
   const p=concursoProgress(c.id);
+  const choice=cargoChoiceFor(c.id);
   const conflict=(c.id==="receita"||c.id==="sertaozinho")?'<span class="pill warn">'+icon("alert")+' Mesmo dia: 21/03/2027</span>':"";
   return '<article class="card hover"><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">'+esc(c.banca.split("—")[0].trim())+'</span>'+conflict+'</div>'+
-    '<h3 style="font-size:1.35rem;margin-top:12px">'+esc(c.nome)+'</h3><p class="muted" style="margin-top:0">'+esc(c.cargo)+'</p>'+
+    '<h3 style="font-size:1.35rem;margin-top:12px">'+esc(c.nome)+'</h3><p class="muted" style="margin-top:0">Trilha pronta: <strong>'+esc(c.cargo)+'</strong></p>'+
+    '<p style="margin:8px 0"><span class="pill '+(choice?(choice.mode==="outro"?"warn":"good"):"warn")+'">'+esc(choice?cargoChoiceLabel(c,choice):"Cargo ainda não escolhido")+'</span></p>'+
     '<p><strong>'+esc(c.dataLabel)+'</strong><br><span class="muted">'+esc(c.local)+' · '+countdownLabel(c.dataProva)+'</span></p>'+
     '<div class="progress" aria-label="Progresso de '+esc(c.nome)+': '+p.percent+'%"><span style="width:'+p.percent+'%"></span></div>'+
     '<p class="small muted">'+p.done+' de '+p.total+' lições concluídas · '+p.percent+'%</p>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-open-concurso="'+c.id+'" type="button">Abrir trilha</button><button class="btn" data-open-simulado="'+c.id+'" type="button">Simulado</button></div></article>';
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-open-concurso="'+c.id+'" type="button">Escolher cargo e estudar</button><button class="btn" data-open-simulado="'+c.id+'" type="button">Simulado</button></div></article>';
 }
 function bindConcursoButtons(root=document){
   $$("[data-open-concurso]",root).forEach(b=>b.addEventListener("click",()=>go("#/concurso/"+b.dataset.openConcurso)));
@@ -6735,7 +6854,7 @@ function renderHome(){
       '<div class="card"><div class="stat">'+s.attempts+'</div><p class="muted">questões respondidas</p></div>'+
       '<div class="card"><div class="stat">'+s.accuracy+'%</div><p class="muted">de acertos nas lições</p></div>'+
       '<div class="card"><div class="stat">'+s.wrong+'</div><p class="muted">erros para revisar</p></div></section>'+
-    '<div class="section-head"><div><h2>Suas quatro trilhas</h2><p>Cada concurso tem matérias comuns e específicos do edital.</p></div><button class="btn" data-go-plan type="button">Ver plano semanal</button></div>'+
+    '<div class="section-head"><div><h2>Suas quatro trilhas</h2><p>Abra um concurso e escolha o cargo: o que já tem trilha pronta, a visão geral ou outro cargo do edital.</p></div><button class="btn" data-go-plan type="button">Ver plano semanal</button></div>'+
     '<section class="grid two">'+CONCURSOS.map(concursoCard).join("")+'</section>'+
     '<section class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:min(320px,100%)"><h2 style="font-size:1.35rem;margin-top:0">Não achou o seu concurso?</h2><p class="muted" style="margin-bottom:0">Peça uma nova trilha. Vamos verificar a possibilidade de adicionar conforme o edital vigente e provas anteriores.</p></div><button class="btn accent" type="button" data-go-pedir>'+icon("send")+' Pedir um concurso</button></section>'+
     '<p class="notice" style="margin-top:18px"><strong>Conflito de agenda:</strong> Receita Federal e Câmara de Sertãozinho são no mesmo dia, 21/03/2027. Estude as duas trilhas, compare simulados e escolha a prova com dados — não no impulso.</p>'+
@@ -6755,7 +6874,7 @@ function renderHome(){
   if(searchTerm)doSearch();
 }
 function renderConcursos(){
-  pageShell("concursos",'<p class="eyebrow">Trilhas por edital</p><h1>Escolha o concurso</h1><p class="lead">Português e Matemática servem para várias provas. Informática pesa em CETESB e Coren-SP. Na Receita, entram Inglês, Fluência em Dados, Contabilidade, Tributário, Previdenciário e Aduaneira. Em Sertãozinho, não há Informática separada para Escriturário.</p>'+
+  pageShell("concursos",'<p class="eyebrow">Trilhas por edital</p><h1>Escolha o concurso e o cargo</h1><p class="lead">Cada concurso abaixo tem um cargo com trilha pronta. Ao abrir, você escolhe: estudar esse cargo, ficar na visão geral com as matérias comuns enquanto decide, ou pedir outro cargo do mesmo edital. Português e Matemática servem para várias provas. Informática pesa em CETESB e Coren-SP. Na Receita, entram Inglês, Fluência em Dados, Contabilidade, Tributário, Previdenciário e Aduaneira. Em Sertãozinho, não há Informática separada para Escriturário.</p>'+
     '<section class="grid two" style="margin-top:22px">'+CONCURSOS.map(concursoCard).join("")+'</section>'+
     '<section class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:min(320px,100%)"><h2 style="font-size:1.35rem;margin-top:0">Quer estudar para outro concurso?</h2><p class="muted" style="margin-bottom:0">Conte qual é o órgão e o cargo. Vamos verificar a possibilidade de montar a trilha a partir do edital vigente e de provas anteriores.</p></div><button class="btn accent" type="button" data-go-pedir>'+icon("send")+' Pedir um concurso</button></section>');
   bindConcursoButtons();
@@ -6764,25 +6883,53 @@ function renderConcurso(id){
   const c=concursoById(id);
   progress.lastConcurso=c.id;saveProgress();
   const lessons=lessonsFor(c.id,concursoFilter);
+  const choice=cargoChoiceFor(c.id);
+  const mode=choice?choice.mode:"";
+  const commonLessons=lessons.filter(l=>COMMON_MATERIAS.includes(l.materia));
+  const specificLessons=lessons.filter(l=>l.materia==="especificos");
   const p=concursoProgress(c.id);
   const materias=["todas","portugues","matematica","informatica","especificos"];
+  const emptyFilter='<p class="card muted">Não há lição separada desta matéria nesta trilha. Isso segue o edital: por exemplo, Sertãozinho não cobra Informática separada e a Receita cobra Fluência em Dados e Inglês nos Básicos.</p>';
+  let lessonsHTML="";
+  if(mode==="geral"||mode==="outro"){
+    const commonTitle=mode==="geral"?"Matérias comuns — comece por aqui":"Matérias comuns — avance enquanto o pedido é verificado";
+    const commonText=mode==="geral"
+      ?"Estas lições servem para os cargos do edital. Quando decidir o cargo, volte à escolha acima e foque nos específicos dele."
+      :"O cargo "+esc(choice.cargo||"pedido")+" ainda não tem lições prontas aqui. Enquanto verificamos o pedido, estas matérias comuns já adiantam seu estudo.";
+    lessonsHTML='<h3 style="font-size:1.25rem;margin-top:6px">'+commonTitle+'</h3><p class="muted">'+commonText+'</p>'+
+      '<section class="grid">'+(commonLessons.length?commonLessons.map((l,i)=>lessonRow(l,i)).join(""):emptyFilter)+'</section>'+
+      '<h3 style="font-size:1.25rem;margin-top:28px">Conhecimentos específicos do cargo pronto: '+esc(c.cargo)+'</h3>'+
+      '<p class="notice"><strong>Separado de propósito:</strong> estas lições são dos específicos de <strong>'+esc(c.cargo)+'</strong>, o cargo com trilha pronta — '+(mode==="geral"?"não necessariamente do cargo que você vai escolher. Estude se decidir por ele ou para conhecer a parte específica do edital.":"não são lições do cargo que você pediu. Só estude se quiser conhecer os específicos de "+esc(c.cargo)+".")+'</p>'+
+      '<section class="grid" style="margin-top:14px">'+(specificLessons.length?specificLessons.map((l,i)=>lessonRow(l,i)).join(""):emptyFilter)+'</section>';
+  }else{
+    lessonsHTML='<section class="grid">'+(lessons.length?lessons.map((l,i)=>lessonRow(l,i)).join(""):emptyFilter)+'</section>';
+  }
+  const lessonsHead=mode==="geral"
+    ?"Visão geral: matérias comuns primeiro, específicos do cargo pronto separados."
+    :mode==="outro"
+      ?"Cargo pedido sem trilha pronta: matérias comuns agora, específicos de "+esc(c.cargo)+" separados."
+      :mode==="cargo"
+        ?lessons.length+" lições da trilha de "+esc(c.cargo)+" no filtro atual. Toque para ler, ouvir e responder."
+        :lessons.length+" lições no filtro atual. Escolha o cargo acima ou toque numa lição para ler, ouvir e responder.";
   pageShell("concursos",
     '<div class="breadcrumb"><button type="button" data-back-concursos>Concursos</button><span aria-hidden="true">›</span><span>'+esc(c.nome)+'</span></div>'+
-    '<section class="hero" style="padding-top:0"><div><p class="eyebrow">'+esc(c.banca)+'</p><h1>'+esc(c.nome)+'</h1><p class="lead"><strong>'+esc(c.cargo)+'</strong> · '+esc(c.salario)+'</p>'+
+    '<section class="hero" style="padding-top:0"><div><p class="eyebrow">'+esc(c.banca)+'</p><h1>'+esc(c.nome)+'</h1><p class="lead">Trilha pronta para <strong>'+esc(c.cargo)+'</strong> · '+esc(c.salario)+'</p>'+
     '<p><span class="pill warn">'+icon("calendar")+' '+esc(c.dataLabel)+' · '+countdownLabel(c.dataProva)+'</span> <span class="pill">'+esc(c.local)+'</span></p>'+
     (c.aviso?'<p class="notice"><strong>Importante:</strong> '+esc(c.aviso)+'</p>':"")+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn accent" data-open-simulado="'+c.id+'" type="button">'+icon("target")+' Fazer simulado</button><a class="btn" href="#/fontes">Fontes oficiais</a></div></div>'+
-    '<aside class="card"><h2 style="font-size:1.3rem">Seu avanço nesta trilha</h2><div class="stat">'+p.percent+'%</div><div class="progress" style="margin:12px 0"><span style="width:'+p.percent+'%"></span></div><p class="muted">'+p.done+' de '+p.total+' lições concluídas.</p><p class="small muted">Matérias comuns contam para mais de um concurso quando o edital cobra o tema.</p></aside></section>'+
-    '<section class="grid two"><article class="card"><h2 style="font-size:1.35rem">Formato da prova</h2><p>'+esc(c.formato)+'</p><p class="muted">'+esc(c.minimo)+'</p></article>'+
+    '<aside class="card"><h2 style="font-size:1.3rem">Seu avanço nesta trilha</h2><p><span class="pill '+(choice?(choice.mode==="outro"?"warn":"good"):"warn")+'">'+esc(cargoChoiceLabel(c,choice))+'</span></p><div class="stat">'+p.percent+'%</div><div class="progress" style="margin:12px 0"><span style="width:'+p.percent+'%"></span></div><p class="muted">'+p.done+' de '+p.total+' lições concluídas.</p><p class="small muted">Matérias comuns contam para mais de um concurso quando o edital cobra o tema.</p></aside></section>'+
+    cargoSelectorHTML(c)+
+    '<section class="grid two" style="margin-top:16px"><article class="card"><h2 style="font-size:1.35rem">Formato da prova</h2><p>'+esc(c.formato)+'</p><p class="muted">'+esc(c.minimo)+'</p></article>'+
     '<article class="card"><h2 style="font-size:1.35rem">Estilo da banca</h2><p>'+esc(c.estiloBanca)+'</p></article></section>'+
     '<section class="card" style="margin-top:16px"><h2 style="font-size:1.35rem">Distribuição</h2><table><thead><tr><th>Matéria/bloco</th><th>Questões</th><th>Peso/mínimo</th></tr></thead><tbody>'+
     c.distribuicao.map(d=>'<tr><td><strong>'+esc(d.materia)+'</strong></td><td>'+esc(d.questoes)+'</td><td>'+esc(d.peso)+'</td></tr>').join("")+'</tbody></table></section>'+
-    '<div class="section-head"><div><h2>Lições da trilha</h2><p>'+lessons.length+' lições no filtro atual. Toque para ler, ouvir e responder.</p></div></div>'+
+    '<div class="section-head" id="licoesTrilha"><div><h2>Lições da trilha</h2><p>'+lessonsHead+'</p></div></div>'+
     '<div class="filters" role="group" aria-label="Filtrar por matéria">'+materias.map(m=>'<button type="button" data-filter="'+m+'" class="'+(concursoFilter===m?"active":"")+'">'+(m==="todas"?"Todas":esc(MATERIAS[m].nome))+'</button>').join("")+'</div>'+
-    '<section class="grid">'+(lessons.length?lessons.map((l,i)=>lessonRow(l,i)).join(""):'<p class="card muted">Não há lição separada desta matéria nesta trilha. Isso segue o edital: por exemplo, Sertãozinho não cobra Informática separada e a Receita cobra Fluência em Dados e Inglês nos Básicos.</p>')+'</section>');
+    lessonsHTML);
   bindConcursoButtons();
+  bindCargoSelector(c);
   $("[data-back-concursos]").addEventListener("click",()=>go("#/concursos"));
-  $$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{concursoFilter=b.dataset.filter;renderConcurso(c.id);}));
+  $$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{concursoFilter=b.dataset.filter;const y=window.scrollY;renderConcurso(c.id);window.scrollTo({top:y,behavior:"instant"});}));
 }
 
 /* ---------- lição e exercícios ---------- */
@@ -6970,7 +7117,7 @@ function importBackup(event){
     if(!data||data.app!=="estudos-concursos"||!data.progress)throw new Error("invalid");
     showModal("Importar backup?",'<p>O backup de <strong>'+esc(data.email||"outra conta")+'</strong> vai substituir o progresso atual de <strong>'+esc(currentUser.email||"visitante")+'</strong>'+(guestMode?' neste aparelho.':' na sua conta na nuvem, em todos os aparelhos.')+'</p>',[
       {label:"Cancelar"},{label:"Importar e substituir",className:"primary",onClick:()=>{
-        progress=Object.assign(defaultProgress(),data.progress);saveProgress();toast("Backup importado.");renderPerformance();
+        progress=normalizeProgress(data.progress);saveProgress();toast("Backup importado.");renderPerformance();
       }}]);
   }).catch(()=>toast("Não consegui ler esse backup. Confira se é o JSON baixado deste site."));
   event.target.value="";
@@ -7477,8 +7624,10 @@ function renderSimuladoIntro(concursoId){
   const seed=Math.floor(Math.random()*100000)+1;
   const items=cfg.montar(seed);
   simulado={concurso:c.id,phase:"intro",seed,items,answers:Array(items.length).fill(null),current:0,remaining:cfg.minutos*60,startedAt:0,duration:0,result:null,saved:false};
+  const simChoice=cargoChoiceFor(c.id);
   pageShell("simulado",'<div class="breadcrumb"><button type="button" data-back-sim>Simulados</button><span>›</span><span>'+esc(c.nome)+'</span></div>'+
-    '<section class="card" style="max-width:860px"><p class="eyebrow">'+esc(c.banca)+' · '+esc(c.cargo)+'</p><h1 style="font-size:clamp(2rem,5vw,3.2rem)">'+esc(cfg.titulo)+'</h1><p class="lead">'+esc(cfg.descricao)+'</p>'+
+    '<section class="card" style="max-width:860px"><p class="eyebrow">'+esc(c.banca)+' · '+esc(c.cargo)+'</p>'+
+    (simChoice&&simChoice.mode!=="cargo"?'<p class="notice"><strong>Este simulado é do cargo com trilha pronta ('+esc(c.cargo)+').</strong> '+(simChoice.mode==="outro"?"O cargo que você pediu ("+esc(simChoice.cargo||"")+") ainda não tem trilha nem simulado próprios.":"Você escolheu a visão geral; use o simulado para conhecer o formato, sabendo que os específicos são de "+esc(c.cargo)+".")+'</p>':"")+'<h1 style="font-size:clamp(2rem,5vw,3.2rem)">'+esc(cfg.titulo)+'</h1><p class="lead">'+esc(cfg.descricao)+'</p>'+
     '<ul><li><strong>'+items.length+' questões/itens</strong> sorteados das lições desta trilha.</li><li><strong>'+cfg.minutos+' minutos</strong> de cronômetro; ao zerar, finaliza sozinho.</li><li>Você pode ouvir enunciado e alternativas sem ver gabarito.</li><li>A correção explicada aparece no final e o resultado entra no seu desempenho, salvo na sua conta.</li>'+(c.id==="coren"?'<li><strong>Erro tira ponto:</strong> deixe em branco o item que não sabe.</li>':'<li>Sem desconto por erro: tente eliminar alternativas e responda tudo.</li>')+'</ul>'+
     '<button class="btn accent" id="startSim" type="button">'+icon("play")+' Começar agora</button></section>');
   $("[data-back-sim]").addEventListener("click",()=>go("#/simulado"));
