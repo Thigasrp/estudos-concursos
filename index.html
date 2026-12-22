@@ -10094,11 +10094,14 @@ function showInstallHelp(){
    3) TUTOR_PROXY_PADRAO: endereço do servidor intermediário do dono do
       site (ex.: Cloudflare Worker gratuito), que guarda a chave do
       OpenRouter como segredo no servidor, aceita pedidos só deste site,
-      só com modelos gratuitos e com limite de uso. Quando o dono publicar
-      o Worker, basta colar o endereço dele aqui embaixo e o tutor passa a
-      funcionar para todo mundo, sem ninguém precisar de chave própria.
-      Enquanto estiver vazio, vale a chave própria de cada aluno. */
-const TUTOR_PROXY_PADRAO="";
+      só com modelos gratuitos e com limite de uso. O Worker do dono já
+      está publicado (Cloudflare, plano gratuito) e o endereço dele está
+      aqui embaixo: o tutor funciona para qualquer pessoa logada, sem
+      precisar colar chave própria. Quem preferir, continua podendo usar
+      a própria chave gratuita (prioridade 2 acima).
+      O proxy espera POST com JSON {messages:[{role,content}]} e responde
+      JSON {text, model} ou {error}. Nenhuma chave fica neste código. */
+const TUTOR_PROXY_PADRAO="https://estudos-concursos-tutor.taypietro4.workers.dev";
 const TUTOR_LS_KEY="estudosConcursos.tutor.openrouterKey";
 const TUTOR_LS_PROXY="estudosConcursos.tutor.proxyUrl";
 const TUTOR_LS_MODEL="estudosConcursos.tutor.model";
@@ -10202,12 +10205,15 @@ async function tutorAsk(contextKey,question,opts){
     "Se não tiver certeza de lei, prazo ou número, diga que é preciso conferir na fonte oficial. Nunca invente gabarito. "+
     "Contexto do aluno:\n"+ctx);
   const history=opts.noHistory?[]:(tutorChats[contextKey]||[]).slice(-6).map(m=>({role:m.role==="user"?"user":"assistant",content:m.text}));
-  const payload={model:cfg.model||TUTOR_DEFAULT_MODEL,max_tokens:opts.maxTokens||750,temperature:(opts.temperature!==undefined?opts.temperature:0.4),
-    messages:[{role:"system",content:system},...history,{role:"user",content:question}]};
-  let url,headers={"Content-Type":"application/json"};
+  const messages=[{role:"system",content:system},...history,{role:"user",content:question}];
+  let url,payload,headers={"Content-Type":"application/json"};
   if(cfg.proxy){
+    /* Proxy do dono (Cloudflare Worker): só as mensagens. Modelo gratuito,
+       limite de tamanho e a chave escondida ficam do lado do servidor. */
     url=cfg.proxy;
+    payload={messages};
   }else{
+    payload={model:cfg.model||TUTOR_DEFAULT_MODEL,max_tokens:opts.maxTokens||750,temperature:(opts.temperature!==undefined?opts.temperature:0.4),messages};
     url="https://openrouter.ai/api/v1/chat/completions";
     headers["Authorization"]="Bearer "+cfg.key;
     headers["X-Title"]="Estudos Concursos";
@@ -10226,7 +10232,10 @@ async function tutorAsk(contextKey,question,opts){
   }
   if(timer)clearTimeout(timer);
   let data=null;try{data=await res.json();}catch(e){}
-  if(!res.ok)throw new Error(tutorErrorMessage(res.status,data&&data.error?String(data.error.message||""):""));
+  /* Proxy responde {text, model} ou {error}; OpenRouter direto responde
+     {choices:[...]} ou {error:{message}}. Aceita os dois formatos. */
+  const erroServidor=data&&data.error?(typeof data.error==="string"?data.error:String(data.error.message||"")):"";
+  if(!res.ok||erroServidor)throw new Error(tutorErrorMessage(res.ok?502:res.status,erroServidor));
   const text=data&&data.choices&&data.choices[0]&&data.choices[0].message?data.choices[0].message.content:
     (data&&(data.reply||data.text||data.content))||"";
   if(!text)throw new Error("O tutor respondeu vazio. Tente perguntar de outro jeito.");
