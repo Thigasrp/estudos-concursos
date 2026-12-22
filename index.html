@@ -292,7 +292,23 @@ th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.
 .speechbar button.main-play:hover{background:var(--accent-strong);color:#fff}
 .speechbar button.rate{border-radius:999px;width:auto;padding:0 12px;font-weight:900;font-size:.88rem;background:rgba(255,255,255,.14)}
 @media(max-width:640px){.speechbar .row{gap:2px;padding:7px 6px}.speechbar button{width:40px;height:40px;min-height:40px}.speechbar button.main-play{width:46px;height:46px}.speechbar button.rate{padding:0 9px}}
-.voice-btn{display:inline-flex;align-items:center;gap:7px}
+.voice-btn{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:10px 18px;border:2px solid var(--brand);background:var(--brand-soft);color:var(--ink);font-weight:900;border-radius:999px}
+.voice-btn:hover{background:var(--brand);color:var(--on-brand)}
+.voice-btn-full{width:100%;justify-content:center;border-radius:14px}
+.speechbar button.voice-pill{width:auto;border-radius:999px;padding:0 14px;gap:6px;font-weight:900;font-size:.88rem;background:rgba(255,255,255,.16);display:inline-flex;align-items:center}
+.voice-count{font-weight:900;margin:14px 0 8px}
+.voice-list{display:grid;gap:8px;margin:8px 0 4px}
+.voice-option{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:11px 14px;min-height:52px;line-height:1.35}
+.voice-option:hover{border-color:var(--brand)}
+.voice-option.in-use{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 25%,transparent)}
+.voice-option .voice-name{flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}
+.voice-option .voice-meta{display:block;font-weight:600;color:var(--muted);font-size:.84rem}
+.voice-tag{flex:none;font-size:.74rem;font-weight:900;border-radius:999px;padding:4px 9px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.voice-tag.good{background:var(--good-bg);color:var(--good);border-color:transparent}
+.voice-tag.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.voice-inuse{flex:none;font-size:.74rem;font-weight:900;border-radius:999px;padding:4px 9px;background:var(--brand);color:var(--on-brand)}
+.voice-test-one{flex:none;border:1.5px solid var(--brand);background:transparent;color:var(--brand);border-radius:999px;padding:7px 13px;min-height:40px;font-weight:900}
+.voice-test-one:hover{background:var(--brand-soft)}
 .voice-current{font-weight:800;color:var(--ink)}
 .voice-form .field{margin:14px 0}
 .voice-range-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;margin:14px 0}
@@ -8969,9 +8985,35 @@ function voiceScore(voice){
 }
 function portugueseVoices(){
   if(!speechSupported())return [];
+  const seen=new Set();
   return speechSynthesis.getVoices()
-    .filter(v=>String(v.lang||"").toLowerCase().replace("_","-").startsWith("pt"))
+    .filter(v=>{
+      const lang=String(v.lang||"").toLowerCase().replace("_","-");
+      const name=String(v.name||"");
+      if(!(lang.startsWith("pt")||/portugu[eê]s|portuguese/i.test(name)))return false;
+      const key=name.toLowerCase()+"|"+lang;
+      if(seen.has(key))return false;
+      seen.add(key);
+      return true;
+    })
     .sort((a,b)=>voiceScore(b)-voiceScore(a)||String(a.name).localeCompare(String(b.name),"pt-BR"));
+}
+/* Como a voz soa, em palavras simples para o painel. */
+function voiceKind(voice){
+  const name=String((voice&&voice.name)||"").toLowerCase();
+  if(/natural|neural/.test(name)||/francisca|antonio|antônio/.test(name))return {tag:"natural",cls:"good",natural:true,robotic:false};
+  if(/google/.test(name)&&/portugu/.test(name))return {tag:"Google · mais natural",cls:"good",natural:true,robotic:false};
+  if(/premium|enhanced|aprimorad/.test(name)||/luciana|felipe|fernanda|siri/.test(name))return {tag:"mais natural",cls:"good",natural:true,robotic:false};
+  if(/microsoft/.test(name))return {tag:"voz do Windows · robótica",cls:"warn",natural:false,robotic:true};
+  if(/espeak|festival|compact/.test(name))return {tag:"robótica",cls:"warn",natural:false,robotic:true};
+  return {tag:"voz do aparelho",cls:"",natural:false,robotic:false};
+}
+function isChromeWindows(){
+  const ua=String(navigator.userAgent||"");
+  return /Windows/i.test(ua)&&/Chrome\//i.test(ua)&&!/Edg\//i.test(ua);
+}
+function isWindows(){
+  return /Windows/i.test(String(navigator.userAgent||""));
 }
 function pickVoice(){
   if(!speechSupported())return null;
@@ -8995,21 +9037,41 @@ function currentVoiceLabel(){
 function refreshVoiceLabels(){
   $$("[data-voice-current]").forEach(el=>{el.textContent=currentVoiceLabel();});
 }
+/* No Chrome (principalmente no Windows) a lista de vozes chega atrasada:
+   getVoices() pode voltar vazio ou só com as vozes locais do Windows, e as
+   vozes do Google aparecem depois, no evento voiceschanged. Por isso a
+   gente pede a lista de novo por alguns segundos e atualiza o botão, o
+   nome da voz em uso e o painel aberto assim que ela muda. */
+function refreshVoices(){
+  if(!speechSupported())return [];
+  const all=speechSynthesis.getVoices();
+  pickVoice();
+  refreshVoiceLabels();
+  updateVoicePanel();
+  return all;
+}
+function ensureVoicesLoaded(){
+  if(!speechSupported())return;
+  refreshVoices();
+  (speech.voiceTimers||[]).forEach(t=>clearTimeout(t));
+  speech.voiceTimers=[100,300,600,1000,1500,2500,4000,6000].map(ms=>setTimeout(()=>{
+    refreshVoices();
+    if(ms>=4000){speech.voicesWaited=true;refreshVoiceLabels();updateVoicePanel();}
+  },ms));
+}
 if(speechSupported()){
   const savedPrefs=deviceVoicePrefs();
   if(savedPrefs){speech.voiceName=savedPrefs.voiceName;speech.voiceLang=savedPrefs.voiceLang;speech.rate=savedPrefs.rate;speech.pitch=savedPrefs.pitch;}
-  pickVoice();
-  setTimeout(()=>{speech.voicesWaited=true;refreshVoiceLabels();},2500);
-  if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",()=>{
-    pickVoice();refreshVoiceLabels();
-    const sel=$("#voiceSelect");
-    if(sel&&sel.options.length<=1&&$("#modalBackdrop").classList.contains("show"))openVoiceSettings();
-  });
+  const onVoicesChanged=()=>{speech.voicesWaited=true;refreshVoices();};
+  if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",onVoicesChanged);
+  else speechSynthesis.onvoiceschanged=onVoicesChanged;
+  ensureVoicesLoaded();
 }
 function fmtRate(v){return Number(v).toFixed(2).replace(".",",")+"x";}
 function fmtPitch(v){const n=Number(v);if(Math.abs(n-1)<0.01)return "normal";return (n<1?"mais grave ":"mais agudo ")+n.toFixed(2).replace(".",",");}
 function testVoice(){
   if(!speechSupported()){toast("Este navegador não oferece leitura em voz alta.");return;}
+  ensureVoicesLoaded();
   stopSpeech();
   const gen=++speech.generation;speech.testing=true;
   const utter=new SpeechSynthesisUtterance("Olá! É assim que eu vou ler suas lições. Respire, acompanhe com calma e bons estudos: você consegue!");
@@ -9018,51 +9080,158 @@ function testVoice(){
   utter.onerror=()=>{if(gen===speech.generation)speech.testing=false;};
   setTimeout(()=>{if(gen===speech.generation)speechSynthesis.speak(utter);},60);
 }
-function openVoiceSettings(){
-  if(!speechSupported()){toast("Este navegador não oferece leitura em voz alta.");return;}
+/* Aviso honesto quando a melhor voz daqui ainda é robótica — o caso do
+   Chrome no Windows: ele só traz as vozes antigas do Windows (Maria,
+   Daniel) e, quando a rede deixa, a do Google. As vozes naturais
+   Francisca e Antonio são do Microsoft Edge. */
+function voiceWarningHTML(pt,chosen){
+  const installSteps='<ul>'+
+    '<li><strong>Windows:</strong> Configurações → Hora e Idioma → Fala → Adicionar vozes → Português (Brasil). Depois feche e abra o navegador e volte aqui.</li>'+
+    '<li><strong>Android:</strong> Configurações → Acessibilidade → Saída de texto para voz → engrenagem do mecanismo de voz → Instalar dados de voz → Português (Brasil).</li>'+
+    '<li><strong>iPhone/iPad:</strong> Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Português (Brasil) → baixe uma voz Aprimorada ou Premium.</li></ul>';
+  if(!pt.length){
+    if(!speechSynthesis.getVoices().length&&!speech.voicesWaited){
+      return '<div class="voice-warn"><h3>Procurando as vozes do aparelho…</h3>'+
+        '<p style="margin:0">No Chrome a lista de vozes demora alguns segundos para chegar. Espere um pouquinho nesta tela que ela aparece aqui sozinha.</p></div>';
+    }
+    return '<div class="voice-warn"><h3>Não achei nenhuma voz em português neste navegador</h3>'+
+      '<p style="margin:0">Por isso a leitura pode sair robótica ou com sotaque de outro idioma. '+
+      (isWindows()?'O caminho mais rápido no Windows é abrir este mesmo site no <strong>Microsoft Edge</strong>: lá aparecem as vozes <strong>Francisca</strong> e <strong>Antonio (Natural)</strong>, bem mais naturais, sem instalar nada. Ou instale uma voz em português do Brasil no Windows:':'Instale uma voz em português do Brasil (é grátis) e volte aqui:')+'</p>'+installSteps+'</div>';
+  }
+  const best=pt[0];
+  const chosenKind=chosen?voiceKind(chosen):null;
+  if(chosen&&speech.voiceName&&chosenKind&&!chosenKind.natural&&voiceKind(best).natural&&best.name!==chosen.name){
+    return '<div class="voice-warn"><h3>Há uma voz mais natural aqui</h3>'+
+      '<p style="margin:0">Você está usando <strong>'+esc(chosen.name)+'</strong>, mas neste aparelho existe <strong>'+esc(best.name)+'</strong>, que soa bem melhor. Toque nela na lista abaixo ou escolha “Automática”.</p></div>';
+  }
+  if(!pt.some(v=>voiceKind(v).natural)){
+    return '<div class="voice-warn"><h3>Só achei voz robótica neste navegador</h3>'+
+      '<p style="margin:0">'+
+      (isChromeWindows()
+        ? 'Você está no <strong>Chrome do Windows</strong>: ele só oferece as vozes antigas do Windows, que são robóticas mesmo — não é defeito do site. Para ouvir com voz natural, abra este mesmo site no <strong>Microsoft Edge</strong> (já vem no Windows) e escolha <strong>Francisca</strong> ou <strong>Antonio (Natural)</strong> neste painel. Se preferir continuar no Chrome, instale uma voz em português do Brasil no Windows:'
+        : isWindows()
+        ? 'Neste navegador só apareceram as vozes antigas do Windows, que são robóticas. Abrindo este mesmo site no <strong>Microsoft Edge</strong> aparecem <strong>Francisca</strong> e <strong>Antonio (Natural)</strong>, bem mais naturais. Ou instale uma voz em português do Brasil no Windows:'
+        : 'As vozes em português deste aparelho são as antigas, mais robóticas. Instalar uma voz mais nova em português do Brasil melhora bastante:')+
+      '</p>'+installSteps+'</div>';
+  }
+  return "";
+}
+/* Trocar a voz vale na hora: a próxima leitura (e o trecho atual, se uma
+   lição estiver tocando) já sai com a voz nova. */
+function selectVoice(value,opts){
+  opts=opts||{};
+  if(value===""||value===null||value===undefined){speech.voiceName="";speech.voiceLang="";}
+  else{
+    const v=portugueseVoices()[Number(value)];
+    if(!v)return;
+    speech.voiceName=v.name;speech.voiceLang=v.lang||"";
+  }
+  const chosen=pickVoice();
+  persistVoicePrefs();
+  updateVoicePanel(true);
+  if(speech.active)speakCurrent();
+  if(!opts.quiet)toast(chosen?("Voz trocada para "+chosen.name+". Já vale na próxima leitura."):"Voz automática ligada: uso a mais natural deste aparelho.");
+}
+function voicePanelSignature(pt,chosen){
+  return pt.map(v=>v.name+"|"+(v.lang||"")).join(";")+"#"+(chosen?chosen.name:"")+"#"+speech.voiceName+"#"+(speech.voicesWaited?"1":"0");
+}
+/* Atualiza contagem, lista, seletor e aviso do painel aberto sem fechar
+   nem perder o foco — é o que faz as vozes aparecerem sozinhas quando o
+   Chrome entrega a lista atrasada. */
+function updateVoicePanel(force){
+  const box=$("#modalBox");
+  if(!box||!$("#modalBackdrop").classList.contains("show"))return;
+  const sel=$("#voiceSelect",box);
+  if(!sel)return;
   const pt=portugueseVoices();
+  const chosen=pickVoice();
+  const sig=voicePanelSignature(pt,chosen);
+  if(!force&&speech.voicePanelSignature===sig)return;
+  speech.voicePanelSignature=sig;
   let selectedIndex=-1;
   if(speech.voiceName){
     selectedIndex=pt.findIndex(v=>v.name===speech.voiceName&&(!speech.voiceLang||v.lang===speech.voiceLang));
     if(selectedIndex<0)selectedIndex=pt.findIndex(v=>v.name===speech.voiceName);
   }
   const savedMissing=!!(speech.voiceName&&pt.length&&selectedIndex<0);
-  const options='<option value=""'+(selectedIndex<0&&!savedMissing?" selected":"")+'>Automática — a mais natural deste aparelho</option>'+
-    pt.map((v,i)=>'<option value="'+i+'"'+(i===selectedIndex?" selected":"")+'>'+esc(v.name)+' · '+esc(v.lang||"pt")+(i===0?" · mais natural deste aparelho":"")+'</option>').join("");
-  const noPortuguese=pt.length?"":'<div class="voice-warn"><h3>Este aparelho ainda não tem voz em português</h3>'+
-    '<p style="margin:0">Por isso a leitura pode sair com sotaque de outro idioma. Instale uma voz em português do Brasil (é grátis) e volte aqui:</p><ul>'+
-    '<li><strong>Android:</strong> Configurações → Acessibilidade → Saída de texto para voz (ou Texto para fala) → engrenagem do mecanismo de voz → Instalar dados de voz → Português (Brasil).</li>'+
-    '<li><strong>iPhone/iPad:</strong> Ajustes → Acessibilidade → Conteúdo Falado → Vozes → Português (Brasil) → baixe uma voz; as marcadas como Aprimorada ou Premium soam bem melhor.</li>'+
-    '<li><strong>Windows:</strong> Configurações → Hora e Idioma → Fala → Adicionar vozes → Português (Brasil). No Microsoft Edge, as vozes Francisca e Antonio (Natural) costumam aparecer sozinhas e são as mais naturais.</li>'+
-    '</ul></div>';
+  sel.innerHTML='<option value=""'+(selectedIndex<0?" selected":"")+'>Automática — a mais natural deste aparelho'+(pt.length?" ("+esc(pt[0].name)+")":"")+'</option>'+
+    pt.map((v,i)=>'<option value="'+i+'"'+(i===selectedIndex?" selected":"")+'>'+esc(v.name)+' · '+esc(v.lang||"pt")+(chosen&&v.name===chosen.name?" · em uso":"")+'</option>').join("");
+  sel.disabled=!pt.length;
+  const count=$("#voiceCount",box);
+  if(count){
+    count.textContent=!pt.length
+      ? (speechSynthesis.getVoices().length||speech.voicesWaited?"Nenhuma voz em português encontrada neste navegador.":"Procurando vozes em português neste aparelho…")
+      : pt.length===1?"Encontrei 1 voz em português neste navegador. Toque nela para usar:"
+      :"Encontrei "+pt.length+" vozes em português neste navegador, da mais natural para a mais robótica. Toque em uma para usar:";
+  }
+  const warn=$("#voiceWarn",box);
+  if(warn)warn.innerHTML=voiceWarningHTML(pt,chosen);
+  const hint=$("#voiceHint",box);
+  if(hint){
+    hint.innerHTML='Usando agora: <strong data-voice-current>'+esc(currentVoiceLabel())+'</strong>'+
+      (savedMissing?'<br>A voz salva na sua conta ('+esc(speech.voiceName)+') não existe neste aparelho, então estou usando a melhor daqui. Sua escolha continua salva para os outros aparelhos.':"");
+  }
+  const list=$("#voiceList",box);
+  if(list){
+    const autoInUse=!speech.voiceName&&!!chosen;
+    list.innerHTML=
+      '<div class="voice-option'+(autoInUse?" in-use":"")+'">'+
+        '<button type="button" class="voice-name" data-voice-pick="" aria-pressed="'+autoInUse+'" style="border:0;background:transparent;text-align:left;padding:0;min-height:44px;cursor:pointer">Automática — a mais natural'+
+        '<span class="voice-meta">'+(pt.length?"Agora seria: "+esc(pt[0].name):"Escolhe sozinha quando as vozes chegarem")+'</span></button>'+
+        (autoInUse?'<span class="voice-inuse">em uso</span>':"")+
+      '</div>'+
+      pt.map((v,i)=>{
+        const kind=voiceKind(v);
+        const inUse=!!chosen&&v.name===chosen.name&&(v.lang||"")===(chosen.lang||"");
+        return '<div class="voice-option'+(inUse?" in-use":"")+'">'+
+          '<button type="button" class="voice-name" data-voice-pick="'+i+'" aria-pressed="'+inUse+'" style="border:0;background:transparent;text-align:left;padding:0;min-height:44px;cursor:pointer">'+esc(v.name)+
+          '<span class="voice-meta">'+esc(v.lang||"português")+(v.localService===false?" · voz online do navegador":" · voz instalada no aparelho")+'</span></button>'+
+          '<span class="voice-tag '+kind.cls+'">'+esc(kind.tag)+'</span>'+
+          (inUse?'<span class="voice-inuse">em uso</span>':"")+
+          '<button type="button" class="voice-test-one" data-voice-test="'+i+'">Ouvir</button>'+
+        '</div>';
+      }).join("");
+    $$("[data-voice-pick]",list).forEach(btn=>btn.addEventListener("click",()=>selectVoice(btn.dataset.voicePick)));
+    $$("[data-voice-test]",list).forEach(btn=>btn.addEventListener("click",()=>{selectVoice(btn.dataset.voiceTest,{quiet:true});testVoice();}));
+  }
+  refreshVoiceLabels();
+}
+function openVoiceSettings(){
   const box=$("#modalBox");
+  if(!speechSupported()){
+    box.innerHTML='<h2 id="modalTitle">Voz da leitura</h2>'+
+      '<p class="muted">Este navegador não oferece leitura em voz alta, então não há voz para escolher aqui. Abra o site no Chrome, no Microsoft Edge, no Safari ou no Firefox atualizados que o botão “Ouvir a lição” e a escolha de voz aparecem funcionando.</p>'+
+      '<div class="voice-actions"><button class="btn" type="button" id="voiceCloseBtn">Fechar</button></div>';
+    $("#modalBackdrop").classList.add("show");
+    $("#voiceCloseBtn",box).addEventListener("click",closeModal);
+    box.scrollTop=0;
+    $("#voiceCloseBtn",box).focus({preventScroll:true});
+    return;
+  }
+  ensureVoicesLoaded();
+  speech.voicePanelSignature="";
   box.innerHTML='<h2 id="modalTitle">Voz da leitura</h2>'+
-    '<p class="muted">A voz vem do seu aparelho ou navegador. O site já escolhe automaticamente a mais natural em português que encontrar — aqui você pode trocar, testar e ajustar do seu jeito. A escolha fica salva '+(currentUser&&!guestMode?"na sua conta e neste aparelho.":"neste aparelho e, quando você entrar, também na sua conta.")+'</p>'+
-    noPortuguese+
+    '<p class="muted">A voz vem do seu aparelho ou navegador — cada um tem as suas, umas naturais e outras robóticas. Aqui você vê todas as vozes em português que este navegador oferece, escolhe a melhor e testa na hora. A escolha fica salva '+(currentUser&&!guestMode?"na sua conta e neste aparelho.":"neste aparelho e, quando você entrar, também na sua conta.")+'</p>'+
+    '<div id="voiceWarn"></div>'+
+    '<p class="voice-count" id="voiceCount" role="status"></p>'+
+    '<div class="voice-list" id="voiceList"></div>'+
     '<div class="voice-form">'+
-    '<div class="field"><label for="voiceSelect">Voz em português</label>'+
-    '<select id="voiceSelect" '+(pt.length?"":"disabled")+'>'+options+'</select>'+
-    '<span class="hint">Usando agora: <strong data-voice-current>'+esc(currentVoiceLabel())+'</strong>'+
-    (savedMissing?'<br>A voz salva na sua conta ('+esc(speech.voiceName)+') não existe neste aparelho, então estou usando a melhor daqui. Sua escolha continua salva para os outros aparelhos.':"")+
-    '</span></div>'+
+    '<div class="field"><label for="voiceSelect">Ou escolha pelo seletor</label>'+
+    '<select id="voiceSelect"></select>'+
+    '<span class="hint" id="voiceHint"></span></div>'+
     '<div class="voice-range-row"><label for="voiceRate">Velocidade</label><span class="voice-range-value" id="voiceRateValue">'+fmtRate(speech.rate)+'</span>'+
     '<input type="range" id="voiceRate" min="0.6" max="1.6" step="0.05" value="'+speech.rate+'" aria-label="Velocidade da leitura"></div>'+
     '<div class="voice-range-row"><label for="voicePitch">Tom da voz</label><span class="voice-range-value" id="voicePitchValue">'+fmtPitch(speech.pitch)+'</span>'+
-    '<input type="range" id="voicePitch" min="0.7" max="1.3" step="0.05" value="'+speech.pitch+'" aria-label="Tom da voz"></div>'+
+    '<input type="range" id="voicePitch" min="0.7" max="1.3" step="0.05" value="'+speech.pitch+'" aria-label="Tom da leitura"></div>'+
     '</div>'+
     '<div class="voice-actions">'+
     '<button class="btn primary" type="button" id="voiceTestBtn">'+icon("volume")+' Testar a voz</button>'+
     '<button class="btn ghost" type="button" id="voiceResetBtn">Voltar ao padrão</button>'+
     '<button class="btn" type="button" id="voiceCloseBtn">Fechar</button></div>'+
-    '<p class="tiny muted" style="margin-top:12px">As mudanças valem na hora. Se uma lição estiver tocando, trocar a voz, a velocidade ou o tom recomeça o trecho atual já do jeito novo; o teste para a leitura atual.</p>';
+    '<p class="tiny muted" style="margin-top:12px">As mudanças valem na hora: a próxima leitura já sai com a voz nova. Se uma lição estiver tocando, trocar a voz, a velocidade ou o tom recomeça o trecho atual já do jeito novo; o teste para a leitura atual.</p>';
   $("#modalBackdrop").classList.add("show");
   const sel=$("#voiceSelect",box);
-  sel.addEventListener("change",()=>{
-    if(sel.value===""){speech.voiceName="";speech.voiceLang="";}
-    else{const v=portugueseVoices()[Number(sel.value)];if(v){speech.voiceName=v.name;speech.voiceLang=v.lang||"";}}
-    pickVoice();persistVoicePrefs();
-    if(speech.active)speakCurrent();
-  });
+  sel.addEventListener("change",()=>selectVoice(sel.value));
   const rateInput=$("#voiceRate",box),pitchInput=$("#voicePitch",box);
   rateInput.addEventListener("input",()=>{$("#voiceRateValue",box).textContent=fmtRate(rateInput.value);});
   rateInput.addEventListener("change",()=>{speech.rate=clampNumber(rateInput.value,0.6,1.6,1);persistVoicePrefs();if(speech.active)speakCurrent();else renderSpeechbar();});
@@ -9072,18 +9241,25 @@ function openVoiceSettings(){
   $("#voiceResetBtn",box).addEventListener("click",()=>{
     speech.voiceName="";speech.voiceLang="";speech.rate=1;speech.pitch=1;
     pickVoice();persistVoicePrefs();
+    rateInput.value="1";pitchInput.value="1";
+    $("#voiceRateValue",box).textContent=fmtRate(1);
+    $("#voicePitchValue",box).textContent=fmtPitch(1);
+    updateVoicePanel(true);
     if(speech.active)speakCurrent();
-    openVoiceSettings();
     toast("Voz voltou ao padrão: automática, velocidade e tom normais.");
   });
   $("#voiceCloseBtn",box).addEventListener("click",closeModal);
-  (pt.length?sel:$("#voiceTestBtn",box)).focus();
+  updateVoicePanel(true);
+  ensureVoicesLoaded();
+  box.scrollTop=0;
+  (portugueseVoices().length?sel:$("#voiceTestBtn",box)).focus({preventScroll:true});
 }
 function cleanSpeech(text){
   return String(text||"").replace(/[“”"]/g,"").replace(/m³/g," metros cúbicos ").replace(/m²/g," metros quadrados ").replace(/cm³/g," centímetros cúbicos ").replace(/cm²/g," centímetros quadrados ").replace(/km²/g," quilômetros quadrados ").replace(/x²/g," x ao quadrado ").replace(/²/g," ao quadrado ").replace(/³/g," ao cubo ").replace(/×/g," vezes ").replace(/÷/g," dividido por ").replace(/→/g,", ").replace(/≠/g," diferente de ").replace(/≥/g," maior ou igual a ").replace(/≤/g," menor ou igual a ").replace(/√/g," raiz quadrada de ").replace(/Δ/g," delta ").replace(/π/g," pi ").replace(/[█░│|]/g," ").replace(/\s+/g," ").trim();
 }
 function speakChunks(chunks,start){
-  if(!speechSupported()){toast("Este navegador não oferece leitura em voz alta.");return;}
+  if(!speechSupported()){toast("Este navegador não oferece leitura em voz alta. Tente no Chrome, no Edge, no Safari ou no Firefox.");return;}
+  ensureVoicesLoaded();
   speech.chunks=chunks.filter(c=>cleanSpeech(c.text));speech.index=Math.min(start||0,Math.max(0,speech.chunks.length-1));speech.active=true;speech.paused=false;
   speakCurrent();
 }
@@ -9141,7 +9317,7 @@ function renderSpeechbar(){
     '<button type="button" data-speech="prev" aria-label="Trecho anterior">'+icon("chevL")+'</button>'+
     '<button type="button" data-speech="next" aria-label="Próximo trecho">'+icon("chevR")+'</button>'+
     '<button type="button" class="rate" data-speech="rate" aria-label="Velocidade da leitura: '+fmtRate(speech.rate)+'. Toque para mudar">'+fmtRate(speech.rate)+'</button>'+
-    '<button type="button" data-speech="voice" aria-label="Escolher a voz, a velocidade e o tom">'+icon("sliders")+'</button>'+
+    '<button type="button" class="voice-pill" data-speech="voice" aria-label="Escolher a melhor voz, a velocidade e o tom">'+icon("sliders")+' Voz</button>'+
     '<button type="button" data-speech="stop" aria-label="Parar a leitura">'+icon("x")+'</button></div>';
   $$("[data-speech]",bar).forEach(b=>b.addEventListener("click",()=>{
     const a=b.dataset.speech;
@@ -9628,7 +9804,7 @@ function renderLesson(id){
     '<div class="lesson-layout"><article class="lesson-body">'+
       '<p class="eyebrow" style="color:'+materiaColor(lesson.materia)+'">'+esc(MATERIAS[lesson.materia].nome)+' · '+lesson.minutos+' minutos</p>'+
       '<h1>'+esc(lesson.titulo)+'</h1><p class="lead">'+esc(lesson.resumo)+'</p>'+
-       '<p>'+lesson.concursos.map(cid=>'<span class="pill">'+esc(concursoById(cid).nome)+'</span>').join(" ")+' '+(done?'<span class="pill good">'+icon("check")+' Concluída</span>':"")+'</p>'+(speechSupported()?'<div class="listen-row"><button class="listen-btn" type="button" data-listen-lesson><span class="play-dot" aria-hidden="true">'+icon("play")+'</span>Ouvir a lição</button><button class="btn small ghost voice-btn" type="button" data-voice-settings aria-label="Escolher a voz, a velocidade e o tom da leitura">'+icon("sliders")+' Voz</button><span class="listen-hint">Voz: <span class="voice-current" data-voice-current>'+esc(currentVoiceLabel())+'</span> · cerca de '+lesson.minutos+' min · controles na barrinha inferior</span></div>':'')+
+       '<p>'+lesson.concursos.map(cid=>'<span class="pill">'+esc(concursoById(cid).nome)+'</span>').join(" ")+' '+(done?'<span class="pill good">'+icon("check")+' Concluída</span>':"")+'</p>'+'<div class="listen-row"><button class="listen-btn" type="button" data-listen-lesson><span class="play-dot" aria-hidden="true">'+icon("play")+'</span>Ouvir a lição</button><button class="btn voice-btn" type="button" data-voice-settings aria-label="Escolher a melhor voz, a velocidade e o tom da leitura">'+icon("sliders")+' Voz: escolher a melhor</button><span class="listen-hint">Voz em uso: <span class="voice-current" data-voice-current>'+esc(currentVoiceLabel())+'</span> · cerca de '+lesson.minutos+' min · controles na barrinha inferior</span></div>'+
       '<section id="speech-intro"><h2 style="font-size:1.35rem">Para começar</h2><p>'+esc(lesson.intro)+'</p><p class="small muted"><strong>Referência do edital:</strong> '+esc(lesson.edital)+'</p></section>'+
       (lesson.professorAbertura?'<section class="callout professor"><h3>Aula do professor: como esta matéria cai</h3><p>'+esc(lesson.professorAbertura)+'</p></section>':"")+
       lesson.secoes.map((s,i)=>'<section id="speech-sec-'+i+'"><h2 style="font-size:1.45rem;margin-top:28px">'+esc(s.titulo)+'</h2>'+s.paragrafos.map(p=>'<p>'+esc(p)+'</p>').join("")+(s.lista?'<ul>'+s.lista.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul>':"")+'</section>').join("")+
@@ -9646,11 +9822,12 @@ function renderLesson(id){
         (prev?'<button class="btn" data-open-lesson="'+prev.id+'" type="button">← Anterior</button>':"")+
         (next?'<button class="btn primary" data-open-lesson="'+next.id+'" type="button">Próxima lição →</button>':"")+'</nav>'+
     '</article>'+
-    '<aside class="sticky"><section class="card"><h3>Nesta lição</h3><p class="muted">'+lesson.secoes.length+' seções · '+lesson.questoes.length+' exercícios · cerca de '+lesson.minutos+' minutos.</p><p class="small muted">Dica: ouça uma seção, pause na barrinha inferior e tente explicar com suas palavras antes de continuar.</p>'+(speechSupported()?'<p class="small muted">Voz da leitura: <span class="voice-current" data-voice-current>'+esc(currentVoiceLabel())+'</span></p><button class="btn small ghost voice-btn" type="button" data-voice-settings>'+icon("sliders")+' Escolher voz, velocidade e tom</button>':'<p class="error">Este navegador não oferece leitura em voz alta.</p>')+'</section></aside></div>');
+    '<aside class="sticky"><section class="card"><h3>Nesta lição</h3><p class="muted">'+lesson.secoes.length+' seções · '+lesson.questoes.length+' exercícios · cerca de '+lesson.minutos+' minutos.</p><p class="small muted">Dica: ouça uma seção, pause na barrinha inferior e tente explicar com suas palavras antes de continuar.</p>'+'<p class="small muted">Voz da leitura: <span class="voice-current" data-voice-current>'+esc(currentVoiceLabel())+'</span></p><button class="btn voice-btn voice-btn-full" type="button" data-voice-settings>'+icon("sliders")+' Voz: escolher a melhor</button>'+'</section></aside></div>');
   bindConcursoButtons();
   $("[data-back-concurso]").addEventListener("click",()=>go("#/concurso/"+progress.lastConcurso));
   $$("[data-listen-lesson]").forEach(btn=>btn.addEventListener("click",()=>speakChunks(lessonSpeechChunks(lesson),0)));
   $$("[data-voice-settings]").forEach(btn=>btn.addEventListener("click",openVoiceSettings));
+  ensureVoicesLoaded();
   bindQuestions(lesson);
   tutorQuestionFocus=null;
   bindTutor("licao",lessonTutorContext(lesson));
