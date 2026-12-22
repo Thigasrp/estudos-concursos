@@ -321,6 +321,15 @@ th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.
 .voice-warn h3{margin:0 0 6px;font-size:1.02rem}
 .voice-warn ul{margin:8px 0 0;padding-left:20px}
 .voice-warn li{margin:.35em 0}
+.voice-test-status{display:none;border-radius:14px;padding:13px 15px;margin:14px 0;line-height:1.5;border:1px solid var(--line);background:var(--surface2)}
+.voice-test-status.show{display:block}
+.voice-test-status.ok{background:var(--good-bg);border-color:transparent}
+.voice-test-status.warn{background:var(--warn-bg);border-color:transparent}
+.voice-test-status.error{background:var(--bad-bg);border-color:transparent}
+.speech-error{padding:0 14px 13px 74px;font-size:.87rem;line-height:1.45;color:rgba(255,255,255,.92)}
+.speechbar button.retry-pill{width:auto;height:42px;min-height:42px;border-radius:999px;padding:0 16px;margin-top:9px;background:var(--accent);color:#231300;font-weight:900;display:inline-flex;align-items:center}
+.speechbar button.retry-pill:hover{background:var(--accent-strong);color:#fff}
+@media(max-width:640px){.speech-error{padding-left:14px}}
 
 /* ---------- questões ---------- */
 .question{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--surface);margin:16px 0;box-shadow:var(--shadow)}
@@ -8716,7 +8725,7 @@ function showModal(title,body,actions){
   $$("[data-modal-action]",box).forEach(btn=>btn.addEventListener("click",()=>{const a=actions[Number(btn.dataset.modalAction)];closeModal();if(a.onClick)a.onClick();}));
   const first=$("button",box); if(first)first.focus();
 }
-function closeModal(){$("#modalBackdrop").classList.remove("show");if(typeof speech!=="undefined"&&speech.testing){speech.generation++;speech.testing=false;if(speechSupported())speechSynthesis.cancel();}}
+function closeModal(){$("#modalBackdrop").classList.remove("show");if(typeof speech!=="undefined"&&speech.testing){speech.generation++;speech.testing=false;if(speech.watchdog)clearTimeout(speech.watchdog);speech.watchdog=null;if(speech.voiceWaitTimer)clearTimeout(speech.voiceWaitTimer);speech.voiceWaitTimer=null;if(speechSupported()){try{speechSynthesis.cancel();speechSynthesis.resume();}catch(e){}}}}
 $("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
@@ -8929,7 +8938,7 @@ async function logout(switchAccount){
    a pessoa trocar/testar e salvar voz, velocidade e tom na conta e no
    aparelho. */
 const VOICE_LS_KEY="estudosConcursos.voicePrefs";
-const speech={chunks:[],index:0,rate:1,pitch:1,active:false,paused:false,generation:0,voice:null,voiceName:"",voiceLang:"",testing:false};
+const speech={chunks:[],index:0,rate:1,pitch:1,active:false,paused:false,generation:0,voice:null,voiceName:"",voiceLang:"",testing:false,utterances:[],currentUtterance:null,attemptVoice:null,started:false,watchdog:null,voiceWaitTimer:null,keepAlive:null,failedVoices:{},error:"",notice:"",statusText:"",testState:"",testStatus:""};
 function speechSupported(){return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;}
 function clampNumber(v,min,max,fallback){const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;}
 function normalizeVoicePrefs(saved){
@@ -9015,16 +9024,74 @@ function isChromeWindows(){
 function isWindows(){
   return /Windows/i.test(String(navigator.userAgent||""));
 }
+function voiceKey(voice){
+  return voice?(String(voice.name||"").toLowerCase()+"|"+String(voice.lang||"").toLowerCase()):"__default__";
+}
+/* Vozes em português na ordem de preferência: a salva na conta primeiro,
+   depois da mais natural para a mais robótica. */
+function orderedPortugueseVoices(){
+  const pt=portugueseVoices();
+  if(speech.voiceName){
+    const i=pt.findIndex(v=>v.name===speech.voiceName&&(!speech.voiceLang||v.lang===speech.voiceLang));
+    const j=i>=0?i:pt.findIndex(v=>v.name===speech.voiceName);
+    if(j>0){const chosen=pt.splice(j,1)[0];pt.unshift(chosen);}
+  }
+  return pt;
+}
+/* Fila de tentativas: a preferida primeiro; se ela falhar ou ficar muda,
+   a próxima é uma voz instalada no aparelho (local), porque as naturais
+   do Edge e a do Google são online e a rede da empresa pode bloquear o
+   serviço delas. Voz que já falhou nesta sessão não entra de novo. */
+function voiceCandidates(){
+  if(!speechSupported())return [];
+  const ordered=orderedPortugueseVoices();
+  if(ordered.length){
+    const alive=ordered.filter(v=>!speech.failedVoices[voiceKey(v)]);
+    if(alive.length<=1)return alive;
+    const rest=alive.slice(1).sort((a,b)=>(a.localService===false?1:0)-(b.localService===false?1:0));
+    return [alive[0]].concat(rest);
+  }
+  const all=speechSynthesis.getVoices();
+  if(!all.length)return speech.failedVoices.__default__?[]:[null];
+  const fallback=all.find(v=>v.default)||all[0];
+  return speech.failedVoices[voiceKey(fallback)]?[]:[fallback];
+}
 function pickVoice(){
   if(!speechSupported())return null;
-  const pt=portugueseVoices();
-  let chosen=null;
-  if(speech.voiceName){
-    chosen=pt.find(v=>v.name===speech.voiceName&&(!speech.voiceLang||v.lang===speech.voiceLang))||pt.find(v=>v.name===speech.voiceName)||null;
+  const candidates=voiceCandidates();
+  let chosen=candidates.length?candidates[0]:null;
+  if(!chosen&&candidates.length===0){
+    const ordered=orderedPortugueseVoices();
+    chosen=ordered[0]||speechSynthesis.getVoices()[0]||null;
   }
-  if(!chosen)chosen=pt[0]||speechSynthesis.getVoices()[0]||null;
   speech.voice=chosen;
   return chosen;
+}
+function speechErrorShort(code){
+  return {
+    "network":"a voz online não alcançou o serviço dela (a rede pode estar bloqueando)",
+    "synthesis-failed":"o navegador não conseguiu sintetizar a fala",
+    "synthesis-unavailable":"o serviço de voz está indisponível neste navegador",
+    "audio-busy":"a saída de áudio está ocupada por outro aplicativo",
+    "audio-hardware":"problema na saída de áudio do aparelho",
+    "language-unavailable":"o idioma português não está disponível nesta voz",
+    "voice-unavailable":"esta voz não está disponível agora",
+    "text-too-long":"o trecho era longo demais para esta voz",
+    "invalid-argument":"o navegador recusou o pedido de fala",
+    "not-allowed":"o navegador não permitiu falar agora",
+    "canceled":"a fala foi cancelada antes de sair",
+    "interrupted":"a fala foi interrompida antes de sair",
+    "sem-resposta":"a voz ficou muda e não começou a falar"
+  }[code]||("erro de voz: "+code);
+}
+function speechErrorText(code,voice){
+  let msg="Não consegui fazer a voz "+(voice?voice.name:"padrão do navegador")+" falar. Motivo: "+speechErrorShort(code)+" (código: "+code+").";
+  if(voice&&voice.localService===false){
+    msg+=" As vozes naturais do Edge e a do Google funcionam pela internet; em rede de empresa esse serviço costuma ser bloqueado. Escolha uma voz instalada no aparelho (como Maria ou Daniel) no painel de voz, ou teste em casa / nos dados móveis.";
+  }else{
+    msg+=" Confira o volume e a saída de som do aparelho, feche outras abas que estejam falando e tente de novo; se continuar, escolha outra voz no painel de voz.";
+  }
+  return msg;
 }
 function currentVoiceLabel(){
   if(!speechSupported())return "leitura não disponível neste navegador";
@@ -9069,16 +9136,189 @@ if(speechSupported()){
 }
 function fmtRate(v){return Number(v).toFixed(2).replace(".",",")+"x";}
 function fmtPitch(v){const n=Number(v);if(Math.abs(n-1)<0.01)return "normal";return (n<1?"mais grave ":"mais agudo ")+n.toFixed(2).replace(".",",");}
+/* Diagnóstico do teste de voz, visível no painel: preparando, começou,
+   terminou ou deu erro (com o motivo). */
+function setVoiceTestStatus(state,msg){
+  speech.testState=state;speech.testStatus=msg;
+  const el=$("#voiceTestStatus");
+  if(el){
+    const titles={info:"Testando a voz…",ok:"A voz respondeu.",warn:"Troquei de voz sozinho.",error:"A voz não saiu."};
+    el.className="voice-test-status show "+state;
+    el.innerHTML="<strong>"+esc(titles[state]||"Teste de voz.")+"</strong> "+esc(msg);
+  }
+  const retry=$("#voiceRetryBtn");
+  if(retry)retry.hidden=state!=="error";
+}
+function clearSpeechWatchdog(){
+  if(speech.watchdog)clearTimeout(speech.watchdog);
+  speech.watchdog=null;
+}
+/* Segura a referência da utterance até ela acabar: sem isso, Chrome e
+   Edge podem coletar o objeto no meio da fala e a voz some em silêncio. */
+function releaseUtterance(utter){
+  setTimeout(()=>{
+    const i=speech.utterances.indexOf(utter);
+    if(i>=0)speech.utterances.splice(i,1);
+    if(speech.currentUtterance===utter)speech.currentUtterance=null;
+  },400);
+}
+/* Espera a lista de vozes chegar (no Edge/Chrome ela pode vir vazia no
+   primeiro instante) antes de falar; se não vier, fala com a padrão. */
+function waitForVoices(gen,cb,isTest){
+  if(!speechSupported()||speechSynthesis.getVoices().length){cb();return;}
+  if(isTest)setVoiceTestStatus("info","Carregando as vozes deste navegador…");
+  else{speech.statusText="Carregando as vozes do aparelho…";renderSpeechbar();}
+  let waited=0;
+  const tick=()=>{
+    if(gen!==speech.generation)return;
+    if(speechSynthesis.getVoices().length||waited>=1800){speech.voiceWaitTimer=null;cb();return;}
+    waited+=150;
+    speech.voiceWaitTimer=setTimeout(tick,150);
+  };
+  speech.voiceWaitTimer=setTimeout(tick,150);
+}
+/* Motor da fala, usado na lição e no teste: cancela e retoma antes de
+   falar, guarda a referência da utterance, vigia se a voz começa em até
+   4,5 segundos e, se ela falhar ou ficar muda, cai sozinho para a
+   próxima voz em português (de preferência uma instalada no aparelho),
+   avisando na tela. Só desiste depois de tentar as vozes disponíveis,
+   e aí mostra o motivo do erro. */
+function speakWithFallback(opts){
+  const text=cleanSpeech(opts.text);
+  let attempts=0;
+  const maxAttempts=5;
+  let lastError="";
+  let lastVoice=null;
+  function failAll(code,voice){
+    clearSpeechWatchdog();
+    speech.currentUtterance=null;
+    if(opts.onFail)opts.onFail(code,voice);
+  }
+  function tryNext(){
+    if(opts.gen!==speech.generation)return;
+    const candidates=voiceCandidates();
+    if(!candidates.length||attempts>=maxAttempts){
+      failAll(lastError||"voice-unavailable",lastVoice);
+      return;
+    }
+    const voice=candidates[0];
+    attempts++;
+    lastVoice=voice;
+    speech.attemptVoice=voice;
+    speech.started=false;
+    const utter=new SpeechSynthesisUtterance(text);
+    utter.lang=(voice&&voice.lang)||"pt-BR";
+    if(voice)utter.voice=voice;
+    utter.rate=clampNumber(speech.rate,0.6,1.6,1);
+    utter.pitch=clampNumber(speech.pitch,0.7,1.3,1);
+    utter.volume=1;
+    speech.utterances.push(utter);
+    speech.currentUtterance=utter;
+    let settled=false;
+    let speakAt=0;
+    function handleFailure(code){
+      if(opts.gen!==speech.generation||settled)return;
+      settled=true;
+      clearSpeechWatchdog();
+      lastError=code;
+      speech.failedVoices[voiceKey(voice)]=code;
+      /* Voz online muda ou sem rede quase sempre é o serviço inteiro
+         bloqueado (rede da empresa): marca as outras vozes online
+         também, para cair direto numa voz instalada no aparelho em
+         vez de esperar cada voz natural travar por vez. Escolher uma
+         delas na mão no painel libera a tentativa de novo. */
+      if(voice&&voice.localService===false&&(code==="network"||code==="sem-resposta"||code==="synthesis-unavailable")){
+        orderedPortugueseVoices().forEach(v=>{
+          if(v.localService===false)speech.failedVoices[voiceKey(v)]=code;
+        });
+      }
+      try{speechSynthesis.cancel();speechSynthesis.resume();}catch(e){}
+      releaseUtterance(utter);
+      const next=voiceCandidates()[0];
+      if(next!==undefined&&attempts<maxAttempts){
+        const msg="A voz "+(voice?voice.name:"padrão do navegador")+" não respondeu ("+speechErrorShort(code)+"). Troquei para "+(next?next.name:"a voz padrão do navegador")+" e vou tentar de novo.";
+        speech.notice=msg;
+        toast(msg);
+        if(opts.isTest)setVoiceTestStatus("warn",msg);
+        else renderSpeechbar();
+        refreshVoiceLabels();
+        updateVoicePanel(true);
+        setTimeout(tryNext,200);
+      }else{
+        failAll(code,voice);
+      }
+    }
+    utter.onstart=()=>{
+      if(opts.gen!==speech.generation||settled)return;
+      speech.started=true;
+      clearSpeechWatchdog();
+      if(opts.onStart)opts.onStart(voice);
+    };
+    utter.onend=()=>{
+      if(opts.gen!==speech.generation||settled)return;
+      /* Terminar em menos de 0,3s um trecho comprido é a voz muda do
+         Edge/Chrome disfarçada de sucesso: trata como falha e troca. */
+      if(text.length>=30&&speakAt&&Date.now()-speakAt<300){handleFailure("sem-resposta");return;}
+      settled=true;
+      clearSpeechWatchdog();
+      speech.currentUtterance=null;
+      releaseUtterance(utter);
+      if(opts.onEnd)opts.onEnd(voice);
+    };
+    utter.onerror=ev=>{
+      if(opts.gen!==speech.generation)return;
+      handleFailure((ev&&ev.error)||"synthesis-failed");
+    };
+    try{speechSynthesis.cancel();speechSynthesis.resume();}catch(e){}
+    setTimeout(()=>{
+      if(opts.gen!==speech.generation||settled)return;
+      try{
+        speechSynthesis.resume();
+        speakAt=Date.now();
+        speechSynthesis.speak(utter);
+      }catch(e){handleFailure("synthesis-failed");return;}
+      clearSpeechWatchdog();
+      speech.watchdog=setTimeout(function watchdogTick(){
+        if(opts.gen!==speech.generation||settled||speech.started)return;
+        if(speech.paused){speech.watchdog=setTimeout(watchdogTick,1000);return;}
+        handleFailure("sem-resposta");
+      },4500);
+    },90);
+  }
+  waitForVoices(opts.gen,tryNext,opts.isTest);
+}
 function testVoice(){
-  if(!speechSupported()){toast("Este navegador não oferece leitura em voz alta.");return;}
+  if(!speechSupported()){
+    setVoiceTestStatus("error","Este navegador não oferece leitura em voz alta. Abra o site no Microsoft Edge, no Chrome, no Safari ou no Firefox atualizados.");
+    toast("Este navegador não oferece leitura em voz alta.");
+    return;
+  }
   ensureVoicesLoaded();
   stopSpeech();
-  const gen=++speech.generation;speech.testing=true;
-  const utter=new SpeechSynthesisUtterance("Olá! É assim que eu vou ler suas lições. Respire, acompanhe com calma e bons estudos: você consegue!");
-  const voice=pickVoice();utter.lang=(voice&&voice.lang)||"pt-BR";if(voice)utter.voice=voice;utter.rate=speech.rate;utter.pitch=speech.pitch;
-  utter.onend=()=>{if(gen===speech.generation)speech.testing=false;};
-  utter.onerror=()=>{if(gen===speech.generation)speech.testing=false;};
-  setTimeout(()=>{if(gen===speech.generation)speechSynthesis.speak(utter);},60);
+  if(!voiceCandidates().length)speech.failedVoices={};
+  const gen=++speech.generation;
+  speech.testing=true;
+  speech.paused=false;
+  speech.error="";
+  const first=voiceCandidates()[0];
+  setVoiceTestStatus("info","Preparando o teste com a voz "+(first?first.name:"padrão do navegador")+". Se ela ficar muda por alguns segundos, troco sozinho para a próxima voz em português e aviso aqui.");
+  speakWithFallback({
+    text:"Olá! Esta é a voz que vai ler suas lições. Bons estudos!",
+    gen:gen,
+    isTest:true,
+    onStart:voice=>{
+      setVoiceTestStatus("ok","Começou a falar com a voz "+(voice?voice.name:"padrão do navegador")+". Se você está ouvindo, está funcionando.");
+    },
+    onEnd:voice=>{
+      speech.testing=false;
+      setVoiceTestStatus("ok","Teste terminou: a voz "+(voice?voice.name:"padrão do navegador")+" começou e terminou certinho. Pode usar o “Ouvir a lição”.");
+    },
+    onFail:(code,voice)=>{
+      speech.testing=false;
+      setVoiceTestStatus("error",speechErrorText(code,voice)+" Toque em “Tentar de novo” ou escolha outra voz na lista acima.");
+      toast("A voz não saiu: "+speechErrorShort(code)+". Veja o aviso no painel de voz.");
+    }
+  });
 }
 /* Aviso honesto quando a melhor voz daqui ainda é robótica — o caso do
    Chrome no Windows: ele só traz as vozes antigas do Windows (Maria,
@@ -9126,6 +9366,9 @@ function selectVoice(value,opts){
     if(!v)return;
     speech.voiceName=v.name;speech.voiceLang=v.lang||"";
   }
+  if(speech.voiceName)delete speech.failedVoices[voiceKey({name:speech.voiceName,lang:speech.voiceLang})];
+  else speech.failedVoices={};
+  speech.error="";
   const chosen=pickVoice();
   persistVoicePrefs();
   updateVoicePanel(true);
@@ -9213,6 +9456,7 @@ function openVoiceSettings(){
   box.innerHTML='<h2 id="modalTitle">Voz da leitura</h2>'+
     '<p class="muted">A voz vem do seu aparelho ou navegador — cada um tem as suas, umas naturais e outras robóticas. Aqui você vê todas as vozes em português que este navegador oferece, escolhe a melhor e testa na hora. A escolha fica salva '+(currentUser&&!guestMode?"na sua conta e neste aparelho.":"neste aparelho e, quando você entrar, também na sua conta.")+'</p>'+
     '<div id="voiceWarn"></div>'+
+    '<div id="voiceTestStatus" class="voice-test-status" role="status" aria-live="polite"></div>'+
     '<p class="voice-count" id="voiceCount" role="status"></p>'+
     '<div class="voice-list" id="voiceList"></div>'+
     '<div class="voice-form">'+
@@ -9226,9 +9470,10 @@ function openVoiceSettings(){
     '</div>'+
     '<div class="voice-actions">'+
     '<button class="btn primary" type="button" id="voiceTestBtn">'+icon("volume")+' Testar a voz</button>'+
+    '<button class="btn accent" type="button" id="voiceRetryBtn" hidden>Tentar de novo</button>'+
     '<button class="btn ghost" type="button" id="voiceResetBtn">Voltar ao padrão</button>'+
     '<button class="btn" type="button" id="voiceCloseBtn">Fechar</button></div>'+
-    '<p class="tiny muted" style="margin-top:12px">As mudanças valem na hora: a próxima leitura já sai com a voz nova. Se uma lição estiver tocando, trocar a voz, a velocidade ou o tom recomeça o trecho atual já do jeito novo; o teste para a leitura atual.</p>';
+    '<p class="tiny muted" style="margin-top:12px">As mudanças valem na hora: a próxima leitura já sai com a voz nova. Se uma lição estiver tocando, trocar a voz, a velocidade ou o tom recomeça o trecho atual já do jeito novo; o teste para a leitura atual. O botão “Testar a voz” mostra aqui em cima se a voz começou, terminou ou deu erro — e se a escolhida ficar muda, o site troca sozinho para a próxima voz em português e avisa.</p>';
   $("#modalBackdrop").classList.add("show");
   const sel=$("#voiceSelect",box);
   sel.addEventListener("change",()=>selectVoice(sel.value));
@@ -9238,8 +9483,9 @@ function openVoiceSettings(){
   pitchInput.addEventListener("input",()=>{$("#voicePitchValue",box).textContent=fmtPitch(pitchInput.value);});
   pitchInput.addEventListener("change",()=>{speech.pitch=clampNumber(pitchInput.value,0.7,1.3,1);persistVoicePrefs();if(speech.active)speakCurrent();});
   $("#voiceTestBtn",box).addEventListener("click",testVoice);
+  $("#voiceRetryBtn",box).addEventListener("click",()=>{speech.failedVoices={};testVoice();});
   $("#voiceResetBtn",box).addEventListener("click",()=>{
-    speech.voiceName="";speech.voiceLang="";speech.rate=1;speech.pitch=1;
+    speech.voiceName="";speech.voiceLang="";speech.rate=1;speech.pitch=1;speech.failedVoices={};speech.error="";
     pickVoice();persistVoicePrefs();
     rateInput.value="1";pitchInput.value="1";
     $("#voiceRateValue",box).textContent=fmtRate(1);
@@ -9250,6 +9496,7 @@ function openVoiceSettings(){
   });
   $("#voiceCloseBtn",box).addEventListener("click",closeModal);
   updateVoicePanel(true);
+  if(speech.testStatus)setVoiceTestStatus(speech.testState,speech.testStatus);
   ensureVoicesLoaded();
   box.scrollTop=0;
   (portugueseVoices().length?sel:$("#voiceTestBtn",box)).focus({preventScroll:true});
@@ -9257,47 +9504,180 @@ function openVoiceSettings(){
 function cleanSpeech(text){
   return String(text||"").replace(/[“”"]/g,"").replace(/m³/g," metros cúbicos ").replace(/m²/g," metros quadrados ").replace(/cm³/g," centímetros cúbicos ").replace(/cm²/g," centímetros quadrados ").replace(/km²/g," quilômetros quadrados ").replace(/x²/g," x ao quadrado ").replace(/²/g," ao quadrado ").replace(/³/g," ao cubo ").replace(/×/g," vezes ").replace(/÷/g," dividido por ").replace(/→/g,", ").replace(/≠/g," diferente de ").replace(/≥/g," maior ou igual a ").replace(/≤/g," menor ou igual a ").replace(/√/g," raiz quadrada de ").replace(/Δ/g," delta ").replace(/π/g," pi ").replace(/[█░│|]/g," ").replace(/\s+/g," ").trim();
 }
+/* Quebra o texto em trechos curtos, por frase, com no máximo ~180
+   caracteres: trecho longo é o que mais trava e fica mudo no Edge e no
+   Chrome. Frase maior que isso é cortada nas vírgulas e, se precisar,
+   nas palavras. Frases curtinhas vizinhas são juntadas até o limite
+   para a leitura não ficar picotada. */
+function splitSpeechText(text,maxLen){
+  const max=maxLen||180;
+  const clean=cleanSpeech(text).replace(/(\d)\.(\d)/g,"$1\u0001$2");
+  if(!clean)return [];
+  const sentences=clean.match(/[^.!?…]+[.!?…]+["')\]]*\s*|[^.!?…]+$/g)||[clean];
+  const pieces=[];
+  function pushPiece(piece){
+    const t=String(piece||"").trim();
+    if(t)pieces.push(t.replace(/\u0001/g,"."));
+  }
+  sentences.forEach(sentence=>{
+    const frase=sentence.trim();
+    if(!frase)return;
+    if(frase.length<=max){pushPiece(frase);return;}
+    const clauses=frase.split(/(?<=[,;:])\s+|\s+—\s+/).filter(Boolean);
+    let current="";
+    clauses.forEach(clause=>{
+      const part=clause.trim();
+      if(!part)return;
+      if(part.length>max){
+        if(current){pushPiece(current);current="";}
+        let line="";
+        part.split(/\s+/).forEach(word=>{
+          let w=word;
+          while(w.length>max){pushPiece(w.slice(0,max));w=w.slice(max);}
+          if(line&&line.length+1+w.length>max){pushPiece(line);line=w;}
+          else line=line?line+" "+w:w;
+        });
+        if(line)pushPiece(line);
+      }else if(current&&current.length+1+part.length>max){
+        pushPiece(current);
+        current=part;
+      }else{
+        current=current?current+" "+part:part;
+      }
+    });
+    if(current)pushPiece(current);
+  });
+  const packed=[];
+  pieces.forEach(piece=>{
+    const last=packed[packed.length-1];
+    if(last&&last.length+1+piece.length<=max)packed[packed.length-1]=last+" "+piece;
+    else packed.push(piece);
+  });
+  return packed;
+}
 function speakChunks(chunks,start){
-  if(!speechSupported()){toast("Este navegador não oferece leitura em voz alta. Tente no Chrome, no Edge, no Safari ou no Firefox.");return;}
+  if(!speechSupported()){toast("Este navegador não oferece leitura em voz alta. Tente no Microsoft Edge, no Chrome, no Safari ou no Firefox.");return;}
   ensureVoicesLoaded();
-  speech.chunks=chunks.filter(c=>cleanSpeech(c.text));speech.index=Math.min(start||0,Math.max(0,speech.chunks.length-1));speech.active=true;speech.paused=false;
+  if(!voiceCandidates().length)speech.failedVoices={};
+  const expanded=[];
+  (chunks||[]).forEach(chunk=>{
+    const parts=splitSpeechText(chunk.text,180);
+    parts.forEach((part,i)=>{
+      expanded.push({label:chunk.label,targetId:chunk.targetId,text:part,part:i+1,parts:parts.length});
+    });
+  });
+  speech.chunks=expanded;
+  speech.index=Math.min(start||0,Math.max(0,speech.chunks.length-1));
+  speech.active=!!speech.chunks.length;
+  speech.paused=false;
+  speech.error="";
+  speech.notice="";
+  if(!speech.chunks.length){toast("Não achei texto para ler aqui.");return;}
   speakCurrent();
 }
 function speakCurrent(){
   if(!speechSupported()||!speech.chunks[speech.index]){stopSpeech();return;}
   const gen=++speech.generation;
-  speechSynthesis.cancel();
   const chunk=speech.chunks[speech.index];
-  const utter=new SpeechSynthesisUtterance(cleanSpeech(chunk.text));
-  const voice=pickVoice(); utter.lang=(voice&&voice.lang)||"pt-BR"; if(voice)utter.voice=voice; utter.rate=speech.rate; utter.pitch=speech.pitch;
-  utter.onend=()=>{if(gen!==speech.generation)return;if(speech.index+1<speech.chunks.length){speech.index++;speakCurrent();}else stopSpeech();};
-  utter.onerror=ev=>{if(gen!==speech.generation)return;if(ev.error==="canceled"||ev.error==="interrupted")return;if(speech.index+1<speech.chunks.length){speech.index++;speakCurrent();}else stopSpeech();};
-  speech.active=true;speech.paused=false;renderSpeechbar();highlightSpeech();
-  setTimeout(()=>{if(gen===speech.generation)speechSynthesis.speak(utter);},60);
+  speech.active=true;
+  speech.paused=false;
+  speech.error="";
+  speech.statusText="Preparando a voz…";
+  renderSpeechbar();
+  highlightSpeech();
+  if(speech.keepAlive)clearInterval(speech.keepAlive);
+  speech.keepAlive=setInterval(()=>{
+    if(speech.active&&!speech.paused&&speechSupported()){
+      try{speechSynthesis.resume();}catch(e){}
+    }
+  },10000);
+  speakWithFallback({
+    text:chunk.text,
+    gen:gen,
+    isTest:false,
+    onStart:()=>{
+      speech.statusText="";
+      renderSpeechbar();
+    },
+    onEnd:()=>{
+      if(gen!==speech.generation)return;
+      speech.statusText="";
+      if(speech.index+1<speech.chunks.length){
+        speech.index++;
+        speakCurrent();
+      }else{
+        speech.notice="";
+        stopSpeech();
+      }
+    },
+    onFail:(code,voice)=>{
+      if(gen!==speech.generation)return;
+      if(speech.keepAlive)clearInterval(speech.keepAlive);
+      speech.keepAlive=null;
+      speech.statusText="";
+      speech.active=true;
+      speech.paused=false;
+      speech.error=speechErrorText(code,voice);
+      renderSpeechbar();
+      toast("A voz não saiu. Veja o motivo na barrinha e toque em “Tentar de novo”.");
+    }
+  });
+}
+function retrySpeech(){
+  speech.failedVoices={};
+  speech.error="";
+  speech.notice="";
+  ensureVoicesLoaded();
+  if(speech.chunks[speech.index])speakCurrent();
+  else renderSpeechbar();
 }
 function pauseResumeSpeech(){
-  if(!speechSupported()||!speech.active)return;
+  if(!speechSupported()||!speech.active||speech.error)return;
   if(speech.paused){
-    speechSynthesis.resume();speech.paused=false;renderSpeechbar();
-    setTimeout(()=>{if(speech.active&&!speechSynthesis.speaking&&!speechSynthesis.pending)speakCurrent();},350);
+    try{speechSynthesis.resume();}catch(e){}
+    speech.paused=false;
+    renderSpeechbar();
+    setTimeout(()=>{
+      if(speech.active&&!speech.paused&&!speech.error&&(!speechSynthesis.speaking&&!speechSynthesis.pending||speechSynthesis.paused))speakCurrent();
+    },600);
   }else{
-    speechSynthesis.pause();speech.paused=true;renderSpeechbar();
+    try{speechSynthesis.pause();}catch(e){}
+    speech.paused=true;
+    renderSpeechbar();
   }
 }
 function stopSpeech(){
-  speech.generation++;speech.active=false;speech.paused=false;
-  if(speechSupported())speechSynthesis.cancel();
+  speech.generation++;
+  speech.active=false;
+  speech.paused=false;
+  speech.testing=false;
+  speech.error="";
+  speech.notice="";
+  speech.statusText="";
+  clearSpeechWatchdog();
+  if(speech.voiceWaitTimer)clearTimeout(speech.voiceWaitTimer);
+  speech.voiceWaitTimer=null;
+  if(speech.keepAlive)clearInterval(speech.keepAlive);
+  speech.keepAlive=null;
+  speech.currentUtterance=null;
+  speech.utterances=[];
+  if(speechSupported()){
+    try{speechSynthesis.cancel();speechSynthesis.resume();}catch(e){}
+  }
   $$(".speaking").forEach(el=>el.classList.remove("speaking"));
   renderSpeechbar();
 }
 function moveSpeech(delta){
   if(!speech.chunks.length)return;
+  speech.failedVoices={};
+  speech.error="";
+  speech.notice="";
   const next=speech.index+delta;
   if(next<0){speech.index=0;speakCurrent();}
   else if(next>=speech.chunks.length)stopSpeech();
   else{speech.index=next;speakCurrent();}
 }
-function setSpeechRate(rate){speech.rate=clampNumber(rate,0.6,1.6,1);persistVoicePrefs();if(speech.active)speakCurrent();else renderSpeechbar();}
+function setSpeechRate(rate){speech.rate=clampNumber(rate,0.6,1.6,1);persistVoicePrefs();if(speech.active&&!speech.error)speakCurrent();else renderSpeechbar();}
 function highlightSpeech(){
   $$(".speaking").forEach(el=>el.classList.remove("speaking"));
   const chunk=speech.chunks[speech.index];if(!chunk||!chunk.targetId)return;
@@ -9306,22 +9686,35 @@ function highlightSpeech(){
 }
 function renderSpeechbar(){
   const bar=$("#speechbar");
+  if(!bar)return;
   document.body.classList.toggle("speech-on",!!speech.active);
   if(!speech.active){bar.className="speechbar";bar.innerHTML="";return;}
   const chunk=speech.chunks[speech.index]||{};
   const percent=speech.chunks.length?Math.round(((speech.index+1)/speech.chunks.length)*100):0;
   bar.className="speechbar show";
-  bar.innerHTML='<div class="speech-progress" aria-hidden="true"><span style="width:'+percent+'%"></span></div>'+
-    '<div class="row"><button type="button" class="main-play" data-speech="pause" aria-label="'+(speech.paused?"Continuar a leitura":"Pausar a leitura")+'">'+icon(speech.paused?"play":"pause")+'</button>'+
-    '<div class="speech-label"><strong>'+esc(chunk.label||"Lendo")+'</strong><span>Trecho '+(speech.index+1)+' de '+speech.chunks.length+(speech.paused?" · pausado":"")+'</span></div>'+
-    '<button type="button" data-speech="prev" aria-label="Trecho anterior">'+icon("chevL")+'</button>'+
-    '<button type="button" data-speech="next" aria-label="Próximo trecho">'+icon("chevR")+'</button>'+
-    '<button type="button" class="rate" data-speech="rate" aria-label="Velocidade da leitura: '+fmtRate(speech.rate)+'. Toque para mudar">'+fmtRate(speech.rate)+'</button>'+
-    '<button type="button" class="voice-pill" data-speech="voice" aria-label="Escolher a melhor voz, a velocidade e o tom">'+icon("sliders")+' Voz</button>'+
-    '<button type="button" data-speech="stop" aria-label="Parar a leitura">'+icon("x")+'</button></div>';
+  if(speech.error){
+    bar.innerHTML='<div class="speech-progress" aria-hidden="true"><span style="width:'+percent+'%"></span></div>'+
+      '<div class="row"><button type="button" class="main-play" data-speech="retry" aria-label="Tentar ler de novo">'+icon("play")+'</button>'+
+      '<div class="speech-label"><strong>A voz não saiu</strong><span>Trecho '+(speech.index+1)+' de '+speech.chunks.length+' · veja o motivo abaixo</span></div>'+
+      '<button type="button" class="voice-pill" data-speech="voice" aria-label="Escolher outra voz, a velocidade e o tom">'+icon("sliders")+' Voz</button>'+
+      '<button type="button" data-speech="stop" aria-label="Parar a leitura">'+icon("x")+'</button></div>'+
+      '<div class="speech-error" role="alert">'+esc(speech.error)+'<br><button type="button" class="retry-pill" data-speech="retry">Tentar de novo</button></div>';
+  }else{
+    const voice=speech.attemptVoice||speech.voice;
+    const subline=speech.notice||speech.statusText||("Trecho "+(speech.index+1)+" de "+speech.chunks.length+(speech.paused?" · pausado":"")+(voice?" · "+voice.name:""));
+    bar.innerHTML='<div class="speech-progress" aria-hidden="true"><span style="width:'+percent+'%"></span></div>'+
+      '<div class="row"><button type="button" class="main-play" data-speech="pause" aria-label="'+(speech.paused?"Continuar a leitura":"Pausar a leitura")+'">'+icon(speech.paused?"play":"pause")+'</button>'+
+      '<div class="speech-label"><strong>'+esc(chunk.label||"Lendo")+'</strong><span title="'+esc(subline)+'">'+esc(subline)+'</span></div>'+
+      '<button type="button" data-speech="prev" aria-label="Trecho anterior">'+icon("chevL")+'</button>'+
+      '<button type="button" data-speech="next" aria-label="Próximo trecho">'+icon("chevR")+'</button>'+
+      '<button type="button" class="rate" data-speech="rate" aria-label="Velocidade da leitura: '+fmtRate(speech.rate)+'. Toque para mudar">'+fmtRate(speech.rate)+'</button>'+
+      '<button type="button" class="voice-pill" data-speech="voice" aria-label="Escolher a melhor voz, a velocidade e o tom">'+icon("sliders")+' Voz</button>'+
+      '<button type="button" data-speech="stop" aria-label="Parar a leitura">'+icon("x")+'</button></div>';
+  }
   $$("[data-speech]",bar).forEach(b=>b.addEventListener("click",()=>{
     const a=b.dataset.speech;
     if(a==="pause")pauseResumeSpeech();
+    else if(a==="retry")retrySpeech();
     else if(a==="stop")stopSpeech();
     else if(a==="prev")moveSpeech(-1);
     else if(a==="next")moveSpeech(1);
