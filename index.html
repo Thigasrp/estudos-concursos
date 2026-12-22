@@ -78,6 +78,8 @@ h3{font-size:1.12rem;margin:.2em 0 .4em}
 .nav button{border:0;background:transparent;color:var(--muted);border-radius:16px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;font-weight:800;padding:4px 2px}
 .nav button.active{background:var(--brand);color:#fff}
 .nav .icon{width:21px;height:21px}
+.nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav[data-count="8"]{grid-template-columns:repeat(8,1fr)}
 .auth-shell{min-height:calc(100vh - 64px);display:grid;align-items:center;padding:28px 0 90px}
 .auth-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}
 .auth-card{box-shadow:var(--shadow);padding:26px}
@@ -205,6 +207,9 @@ th{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.
   tr{border-bottom:1px solid var(--line);padding:8px 0}
   td{border:0;padding:4px 0}
   .nav button{font-size:.64rem}
+  .nav[data-count="8"] button{font-size:.58rem;padding:4px 1px}
+  .nav[data-count="8"] .icon{width:19px;height:19px}
+  #adminTopBtn{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -6201,6 +6206,9 @@ let adminRequestsLoading = false;
 let adminRequestsError = "";
 let adminMessage = "";
 let adminSavingId = "";
+/* Conta administradora: só ela vê a aba Admin e todos os pedidos. A regra do
+   Firestore é quem realmente libera a leitura; isto aqui só mostra a aba. */
+const STUDY_REQUEST_ADMIN_EMAIL="taypietro4@gmail.com";
 
 function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function normalizeEmail(v){return String(v||"").trim().toLowerCase();}
@@ -6237,6 +6245,7 @@ function icon(name){
     upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
     alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
     send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+    shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/>',
     chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>'
   };
   return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.book)+'</svg>';
@@ -6539,23 +6548,27 @@ function renderTop(){
   if(currentUser){
     topActions.innerHTML='<span class="user-chip"><span class="avatar" aria-hidden="true">'+esc(initials(currentUser.name))+'</span>'+esc(firstName(currentUser.name))+'</span>'+
       (syncStatus?'<span class="pill sync-pill" id="syncStatus" role="status">'+esc(syncStatus)+'</span>':"")+
+      (isStudyRequestAdmin()?'<button class="btn small accent" id="adminTopBtn" type="button">'+icon("shield")+' Admin</button>':"")+
       '<button class="btn small ghost" id="switchAccountBtn" type="button">Trocar conta</button>'+
       '<button class="btn small" id="logoutBtn" type="button">'+icon("logout")+' Sair</button>';
     $("#logoutBtn").addEventListener("click",()=>logout(false));
+    const adminTop=$("#adminTopBtn");if(adminTop)adminTop.addEventListener("click",()=>go("#/admin"));
     $("#switchAccountBtn").addEventListener("click",()=>logout(true));
   }else{
     topActions.innerHTML='<span class="pill">Site público</span>';
   }
 }
 function renderNav(active){
-  if(!currentUser){nav.className="nav hidden";nav.innerHTML="";return;}
+  if(!currentUser){nav.className="nav hidden";nav.innerHTML="";delete nav.dataset.count;return;}
   const items=[
     ["inicio","Início","home","#/inicio"],["concursos","Concursos","book","#/concursos"],["plano","Plano","calendar","#/plano"],
     ["simulado","Simulado","target","#/simulado"],["desempenho","Desempenho","chart","#/desempenho"],["revisao","Erros","refresh","#/revisao"],
     ["pedir","Pedir","send","#/pedir"]
   ];
+  if(isStudyRequestAdmin())items.push(["admin","Admin","shield","#/admin"]);
   nav.className="nav";
-  nav.innerHTML=items.map(i=>'<button type="button" data-go="'+i[3]+'" class="'+(active===i[0]?"active":"")+'" aria-current="'+(active===i[0]?"page":"false")+'" '+(i[0]==="pedir"?'aria-label="Pedir um concurso" title="Pedir um concurso"':"")+'>'+icon(i[2])+'<span>'+i[1]+'</span></button>').join("");
+  nav.dataset.count=String(items.length);
+  nav.innerHTML=items.map(i=>'<button type="button" data-go="'+i[3]+'" class="'+(active===i[0]?"active":"")+'" aria-current="'+(active===i[0]?"page":"false")+'" '+(i[0]==="pedir"?'aria-label="Pedir um concurso" title="Pedir um concurso"':i[0]==="admin"?'aria-label="Administração — pedidos recebidos" title="Administração — pedidos recebidos"':"")+'>'+icon(i[2])+'<span>'+i[1]+'</span></button>').join("");
   $$("[data-go]",nav).forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 }
 function pageShell(active,html){
@@ -6593,6 +6606,7 @@ function bindConcursoButtons(root=document){
   $$("[data-open-simulado]",root).forEach(b=>b.addEventListener("click",()=>go("#/simulado/"+b.dataset.openSimulado)));
   $$("[data-open-lesson]",root).forEach(b=>b.addEventListener("click",()=>go("#/licao/"+b.dataset.openLesson)));
   $$("[data-go-pedir]",root).forEach(b=>b.addEventListener("click",()=>go("#/pedir")));
+  $$("[data-go-admin]",root).forEach(b=>b.addEventListener("click",()=>go("#/admin")));
 }
 function lessonRow(lesson,index){
   const done=!!progress.completed[lesson.id];
@@ -6715,6 +6729,7 @@ function renderHome(){
     '<p><span class="pill">'+esc(nextConcurso.nome)+'</span> <span class="pill">'+esc(MATERIAS[next.materia].nome)+'</span> <span class="pill">'+next.minutos+' min</span></p>'+
     '<button class="btn accent" data-open-lesson="'+next.id+'" type="button" style="width:100%">'+icon("play")+' '+(last&&next.id===last.id?"Continuar lição":"Começar lição")+'</button>'+
     '<div class="progress" style="margin-top:18px"><span style="width:'+pct(s.completed,s.totalLessons)+'%"></span></div><p class="small muted">'+s.completed+' de '+s.totalLessons+' lições concluídas no total</p></aside></section>'+
+    (isStudyRequestAdmin()?'<section class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))"><div style="flex:1;min-width:min(320px,100%)"><h2 style="font-size:1.35rem;margin-top:0">'+icon("shield")+' Administração</h2><p class="muted" style="margin-bottom:0">Você entrou com o e-mail administrador (<strong>'+esc(currentUser.email)+'</strong>). Os pedidos de concurso de todo mundo ficam na aba <strong>Admin</strong>, no menu de baixo.</p></div><button class="btn accent" type="button" data-go-admin>Ver pedidos recebidos</button></section>':"")+
     '<section class="kpi-row" aria-label="Resumo do progresso">'+
       '<div class="card"><div class="stat">'+pct(s.completed,s.totalLessons)+'%</div><p class="muted">do curso concluído</p></div>'+
       '<div class="card"><div class="stat">'+s.attempts+'</div><p class="muted">questões respondidas</p></div>'+
@@ -7173,7 +7188,6 @@ function studyRequestItem(req){
     (req.observacoes?'<p style="margin:10px 0 0">'+esc(req.observacoes)+'</p>':"")+link+
     '<p class="tiny muted" style="margin:12px 0 0">Enviado em '+esc(studyRequestDateLabel(req.createdAt))+'</p></article>';
 }
-const STUDY_REQUEST_ADMIN_EMAIL="taypietro4@gmail.com";
 const ADMIN_STATUS_OPTIONS=[
   ["novo","Novo"],
   ["em-analise","Em análise"],
@@ -7215,9 +7229,17 @@ async function loadAdminRequests(force){
   adminRequestsLoading=false;
   if(route().name==="pedir"||route().name==="admin"){
     const y=window.scrollY;
-    renderStudyRequest();
+    renderRequestView();
     window.scrollTo({top:y});
   }
+}
+function renderRequestView(){
+  if(route().name==="admin")renderAdmin();else renderStudyRequest();
+}
+function bindAdminControls(){
+  $$("[data-admin-status]").forEach(sel=>sel.addEventListener("change",handleAdminStatusChange));
+  const refreshAdmin=$("#refreshAdminRequests");
+  if(refreshAdmin)refreshAdmin.addEventListener("click",()=>{adminRequestsKey=null;adminMessage="";loadAdminRequests(true);renderRequestView();});
 }
 async function handleAdminStatusChange(event){
   const select=event.currentTarget;
@@ -7242,7 +7264,7 @@ async function handleAdminStatusChange(event){
   }
   adminSavingId="";
   const y=window.scrollY;
-  renderStudyRequest();
+  renderRequestView();
   window.scrollTo({top:y});
 }
 function adminRequestItem(req){
@@ -7285,10 +7307,32 @@ function adminRequestsSection(){
   }else{
     body='<p class="muted">Nenhum pedido recebido ainda. Quando alguém enviar pela aba Pedir, aparece aqui.</p>';
   }
-  return '<div class="section-head"><div><h2>Administração — pedidos recebidos</h2><p>Todos os pedidos de estudo, mais recentes primeiro. Só a sua conta vê esta área.</p></div>'+
+  return '<div class="section-head" id="adminPedidos"><div><h2>Administração — pedidos recebidos</h2><p>Todos os pedidos de estudo, mais recentes primeiro. Só a sua conta vê esta área.</p></div>'+
     '<button class="btn" type="button" id="refreshAdminRequests" '+(adminRequestsLoading?"disabled":"")+'>'+icon("refresh")+' '+(adminRequestsLoading?"Atualizando…":"Atualizar lista")+'</button></div>'+
     (adminMessage?'<div class="success" role="status">'+esc(adminMessage)+'</div>':"")+
     (adminRequestsError?'<div class="error" role="alert">'+esc(adminRequestsError)+'</div>':"")+body;
+}
+function renderAdmin(){
+  if(!isStudyRequestAdmin()){
+    const quem=guestMode?"Você está no modo leitura (visitante), sem conta.":("Você está logado como <strong>"+esc(currentUser.email||currentUser.name)+"</strong>.");
+    pageShell("admin",
+      '<p class="eyebrow">Administração</p><h1>Área de administração</h1>'+
+      '<section class="card" style="margin-top:18px"><h2 style="font-size:1.35rem;margin-top:0">Esta área é só da conta administradora</h2>'+
+      '<p class="muted">'+quem+' A aba <strong>Admin</strong> só aparece no menu quando a conta administradora entra com o e-mail dela — é lá que ficam os pedidos de concurso de todo mundo.</p>'+
+      '<p class="muted">Se você administra o site, saia e entre de novo com o seu e-mail principal, o mesmo da conta do Firebase. Se só quer pedir uma trilha, use a aba Pedir.</p>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn accent" type="button" data-go-pedir>'+icon("send")+' Pedir um concurso</button>'+
+      '<button class="btn" type="button" id="adminSwitchAccount">Trocar de conta</button></div></section>');
+    bindConcursoButtons();
+    const sw=$("#adminSwitchAccount");if(sw)sw.addEventListener("click",()=>logout(true));
+    return;
+  }
+  loadAdminRequests(false);
+  pageShell("admin",
+    '<p class="eyebrow">Administração</p><h1>Pedidos recebidos</h1>'+
+    '<p class="lead">Você entrou como administrador (<strong>'+esc(currentUser.email)+'</strong>), por isso esta aba <strong>Admin</strong> aparece no menu de baixo — só a sua conta vê ela. Aqui chegam os pedidos de concurso de todo mundo: confira o edital vigente e as provas anteriores, e mude o status de cada pedido.</p>'+
+    adminRequestsSection()+
+    '<footer class="footer">Para fazer um pedido como estudante, use a aba <a href="#/pedir">Pedir</a>.</footer>');
+  bindAdminControls();
 }
 function renderStudyRequest(){
   const loggedIn=!!(currentUser&&currentUser.uid&&!guestMode);
@@ -7312,6 +7356,7 @@ function renderStudyRequest(){
   pageShell("pedir",
     '<p class="eyebrow">Pedido de estudo</p><h1>Pedir um concurso</h1>'+
     '<p class="lead">Quer estudar para um concurso que ainda não está no site? Conte qual é. Vamos verificar a possibilidade de adicionar a trilha conforme o edital vigente e provas anteriores — começando pelas matérias comuns e depois focando no cargo, se você ainda estiver decidindo.</p>'+
+    (isStudyRequestAdmin()?'<div class="notice" style="margin-top:16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><strong>Você é o administrador</strong> ('+esc(currentUser.email)+'). Os pedidos de todo mundo ficam na aba <strong>Admin</strong>, no menu de baixo — e também no fim desta página.</span><button class="btn accent small" type="button" data-go-admin>'+icon("shield")+' Abrir Admin</button></div>':"")+
     '<div class="request-layout" style="margin-top:22px">'+
     '<section class="card" aria-labelledby="requestFormTitle"><h2 id="requestFormTitle" style="font-size:1.4rem;margin-top:0">Qual concurso você quer?</h2>'+
     (loggedIn
@@ -7365,9 +7410,8 @@ function renderStudyRequest(){
   $$("[data-request-auth]").forEach(b=>b.addEventListener("click",()=>goToAuthForRequest(b.dataset.requestAuth)));
   const retry=$("#retryLoadRequests");
   if(retry)retry.addEventListener("click",()=>{studyRequestsUid=null;loadStudyRequests(true);renderStudyRequest();});
-  $$("[data-admin-status]").forEach(sel=>sel.addEventListener("change",handleAdminStatusChange));
-  const refreshAdmin=$("#refreshAdminRequests");
-  if(refreshAdmin)refreshAdmin.addEventListener("click",()=>{adminRequestsKey=null;adminMessage="";loadAdminRequests(true);renderStudyRequest();});
+  bindAdminControls();
+  $$("[data-go-admin]").forEach(b=>b.addEventListener("click",()=>go("#/admin")));
   if(loggedIn)loadStudyRequests(false);
 }
 
@@ -7528,6 +7572,7 @@ function renderSimuladoResult(){
 function render(){
   const r=route();
   if(!currentUser&&(r.name==="pedir"||r.name==="pedido"||r.name==="pedir-concurso"))returnAfterAuth="#/pedir";
+  if(!currentUser&&r.name==="admin")returnAfterAuth="#/admin";
   if(!authReady&&!currentUser){stopSimTimer();renderAuth();return;}
   if(!currentUser){stopSimTimer();renderAuth();return;}
   if(r.name==="entrar"||r.name==="login"){go("#/inicio");return;}
@@ -7540,7 +7585,8 @@ function render(){
   else if(r.name==="simulado"){if(r.arg)renderSimuladoIntro(r.arg);else renderSimuladoHome();}
   else if(r.name==="desempenho")renderPerformance();
   else if(r.name==="revisao")renderReview();
-  else if(r.name==="pedir"||r.name==="pedido"||r.name==="pedir-concurso"||r.name==="admin")renderStudyRequest();
+  else if(r.name==="admin")renderAdmin();
+  else if(r.name==="pedir"||r.name==="pedido"||r.name==="pedir-concurso")renderStudyRequest();
   else if(r.name==="fontes")renderSources();
   else renderHome();
 }
