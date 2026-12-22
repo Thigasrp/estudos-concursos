@@ -6,8 +6,8 @@ Site público de estudos para os concursos CETESB (FCC), Coren-SP (Quadrix), Câ
 - 224 exercícios com correção imediata e explicação
 - Leitura em voz alta das lições (botão "Ouvir a lição")
 - Simulados cronometrados, plano de estudos até março/2027 e painel de desempenho
-- Cadastro simples com nome completo, e-mail e senha
+- Cadastro com nome completo, e-mail e senha, com conta e progresso salvos na nuvem (Firebase), acompanhando a pessoa em qualquer aparelho
 
-Aviso: é um site estático, sem servidor. O cadastro e o progresso ficam salvos apenas no navegador do aparelho usado, sem sincronização entre aparelhos. Não use senha importante (banco, e-mail) no cadastro.
+A conta e o progresso ficam salvos no Firebase (Authentication + Firestore), com cada pessoa acessando apenas o próprio progresso. Use uma senha própria para este site.
 
 Para acessar, abra o `index.html` ou a página publicada no GitHub Pages deste repositório.
