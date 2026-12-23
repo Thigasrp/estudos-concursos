@@ -564,6 +564,35 @@ body.speech-on .toast{bottom:calc(var(--nav-h) + 92px + max(env(safe-area-inset-
   main{padding:0}
   .card,.question{box-shadow:none}
 }
+
+/* ===== redesign editorial: menos vibe coding, mais leitura ===== */
+:root{--radius:10px;--radius-sm:8px;--shadow:none;--shadow-lg:0 8px 30px -18px rgba(16,38,46,.35)}
+body{background:var(--bg)}
+.topbar{background:var(--surface);backdrop-filter:none}
+.brand-mark{background:var(--brand-strong);border-radius:8px;box-shadow:none}
+.btn{border-radius:8px;font-weight:700;box-shadow:none}
+.btn.primary,.listen-btn{box-shadow:none}
+.eyebrow{background:transparent;color:var(--muted);padding:0;border-radius:0;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+.card,.callout{border-radius:10px;box-shadow:none}
+h1{font-weight:800}h2{font-weight:750}
+.lesson-body{font-size:1.07rem;line-height:1.82;max-width:66ch}
+.lesson-body p{margin:1em 0}
+.lesson-body section{padding:0;margin:0 0 8px;border-top:1px solid var(--line);padding-top:26px;margin-top:26px;border-radius:0}
+.lesson-body section:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.lesson-body h2{font-size:1.45rem;margin:.1em 0 .6em}
+.lesson-body h3{font-size:1.08rem;margin:1.4em 0 .4em}
+.lesson-body ul,.lesson-body ol{margin:.8em 0;padding-left:22px}
+.lesson-body li{margin:.55em 0}
+.lesson-body li::marker{color:var(--brand);font-weight:800}
+.callout{padding:16px 18px;border-left:3px solid var(--brand);background:var(--surface)}
+.callout.example{border-left-color:var(--brand);background:var(--surface)}
+.callout.macete{border-left-color:var(--good);background:var(--surface)}
+.callout.pegadinha{border-left-color:var(--accent-strong);background:var(--surface)}
+.callout h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+table{font-size:.95rem}
+th{text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink)}
+.pill{border-radius:6px}
+@media(max-width:640px){.lesson-body{font-size:1.04rem;line-height:1.78}}
 </style>
 </head>
 <body>
@@ -11811,6 +11840,38 @@ render();
       }).catch(function(){/* sem service worker: segue normal */});
     }
   }
+})();
+</script>
+
+<script>
+// quebra paragrafos gigantes da licao em blocos legiveis
+(function(){
+  function quebrar(raiz){
+    raiz.querySelectorAll('.lesson-body p').forEach(function(p){
+      if(p.dataset.quebrado||p.textContent.length<460)return;
+      if(p.querySelector('a,button,input,select,table,ul,ol'))return;
+      var html=p.innerHTML;
+      var partes=html.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9“"])/);
+      if(partes.length<3)return;
+      var blocos=[],atual='';
+      partes.forEach(function(frase){
+        if((atual+' '+frase).replace(/<[^>]+>/g,'').length>330&&atual){blocos.push(atual);atual=frase}
+        else atual=atual?atual+' '+frase:frase;
+      });
+      if(atual)blocos.push(atual);
+      if(blocos.length<2)return;
+      p.dataset.quebrado='1';
+      p.innerHTML=blocos[0];
+      var ref=p;
+      blocos.slice(1).forEach(function(b){
+        var novo=document.createElement('p');novo.dataset.quebrado='1';novo.innerHTML=b;
+        ref.after(novo);ref=novo;
+      });
+    });
+  }
+  var obs=new MutationObserver(function(){quebrar(document)});
+  obs.observe(document.body,{childList:true,subtree:true});
+  quebrar(document);
 })();
 </script>
 </body>
