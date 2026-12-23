@@ -775,6 +775,11 @@ a{color:var(--brand)}
 .pill{border:1px solid var(--line);border-radius:1000px;background:var(--surface)}
 .progress{background:var(--line)}
 .progress>span{background:var(--brand)}
+
+.eyebrow,.hero .eyebrow,.hero aside .eyebrow{background:transparent!important;color:var(--brand);padding:0}
+.searchbar .btn.primary,.hero .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+html[data-theme="dark"] .searchbar .btn.primary{background:#f4f4f8;color:#202230;border-color:#f4f4f8}
+@media(prefers-color-scheme:dark){.searchbar .btn.primary{background:#f4f4f8;color:#202230;border-color:#f4f4f8}}
 </style>
 </head>
 <body>
