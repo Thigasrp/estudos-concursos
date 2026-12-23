@@ -791,6 +791,223 @@ html[data-theme="dark"] .rank-card .btn.accent{background:#fff;border-color:#fff
 html[data-theme="dark"] .btn.primary{background:#f4f4f8;border-color:#f4f4f8;color:#202230}
 @media(prefers-color-scheme:dark){.btn.primary{background:#f4f4f8;border-color:#f4f4f8;color:#202230}}
 html[data-theme="light"] .btn.primary{background:#202230;border-color:#202230;color:#fff}
+
+/* ============================================================
+   Design system — Estudos Concursos
+   Produto educacional sóbrio: tinta, superfície, um destaque.
+   ============================================================ */
+:root{
+  --bg:#F6F7F9;--bg2:#EEF1F4;--surface:#FFFFFF;--surface2:#F6F7F9;--sidebar:#FFFFFF;
+  --ink:#17202A;--muted:#596675;--line:#E2E6EA;
+  --brand:#2563EB;--brand-strong:#1D4ED8;--brand-soft:#EAF0FE;--on-brand:#FFFFFF;
+  --accent:#2563EB;--accent-strong:#1D4ED8;--accent-ink:#1D4ED8;--accent-soft:#EAF0FE;
+  --good:#15803D;--good-bg:#E7F6EC;--bad:#DC2626;--bad-bg:#FDECEC;
+  --warn:#B45309;--warn-bg:#FDF3E0;
+  --radius:8px;--radius-sm:6px;--shadow:0 1px 2px rgba(23,32,42,.05);--shadow-lg:0 8px 24px rgba(23,32,42,.12);
+  --side-w:232px;--top-h:60px;--read-size:17px;
+  --mat:#B45309;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#101214;--bg2:#14171A;--surface:#191D21;--surface2:#20252A;--sidebar:#14171A;
+  --ink:#F1F3F5;--muted:#A2ABB5;--line:#2B3137;
+  --brand:#3B82F6;--brand-strong:#2563EB;--brand-soft:#1B2A45;
+  --accent:#3B82F6;--accent-strong:#2563EB;--accent-ink:#93C5FD;--accent-soft:#1B2A45;
+  --good:#22C55E;--good-bg:#12291B;--bad:#EF4444;--bad-bg:#2E1616;
+  --warn:#F59E0B;--warn-bg:#2C2110;--shadow:none;--shadow-lg:0 8px 24px rgba(0,0,0,.45);
+}}
+html[data-theme="light"]{color-scheme:light;--bg:#F6F7F9;--bg2:#EEF1F4;--surface:#FFFFFF;--surface2:#F6F7F9;--sidebar:#FFFFFF;--ink:#17202A;--muted:#596675;--line:#E2E6EA;--brand:#2563EB;--brand-strong:#1D4ED8;--brand-soft:#EAF0FE;--accent:#2563EB;--accent-strong:#1D4ED8;--accent-ink:#1D4ED8;--accent-soft:#EAF0FE;--good:#15803D;--good-bg:#E7F6EC;--bad:#DC2626;--bad-bg:#FDECEC;--warn:#B45309;--warn-bg:#FDF3E0;--shadow:0 1px 2px rgba(23,32,42,.05)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#101214;--bg2:#14171A;--surface:#191D21;--surface2:#20252A;--sidebar:#14171A;--ink:#F1F3F5;--muted:#A2ABB5;--line:#2B3137;--brand:#3B82F6;--brand-strong:#2563EB;--brand-soft:#1B2A45;--accent:#3B82F6;--accent-strong:#2563EB;--accent-ink:#93C5FD;--accent-soft:#1B2A45;--good:#22C55E;--good-bg:#12291B;--bad:#EF4444;--bad-bg:#2E1616;--warn:#F59E0B;--warn-bg:#2C2110;--shadow:none}
+body{background:var(--bg);color:var(--ink);font-family:"Inter","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3,.brand-text,.stat{font-family:"Inter","IBM Plex Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:26px;line-height:1.25}
+h2{font-size:19px;line-height:1.35}
+h3{font-size:16px;line-height:1.4}
+.lead{font-size:16px;color:var(--muted);line-height:1.6}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:transparent!important;padding:0}
+a{color:var(--brand)}
+.wrap{width:min(1120px,100% - 40px)}
+main{padding:24px 0 calc(var(--nav-h) + 40px)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:20px}
+.card.hover:hover{border-color:var(--muted);transform:none;box-shadow:var(--shadow)}
+.btn{min-height:40px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:500;font-size:14px;box-shadow:none;text-transform:none;letter-spacing:0;transition:background .16s ease,border-color .16s ease}
+.btn:hover{background:var(--surface2);border-color:var(--muted)}
+.btn:active{transform:none;box-shadow:none}
+.btn.primary,.btn.accent{background:var(--brand-strong);border-color:var(--brand-strong);color:#fff}
+.btn.primary:hover,.btn.accent:hover{background:var(--brand-strong);border-color:var(--brand-strong)}
+html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .btn.accent{background:var(--brand-strong);border-color:var(--brand-strong);color:#fff}
+@media(prefers-color-scheme:dark){.btn.primary,.btn.accent{background:var(--brand-strong);border-color:var(--brand-strong);color:#fff}}
+html[data-theme="light"] .btn.primary,html[data-theme="light"] .btn.accent{background:var(--brand-strong);border-color:var(--brand-strong);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--brand)}
+.btn.ghost:hover{background:var(--brand-soft)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:13px}
+.btn.danger{background:var(--surface);border-color:var(--line);color:var(--bad)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+input,select,textarea{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px solid var(--brand-soft)}
+.pill{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:999px;font-size:12px;font-weight:500;padding:2px 10px}
+.pill.good{background:var(--good-bg);color:var(--good);border-color:transparent}
+.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.pill.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.progress{height:6px;background:var(--bg2);border-radius:999px;overflow:hidden}
+.progress>span{background:var(--brand)}
+.notice,.success,.error{border-radius:8px;border:1px solid var(--line);background:var(--surface);box-shadow:none}
+.notice{border-left:3px solid var(--warn)}
+.success{border-left:3px solid var(--good)}
+.error{border-left:3px solid var(--bad)}
+.stat{font-size:22px;color:var(--ink)}
+.section-head h2{font-size:19px}
+.section-head p{color:var(--muted);font-size:14px}
+.icon{width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* cabeçalho */
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.topbar-in{min-height:60px;gap:16px}
+.brand-mark{background:var(--brand);color:#fff;border-radius:8px}
+.brand-text{font-size:15px;font-weight:600}
+.brand-text small{color:var(--muted);font-weight:400}
+.crumb{font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.crumb small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.global-search{display:flex;align-items:center;gap:8px;flex:1;max-width:420px;margin-left:auto;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:38px}
+.global-search .icon{color:var(--muted);flex:none}
+.global-search input{border:0;background:transparent;flex:1;min-width:0;padding:8px 0;font-size:14px}
+.global-search input:focus{outline:none}
+.global-search:focus-within{border-color:var(--brand)}
+.top-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.global-search+.top-actions{margin-left:0}
+.sync-dot{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;white-space:nowrap}
+.sync-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good)}
+#temaSel{min-height:36px;padding:4px 8px;font-size:13px}
+.user-menu-wrap{position:relative}
+.user-menu-btn{display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.user-menu-btn:hover{background:var(--surface2)}
+.avatar{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.user-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-lg);padding:8px;z-index:60}
+.user-menu .um-head{padding:8px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.user-menu .um-head strong{display:block;font-size:14px}
+.user-menu .um-head span{color:var(--muted);font-size:12px;word-break:break-all}
+.user-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);font:inherit;font-size:14px;padding:9px 10px;border-radius:6px;cursor:pointer}
+.user-menu button:hover{background:var(--surface2)}
+@media(max-width:820px){.global-search{display:none}.crumb{display:none}}
+
+/* navegação */
+.nav{background:var(--surface);border-top:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav button{color:var(--muted);font-weight:500;border-radius:8px}
+.nav button.active{color:var(--brand);background:var(--brand-soft)}
+.nav button.active::before{display:none}
+.nav .nav-group,.nav .nav-profile{display:none}
+.nav-badge{margin-left:auto;background:var(--brand);color:#fff;border-radius:999px;font-size:11px;font-weight:600;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px}
+@media(min-width:1024px){
+  body.nav-collapsed{--side-w:64px}
+  .nav{background:var(--sidebar);border-right:1px solid var(--line);padding:16px 12px;gap:2px;overflow-y:auto}
+  .nav-head{padding:2px 8px 16px}
+  .nav-brand{color:var(--ink);font-size:15px;font-weight:600}
+  .nav-brand small{color:var(--muted);font-weight:400}
+  .nav-toggle{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;width:32px;height:32px;min-height:32px}
+  .nav-toggle:hover{background:var(--surface2);color:var(--ink)}
+  .nav .nav-group{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:16px 10px 6px}
+  body.nav-collapsed .nav .nav-group{display:none}
+  .nav button[data-go]{min-height:38px;padding:8px 10px;font-size:14px;color:var(--muted);border-radius:8px;gap:10px}
+  .nav button[data-go] .icon{width:18px;height:18px;flex:none}
+  .nav button[data-go]:hover{background:var(--surface2);color:var(--ink)}
+  .nav button[data-go].active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  .nav button[data-go].active::before{display:none}
+  body.nav-collapsed .nav button[data-go]{justify-content:center;padding:8px 0}
+  body.nav-collapsed .nav button[data-go] .nav-badge{display:none}
+  body.nav-collapsed .nav button[data-go]::after{background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;border-radius:6px;box-shadow:var(--shadow-lg)}
+  .nav .nav-profile{display:flex;align-items:center;gap:10px;margin-top:auto;padding:12px 10px 4px;border-top:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:500;min-width:0}
+  .nav .nav-profile small{display:block;color:var(--muted);font-weight:400;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.nav-collapsed .nav .nav-profile{justify-content:center}
+  body.nav-collapsed .nav .nav-profile .np-text{display:none}
+}
+
+/* visão geral */
+.ov-head{margin-bottom:20px}
+.ov-head h1{margin:0 0 4px}
+.ov-head p{margin:0;color:var(--muted);font-size:14px}
+.ov-section{margin-top:28px}
+.ov-section>.section-head{margin-bottom:12px}
+.continue-card{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.continue-card h2{margin:4px 0 6px;font-size:20px}
+.continue-card .meta{color:var(--muted);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.continue-side{min-width:220px;flex:0 1 260px}
+.continue-side .btn{width:100%}
+.summary-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.summary-strip>div{padding:16px 20px}
+.summary-strip>div+div{border-left:1px solid var(--line)}
+.summary-strip .stat{font-size:22px}
+.summary-strip p{margin:2px 0 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.summary-strip{grid-template-columns:1fr 1fr}.summary-strip>div:nth-child(3){border-left:0}.summary-strip>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.list-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
+.list-row{display:flex;align-items:center;gap:14px;padding:14px 20px}
+.list-row+.list-row{border-top:1px solid var(--line)}
+.list-row .grow{flex:1;min-width:0}
+.list-row strong{font-weight:500}
+.list-row .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.list-row.done strong{color:var(--muted);text-decoration:line-through}
+.check-btn{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
+.check-btn .icon{width:14px;height:14px}
+.check-btn[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+.concurso-row .progress{width:160px;flex:none}
+@media(max-width:760px){.concurso-row{flex-wrap:wrap}.concurso-row .progress{width:100%;order:3}}
+.rank-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);margin-top:16px}
+.rank-card h2{color:var(--ink);font-size:17px}
+.rank-card .muted{color:var(--muted)}
+.rank-card .eyebrow{color:var(--muted)}
+.cta-card{border-radius:8px}
+.empty-state{padding:20px;color:var(--muted);font-size:14px}
+.footer{color:var(--muted);font-size:13px;margin-top:32px}
+
+/* concursos e lições */
+.concurso-badge{background:var(--brand-soft);color:var(--brand);border-radius:8px;font-weight:600}
+.lesson-row{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.lesson-row:hover{border-color:var(--muted)}
+.lesson-num{background:var(--surface2);color:var(--muted);border-radius:8px;font-weight:600}
+.lesson-num.done{background:var(--good-bg);color:var(--good)}
+.cargo-option{border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:none}
+.cargo-option.selected{border-color:var(--brand)}
+.lesson-layout{max-width:1120px}
+.lesson-body{max-width:780px}
+.lesson-body h1{font-size:28px}
+.lesson-body p,.lesson-body li{font-size:var(--read-size);line-height:1.7}
+.lesson-body section{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
+.lesson-body h2{font-size:20px}
+.callout{border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;background:var(--surface);box-shadow:none}
+.callout.example{background:var(--surface)}
+.callout.macete{border-left-color:var(--good);background:var(--surface)}
+.callout.pegadinha{border-left-color:var(--warn);background:var(--surface)}
+.callout.professor{border-left-color:var(--brand);background:var(--surface)}
+.listen-btn{background:var(--brand);color:#fff;border-radius:8px;font-weight:500;box-shadow:none}
+.listen-btn:hover{background:var(--brand-strong)}
+.play-dot{background:rgba(255,255,255,.2)}
+.question{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.alt{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.alt:hover{border-color:var(--brand)}
+.alt.correct{background:var(--good-bg);border-color:var(--good)}
+.alt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.letter{background:var(--surface2);color:var(--muted);border-radius:6px;font-weight:600}
+.explanation{border-top:1px solid var(--line)}
+body.focus-mode .nav,body.focus-mode .topbar,body.focus-mode .lesson-layout aside{display:none!important}
+body.focus-mode{padding-left:0!important}
+body.focus-mode .lesson-body{margin:0 auto}
+.speechbar{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-lg)}
+.toast{background:var(--ink);color:var(--bg);border-radius:8px;font-weight:500;box-shadow:var(--shadow-lg)}
+.modal{border-radius:8px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.more-sheet{border-radius:8px 8px 0 0}
+.tabs{border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
+.tabs button{border-radius:6px;font-weight:500}
+.tabs button.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.auth-intro h1{font-size:28px}
+.auth-stats .card{box-shadow:none}
+table th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+table td,table th{border-bottom:1px solid var(--line)}
+.bar-row .progress>span{background:var(--brand)}
+.week.current{border-color:var(--brand)}
+.meta{border-top:1px solid var(--line)}
+.rank-item{border-top:1px solid var(--line)}
+.rank-item.eu{background:var(--brand-soft)}
+
 </style>
 </head>
 <body>
@@ -801,7 +1018,7 @@ html[data-theme="light"] .btn.primary{background:#202230;border-color:#202230;co
       <span class="brand-text">Estudos Concursos<small>CETESB · Coren-SP · Sertãozinho · Receita Federal</small></span>
     </a>
     <button class="btn small accent" id="installBtn" type="button" hidden aria-label="Instalar aplicativo" title="Instalar aplicativo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span class="install-label">Instalar app</span></button>
-    <div class="top-actions" id="topActions"></div>
+    <span class="crumb" id="pageCrumb" aria-current="page"></span><div class="top-actions" id="topActions"></div>
   </div>
 </header>
 <div id="app" aria-live="polite"><main class="splash" aria-busy="true"><div><span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><h1>Estudos Concursos</h1><p>Carregando suas trilhas…</p><div class="splash-bar" aria-hidden="true"><span></span></div></div></main></div>
@@ -9971,17 +10188,30 @@ function route(){
 }
 function go(path){if(location.hash===path)render();else location.hash=path;}
 function renderTop(){
+  const crumb=$("#pageCrumb");
   if(currentUser){
-    topActions.innerHTML='<span class="user-chip"><span class="avatar" aria-hidden="true">'+esc(initials(currentUser.name))+'</span>'+esc(firstName(currentUser.name))+'</span>'+
-      (syncStatus?'<span class="pill sync-pill" id="syncStatus" role="status">'+esc(syncStatus)+'</span>':"")+
-      (isStudyRequestAdmin()?'<button class="btn small accent" id="adminTopBtn" type="button" aria-label="Administração — pedidos recebidos">'+icon("shield")+'<span class="btn-label"> Admin</span></button>':"")+
-      '<button class="btn small ghost" id="switchAccountBtn" type="button">Trocar conta</button>'+
-      '<button class="btn small" id="logoutBtn" type="button" aria-label="Sair da conta">'+icon("logout")+'<span class="btn-label"> Sair</span></button>';
+    topActions.innerHTML=
+      '<form class="global-search" id="globalSearch" role="search">'+icon("search")+'<input id="globalSearchInput" type="search" placeholder="Buscar lição" aria-label="Buscar lições" value="'+esc(searchTerm)+'"></form>'+
+      (syncStatus?'<span class="sync-dot" id="syncStatus" role="status">'+esc(syncStatus)+'</span>':"")+
+      '<div class="user-menu-wrap"><button class="user-menu-btn" id="userMenuBtn" type="button" aria-haspopup="menu" aria-expanded="false"><span class="avatar" aria-hidden="true">'+esc(initials(currentUser.name))+'</span>'+esc(firstName(currentUser.name))+'</button>'+
+      '<div class="user-menu" id="userMenu" role="menu" hidden><div class="um-head"><strong>'+esc(currentUser.name)+'</strong><span>'+esc(currentUser.email)+'</span></div>'+
+      '<button type="button" role="menuitem" id="umAccount">'+icon("chart")+' Conta e backup</button>'+
+      '<button type="button" role="menuitem" id="switchAccountBtn">'+icon("refresh")+' Trocar conta</button>'+
+      '<button type="button" role="menuitem" id="logoutBtn">'+icon("logout")+' Sair</button></div></div>';
+    const menuBtn=$("#userMenuBtn"),menu=$("#userMenu");
+    menuBtn.addEventListener("click",e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;menuBtn.setAttribute("aria-expanded",String(open));});
+    document.addEventListener("click",e=>{if(!menu.hidden&&!menu.contains(e.target)){menu.hidden=true;menuBtn.setAttribute("aria-expanded","false");}});
     $("#logoutBtn").addEventListener("click",()=>logout(false));
-    const adminTop=$("#adminTopBtn");if(adminTop)adminTop.addEventListener("click",()=>go("#/admin"));
     $("#switchAccountBtn").addEventListener("click",()=>logout(true));
+    $("#umAccount").addEventListener("click",()=>go("#/desempenho"));
+    $("#globalSearch").addEventListener("submit",e=>{
+      e.preventDefault();
+      searchTerm=$("#globalSearchInput").value.trim();
+      if(route().name!=="inicio")go("#/inicio");else renderHome();
+    });
   }else{
-    topActions.innerHTML='<span class="pill sync-pill">Site público</span>';
+    if(crumb)crumb.textContent="";
+    topActions.innerHTML='<span class="sync-dot">Site público</span>';
   }
 }
 const NAV_LS_COLLAPSED="estudosConcursos.navCollapsed";
@@ -10004,40 +10234,57 @@ function renderNav(active){
   const sheet=$("#moreSheet"),backdrop=$("#moreBackdrop");
   const closeMore=()=>{sheet.classList.remove("show");backdrop.classList.remove("show");sheet.hidden=true;};
   if(!currentUser){nav.className="nav hidden";nav.innerHTML="";delete nav.dataset.count;closeMore();return;}
-  const primary=[
-    ["inicio","Início","home","#/inicio"],["concursos","Concursos","book","#/concursos"],["plano","Plano","calendar","#/plano"],
-    ["simulado","Simulado","target","#/simulado"],["pedir","Pedir","send","#/pedir"]
+  const admin=isStudyRequestAdmin();
+  if(admin&&!adminRequests&&!adminRequestsLoading)loadAdminRequests();
+  const pendentes=admin&&adminRequests?adminRequests.filter(r=>normalizedRequestStatus(r)==="novo").length:0;
+  const grupos=[
+    ["Estudos",[
+      ["inicio","Visão geral","home","#/inicio"],
+      ["concursos","Meus concursos","book","#/concursos"],
+      ["plano","Plano de estudos","calendar","#/plano"],
+      ["simulado","Simulados","target","#/simulado"],
+      ["revisao","Revisão de erros","refresh","#/revisao","Refaça as questões que você errou"]
+    ]],
+    ["Acompanhamento",[
+      ["desempenho","Desempenho","chart","#/desempenho","Acertos, lições concluídas e onde revisar"],
+      ["pedir","Solicitar conteúdo","send","#/pedir"]
+    ]],
+    ["Sistema",[
+      ["conta","Conta e backup","sliders","#/desempenho","Backup, sincronização e conta"]
+    ].concat(admin?[["admin","Administração","shield","#/admin","Pedidos de concurso recebidos"]]:[])]
   ];
-  const extra=[
-    ["desempenho","Desempenho","chart","#/desempenho","Acertos, lições concluídas e onde revisar"],
-    ["revisao","Revisão de erros","refresh","#/revisao","Refaça as questões que você errou"]
-  ];
-  if(isStudyRequestAdmin())extra.push(["admin","Admin","shield","#/admin","Pedidos de concurso recebidos"]);
+  const mobilePrimary=["inicio","concursos","plano","simulado","pedir"];
+  const all=grupos.flatMap(g=>g[1]);
+  const extra=all.filter(i=>!mobilePrimary.includes(i[0])&&i[0]!=="conta");
   const extraActive=extra.some(i=>i[0]===active);
-  const btn=(i,cls)=>{const rotulo=i[0]==="pedir"?"Pedir um concurso":i[0]==="admin"?"Administração — pedidos recebidos":i[1];
-    return '<button type="button" data-go="'+i[3]+'" data-label="'+esc(rotulo)+'" class="'+cls+(active===i[0]?" active":"")+'" aria-current="'+(active===i[0]?"page":"false")+'" aria-label="'+esc(rotulo)+'" title="'+esc(rotulo)+'">'+icon(i[2])+'<span>'+i[1]+'</span></button>';};
+  const btn=i=>{
+    const cls=(mobilePrimary.includes(i[0])?"":"nav-extra")+(active===i[0]||(i[0]==="conta"&&active==="desempenho"&&false)?" active":"");
+    const badge=i[0]==="admin"&&pendentes?'<span class="nav-badge" aria-label="'+pendentes+' pedidos pendentes">'+pendentes+'</span>':"";
+    return '<button type="button" data-go="'+i[3]+'" data-label="'+esc(i[1])+'" class="'+cls+'" aria-current="'+(active===i[0]?"page":"false")+'" aria-label="'+esc(i[1])+'" title="'+esc(i[1])+'">'+icon(i[2])+'<span>'+i[1]+'</span>'+badge+'</button>';
+  };
   nav.className="nav";
-  nav.dataset.count=String(primary.length+extra.length);
+  nav.dataset.count=String(all.length);
   const recolhido=navCollapsed();
   nav.innerHTML='<div class="nav-head"><span class="nav-brand">Estudos Concursos<small>CETESB · Coren-SP · Sertãozinho · Receita Federal</small></span>'+
     '<button type="button" id="navToggle" class="nav-toggle" aria-expanded="'+String(!recolhido)+'" aria-label="'+(recolhido?"Expandir menu lateral":"Recolher menu lateral")+'" title="'+(recolhido?"Expandir menu":"Recolher menu")+'">'+icon("chevL")+'</button></div>'+
-    primary.map(i=>btn(i,"")).join("")+extra.map(i=>btn(i,"nav-extra")).join("")+
-    '<button type="button" id="moreBtn" class="nav-more'+(extraActive?" active":"")+'" aria-haspopup="dialog" aria-label="Mais páginas: desempenho, revisão de erros'+(isStudyRequestAdmin()?" e administração":"")+'">'+icon("more")+'<span>Mais</span></button>';
+    grupos.map(g=>'<span class="nav-group" aria-hidden="true">'+g[0]+'</span>'+g[1].map(btn).join("")).join("")+
+    '<button type="button" id="moreBtn" class="nav-more'+(extraActive?" active":"")+'" aria-haspopup="dialog" aria-label="Mais páginas: revisão de erros, desempenho'+(admin?" e administração":"")+'">'+icon("more")+'<span>Mais</span></button>'+
+    '<div class="nav-profile"><span class="avatar" aria-hidden="true">'+esc(initials(currentUser.name))+'</span><span class="np-text">'+esc(firstName(currentUser.name))+'<small>'+esc(currentUser.email)+'</small></span></div>';
   $$("[data-go]",nav).forEach(b=>b.addEventListener("click",()=>{closeMore();go(b.dataset.go);}));
   const navToggleBtn=$("#navToggle",nav);if(navToggleBtn)navToggleBtn.addEventListener("click",toggleNavCollapsed);
   sheet.innerHTML='<h2 id="moreTitle">Mais páginas</h2>'+extra.map(i=>
-    '<button type="button" class="more-item'+(active===i[0]?" active":"")+'" data-go="'+i[3]+'">'+icon(i[2])+'<span><strong>'+i[1]+'</strong><span>'+i[4]+'</span></span></button>').join("")+
+    '<button type="button" class="more-item'+(active===i[0]?" active":"")+'" data-go="'+i[3]+'">'+icon(i[2])+'<span><strong>'+i[1]+'</strong><span>'+(i[4]||"")+'</span></span></button>').join("")+
     '<button type="button" class="btn ghost" id="moreClose" style="width:100%;margin-top:14px">Fechar</button>';
   $$("[data-go]",sheet).forEach(b=>b.addEventListener("click",()=>{closeMore();go(b.dataset.go);}));
   $("#moreClose").addEventListener("click",closeMore);
   backdrop.onclick=closeMore;
   $("#moreBtn").addEventListener("click",()=>{sheet.hidden=false;requestAnimationFrame(()=>{sheet.classList.add("show");backdrop.classList.add("show");});});
 }
-
-const PAGE_TITLES={inicio:"Início",concursos:"Concursos",plano:"Plano semanal",simulado:"Simulados",desempenho:"Desempenho",revisao:"Revisão de erros",pedir:"Pedir um concurso",admin:"Administração"};
+const PAGE_TITLES={inicio:"Visão geral",concursos:"Meus concursos",plano:"Plano de estudos",simulado:"Simulados",desempenho:"Desempenho",revisao:"Revisão de erros",pedir:"Solicitar conteúdo",admin:"Administração"};
 function pageShell(active,html){
   renderTop();renderNav(active);
   document.title=(PAGE_TITLES[active]?PAGE_TITLES[active]+" · ":"")+"Estudos Concursos";
+  const crumb=$("#pageCrumb");if(crumb)crumb.textContent=PAGE_TITLES[active]||"";
   app.innerHTML='<main class="wrap page" data-page="'+esc(active)+'">'+html+'</main>';
   window.scrollTo({top:0});
 }
@@ -10214,7 +10461,7 @@ function renderAuth(){
   const isRegister=authMode==="register";
   const connecting=!authReady;
   app.innerHTML='<main class="wrap auth-shell page"><div class="auth-grid">'+
-    '<section class="auth-intro"><p class="eyebrow">Estude pelo celular, ouvindo ou lendo</p><h1>Quatro concursos, um plano só.</h1>'+
+    '<section class="auth-intro"><p class="eyebrow">Estude pelo celular, ouvindo ou lendo</p><h1>Estudos Concursos</h1>'+
     '<p class="lead">Lições de Português, Matemática e Raciocínio Lógico, Informática e Conhecimentos Específicos de todos os cargos de <strong>CETESB/FCC</strong>, <strong>Coren-SP/Quadrix</strong>, <strong>Câmara de Sertãozinho/Vunesp</strong> e <strong>Receita Federal/FGV</strong>.</p>'+
     '<div class="auth-stats">'+
       '<div class="card"><div class="stat">'+LICOES.length+'</div><p class="muted" style="margin-bottom:0">lições explicadas passo a passo</p></div>'+
@@ -10312,40 +10559,63 @@ function renderHome(){
   const trilhasAtuais=CONCURSOS.map(c=>selectedTrilha(c)||trilhaPadrao(c.id));
   const next=last&&!progress.completed[last.id]?last:(trilhasAtuais.flatMap(t=>lessonsOfTrilha(t)).find(l=>!progress.completed[l.id])||LICOES[0]);
   const nextConcurso=next?concursoById((progress.lastConcurso&&next.concursos.includes(progress.lastConcurso))?progress.lastConcurso:next.concursos[0]):null;
+  const hoje=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  const semana=PLANO.find(w=>w.id===currentWeekId())||PLANO[0];
+  const erros=Object.entries(progress.attempts||{}).filter(([,a])=>!a.correct).map(([qid,a])=>({qid,a,banco:questionById(qid)})).filter(x=>x.banco).sort((x,y)=>y.a.at-x.a.at).slice(0,3);
+  const searchHTML=searchTerm?'<section class="ov-section" aria-label="Resultados da busca"><div class="section-head"><div><h2>Resultados para “'+esc(searchTerm)+'”</h2></div><button class="btn small" type="button" id="clearSearch">Limpar busca</button></div><div id="searchResults" class="grid"></div></section>':"";
   pageShell("inicio",
-    '<section class="hero"><div><p class="eyebrow">Olá, '+esc(firstName(currentUser.name))+'</p><h1>Bora estudar, uma lição por vez.</h1>'+
-    '<p class="lead">Lê ou ouve a lição, resolve os exercícios e revisa onde errou. Cetesb e Coren-SP são dia 7 de março, Receita e Sertãozinho dia 21. É pra lá que a gente tá indo.</p>'+
-    '<div class="searchbar" role="search">'+icon("search")+'<input id="homeSearch" type="search" placeholder="Buscar lição: crase, Excel, aduaneira, contabilidade..." aria-label="Buscar lições" value="'+esc(searchTerm)+'"><button class="btn primary" id="homeSearchBtn" type="button">Buscar</button></div>'+
-    '<div id="searchResults"></div></div>'+
-    '<aside class="card"><p class="eyebrow">Próxima lição</p><h2 style="font-size:1.45rem">'+esc(next.titulo)+'</h2><p class="muted">'+esc(next.resumo)+'</p>'+
-    '<p><span class="pill">'+esc(nextConcurso.nome)+'</span> <span class="pill">'+esc(MATERIAS[next.materia].nome)+'</span> <span class="pill">'+next.minutos+' min</span></p>'+
-    '<button class="btn accent" data-open-lesson="'+next.id+'" type="button" style="width:100%">'+icon("play")+' '+(last&&next.id===last.id?"Continuar lição":"Começar lição")+'</button>'+
-    '<div class="progress" style="margin-top:18px"><span style="width:'+pct(s.completed,s.totalLessons)+'%"></span></div><p class="small muted">'+s.completed+' de '+s.totalLessons+' lições concluídas no total</p></aside></section>'+
-    (isStudyRequestAdmin()?'<section class="card cta-card admin-cta"><div><h2 style="font-size:1.35rem;margin-top:0">'+icon("shield")+' Administração</h2><p class="muted" style="margin-bottom:0">Você entrou com o e-mail administrador (<strong>'+esc(currentUser.email)+'</strong>). Os pedidos de concurso de todo mundo ficam na aba <strong>Admin</strong>, no menu de baixo.</p></div><button class="btn accent" type="button" data-go-admin>Ver pedidos recebidos</button></section>':"")+
-    '<section class="kpi-row" aria-label="Resumo do progresso">'+
-      '<div class="card"><div class="stat">'+pct(s.completed,s.totalLessons)+'%</div><p class="muted">do curso concluído</p></div>'+
-      '<div class="card"><div class="stat">'+s.attempts+'</div><p class="muted">questões respondidas</p></div>'+
-      '<div class="card"><div class="stat">'+s.accuracy+'%</div><p class="muted">de acertos nas lições</p></div>'+
-      '<div class="card"><div class="stat">'+s.wrong+'</div><p class="muted">erros para revisar</p></div></section>'+
-    '<section class="card cta-card" style="border-color:color-mix(in srgb,var(--mat) 45%,var(--line))"><div><p class="eyebrow" style="color:var(--mat)">Matemática</p><h2 style="font-size:1.35rem">Do zero, sem vergonha de voltar um passo</h2><p class="muted" style="margin-bottom:0">Primeiro reconhecer que conta o enunciado tá pedindo. Depois fração, porcentagem, regra de três, Bhaskara, m² e m³, em escada. O simulado aponta onde você errou e manda direto pra lição certa.</p></div><button class="btn accent" type="button" data-open-lesson="mat-ref-enunciado">Começar pelo reforço</button></section>'+
-    '<div class="section-head"><div><h2>Os quatro concursos</h2><p>Escolhe o concurso e o cargo. A trilha completa é a do cargo principal, as outras são introdutórias nos específicos.</p></div><button class="btn" data-go-plan type="button">Ver plano semanal</button></div>'+
-    '<section class="grid two">'+CONCURSOS.map(concursoCard).join("")+'</section>'+
-    '<section class="card cta-card"><div><h2 style="font-size:1.35rem;margin-top:0">Seu concurso não tá aqui?</h2><p class="muted" style="margin-bottom:0">Pede que a gente monta a trilha pelo edital e por provas anteriores.</p></div><button class="btn accent" type="button" data-go-pedir>'+icon("send")+' Pedir um concurso</button></section>'+
-    installCardHTML()+'<p class="notice" style="margin-top:18px"><strong>Conflito de agenda:</strong> Receita Federal e Câmara de Sertãozinho são no mesmo dia, 21/03/2027. Estude as duas trilhas, compare simulados e escolha a prova com dados — não no impulso.</p>'+
+    '<div class="ov-head"><h1>Visão geral</h1><p>Olá, '+esc(firstName(currentUser.name))+' · '+esc(hoje.charAt(0).toUpperCase()+hoje.slice(1))+'</p></div>'+
+    searchHTML+
+    '<section aria-label="Continuar estudando"><div class="card continue-card"><div style="flex:1;min-width:240px">'+
+      '<p class="eyebrow">Continuar estudando</p><h2>'+esc(next.titulo)+'</h2><p class="muted" style="margin:0">'+esc(next.resumo)+'</p>'+
+      '<div class="meta"><span>'+esc(MATERIAS[next.materia].nome)+'</span><span>'+esc(nextConcurso.nome)+'</span><span>'+next.minutos+' min</span><span>'+next.questoes.length+' exercícios</span></div></div>'+
+      '<div class="continue-side"><button class="btn primary" data-open-lesson="'+next.id+'" type="button">'+(last&&next.id===last.id?"Continuar estudo":"Começar estudo")+'</button>'+
+      '<div class="progress" style="margin-top:14px" aria-label="Progresso geral: '+pct(s.completed,s.totalLessons)+'%"><span style="width:'+pct(s.completed,s.totalLessons)+'%"></span></div>'+
+      '<p class="small muted" style="margin:6px 0 0">'+s.completed+' de '+s.totalLessons+' lições concluídas</p></div></div></section>'+
+    '<section class="ov-section" aria-label="Resumo dos estudos"><div class="section-head"><div><h2>Resumo dos estudos</h2></div><button class="btn small" type="button" data-go-desempenho>Ver desempenho</button></div>'+
+      '<div class="summary-strip kpi-row">'+
+      '<div><div class="stat">'+s.completed+'</div><p>Lições concluídas</p></div>'+
+      '<div><div class="stat">'+s.attempts+'</div><p>Questões respondidas</p></div>'+
+      '<div><div class="stat">'+s.accuracy+'%</div><p>Aproveitamento</p></div>'+
+      '<div><div class="stat">'+progress.simulados.length+'</div><p>Simulados finalizados</p></div></div></section>'+
+    '<section class="ov-section" aria-label="Plano de hoje"><div class="section-head"><div><h2>Plano de hoje</h2><p>'+esc(semana.titulo)+' · '+esc(semana.periodo)+'</p></div><button class="btn small" type="button" data-go-plan>Plano completo</button></div>'+
+      '<div class="list-card">'+semana.metas.map(m=>{
+        const done=!!progress.plan[m.id];const lesson=m.licaoId?lessonById(m.licaoId):null;
+        return '<div class="list-row'+(done?" done":"")+'"><button class="check-btn" type="button" data-plan-toggle-home="'+m.id+'" aria-pressed="'+done+'" aria-label="'+(done?"Desmarcar":"Marcar como feita")+': '+esc(m.texto)+'">'+icon("check")+'</button>'+
+        '<div class="grow"><strong>'+esc(m.texto)+'</strong>'+(lesson?'<div class="sub">'+esc(MATERIAS[lesson.materia].nome)+' · '+lesson.minutos+' min</div>':"")+'</div>'+
+        (lesson?'<button class="btn small" type="button" data-open-lesson="'+lesson.id+'">Iniciar</button>':"")+'</div>';
+      }).join("")+'</div></section>'+
+    '<section class="ov-section" aria-label="Meus concursos"><div class="section-head"><div><h2>Meus concursos</h2></div><button class="btn small" type="button" data-go-concursos>Ver todos</button></div>'+
+      '<div class="list-card">'+CONCURSOS.map(c=>{
+        const pr=concursoProgress(c.id);const choice=cargoChoiceFor(c.id);
+        return '<div class="list-row concurso-row"><div class="grow"><strong>'+esc(c.nome)+'</strong><div class="sub">'+esc(choice?cargoChoiceLabel(c,choice):c.cargo)+' · Prova em '+esc(c.dataLabel)+' · '+countdownLabel(c.dataProva)+'</div></div>'+
+        '<div class="progress" aria-label="Progresso de '+esc(c.nome)+': '+pr.percent+'%"><span style="width:'+pr.percent+'%"></span></div><span class="small muted">'+pr.percent+'%</span>'+
+        '<button class="btn small" type="button" data-open-concurso="'+c.id+'">Abrir</button></div>';
+      }).join("")+'</div>'+
+      '<p class="small muted" style="margin-top:10px">Receita Federal e Câmara de Sertãozinho são no mesmo dia, 21/03/2027. Compare os simulados antes de escolher a prova.</p></section>'+
+    '<section class="ov-section" aria-label="Revisões pendentes"><div class="section-head"><div><h2>Revisões pendentes</h2><p>'+(s.wrong?s.wrong+' '+(s.wrong===1?"erro aguardando":"erros aguardando")+' nova tentativa':"Nenhum erro aguardando revisão")+'</p></div>'+(s.wrong?'<button class="btn small" type="button" data-go-revisao>Revisar erros</button>':"")+'</div>'+
+      (erros.length?'<div class="list-card">'+erros.map(({banco})=>'<div class="list-row"><div class="grow"><strong>'+esc(banco.licao.titulo)+'</strong><div class="sub">'+esc(MATERIAS[banco.licao.materia].nome)+'</div></div><button class="btn small" type="button" data-open-lesson="'+banco.licao.id+'">Revisar</button></div>').join("")+'</div>'
+      :'<div class="list-card"><div class="empty-state">Você ainda não errou exercícios ou já refez todos acertando. Continue nas lições e faça um simulado para encontrar novos pontos de revisão.</div></div>')+'</section>'+
+    '<section class="ov-section" aria-label="Matemática"><div class="card continue-card"><div style="flex:1;min-width:240px"><p class="eyebrow">Matemática</p><h2 style="font-size:18px">Reforço do zero</h2><p class="muted" style="margin:0">Reconhecer que conta o enunciado pede, depois fração, porcentagem, regra de três, Bhaskara, m² e m³, em escada.</p></div>'+
+      '<button class="btn" type="button" data-open-lesson="mat-ref-enunciado">Começar pelo reforço</button></div></section>'+
+    installCardHTML()+
     '<footer class="footer">Conteúdo de estudo original, organizado a partir dos editais oficiais. Confira sempre datas, locais e retificações nas páginas das bancas. <a href="#/fontes">Ver fontes oficiais</a>.</footer>');
   bindConcursoButtons();
   $("[data-go-plan]").addEventListener("click",()=>go("#/plano"));
-  const input=$("#homeSearch"), results=$("#searchResults");
-  function doSearch(){
-    searchTerm=input.value.trim();
-    if(searchTerm.length<2){results.innerHTML=searchTerm?'<p class="muted small">Digite pelo menos 2 letras.</p>':"";return;}
+  $("[data-go-desempenho]").addEventListener("click",()=>go("#/desempenho"));
+  $("[data-go-concursos]").addEventListener("click",()=>go("#/concursos"));
+  const goRev=$("[data-go-revisao]");if(goRev)goRev.addEventListener("click",()=>go("#/revisao"));
+  $$("[data-plan-toggle-home]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.planToggleHome;
+    if(progress.plan[id])delete progress.plan[id];else progress.plan[id]={at:Date.now()};
+    saveProgress();renderHome();
+  }));
+  if(searchTerm){
     const term=searchTerm.toLocaleLowerCase("pt-BR");
     const found=LICOES.filter(l=>(l.titulo+" "+l.resumo+" "+MATERIAS[l.materia].nome+" "+l.concursos.map(id=>concursoById(id).nome).join(" ")).toLocaleLowerCase("pt-BR").includes(term)).slice(0,12);
-    results.innerHTML='<div class="grid" style="margin-top:14px">'+(found.length?found.map((l,i)=>lessonRow(l,i)).join(""):'<p class="card muted">Nenhuma lição encontrada para “'+esc(searchTerm)+'”. Tente “crase”, “porcentagem”, “Excel” ou “tributário”.</p>')+'</div>';
+    $("#searchResults").innerHTML=found.length?found.map((l,idx)=>lessonRow(l,idx)).join(""):'<p class="card muted">Nenhuma lição encontrada para “'+esc(searchTerm)+'”. Tente “crase”, “porcentagem”, “Excel” ou “tributário”.</p>';
+    $("#clearSearch").addEventListener("click",()=>{searchTerm="";renderHome();});
   }
-  input.addEventListener("input",doSearch);
-  $("#homeSearchBtn").addEventListener("click",doSearch);
-  if(searchTerm)doSearch();
 }
 function renderConcursos(){
   pageShell("concursos",'<p class="eyebrow">Trilhas por edital</p><h1>Escolha o concurso e o cargo</h1><p class="lead">Cada concurso abaixo tem trilha para todos os cargos do edital: uma completa e as demais introdutórias nos específicos, reaproveitando as matérias comuns. Ao abrir, você escolhe o cargo, fica na visão geral enquanto decide, ou pede aprofundamento. Português e Matemática servem para várias provas. Informática pesa em CETESB e Coren-SP. Na Receita, entram Inglês, Fluência em Dados, Contabilidade, Tributário, Previdenciário e Aduaneira. Em Sertãozinho, não há Informática separada para Escriturário.</p>'+
@@ -10424,7 +10694,7 @@ function renderLesson(id){
     '<div class="lesson-layout"><article class="lesson-body">'+
       '<p class="eyebrow" style="color:'+materiaColor(lesson.materia)+'">'+esc(MATERIAS[lesson.materia].nome)+' · '+lesson.minutos+' minutos</p>'+
       '<h1>'+esc(lesson.titulo)+'</h1><p class="lead">'+esc(lesson.resumo)+'</p>'+
-       '<p>'+lesson.concursos.map(cid=>'<span class="pill">'+esc(concursoById(cid).nome)+'</span>').join(" ")+' '+(done?'<span class="pill good">'+icon("check")+' Concluída</span>':"")+'</p>'+'<div class="listen-row"><button class="listen-btn" type="button" data-listen-lesson><span class="play-dot" aria-hidden="true">'+icon("play")+'</span>Ouvir a lição</button><button class="btn voice-btn" type="button" data-voice-settings aria-label="Escolher a melhor voz, a velocidade e o tom da leitura">'+icon("sliders")+' Voz: escolher a melhor</button><span class="listen-hint">Voz em uso: <span class="voice-current" data-voice-current>'+esc(currentVoiceLabel())+'</span> · cerca de '+lesson.minutos+' min · controles na barrinha inferior</span></div>'+
+       '<p>'+lesson.concursos.map(cid=>'<span class="pill">'+esc(concursoById(cid).nome)+'</span>').join(" ")+' '+(done?'<span class="pill good">'+icon("check")+' Concluída</span>':"")+'</p>'+'<div class="listen-row"><button class="listen-btn" type="button" data-listen-lesson><span class="play-dot" aria-hidden="true">'+icon("play")+'</span>Ouvir a lição</button><button class="btn voice-btn" type="button" data-voice-settings aria-label="Escolher a melhor voz, a velocidade e o tom da leitura">'+icon("sliders")+' Voz</button><button class="btn" type="button" data-font-dec aria-label="Diminuir fonte">A−</button><button class="btn" type="button" data-font-inc aria-label="Aumentar fonte">A+</button><button class="btn" type="button" data-focus aria-pressed="false">Modo foco</button><span class="listen-hint">Voz em uso: <span class="voice-current" data-voice-current>'+esc(currentVoiceLabel())+'</span> · cerca de '+lesson.minutos+' min · controles na barrinha inferior</span></div>'+
       '<section id="speech-intro"><h2 style="font-size:1.35rem">Para começar</h2><p>'+esc(lesson.intro)+'</p><p class="small muted"><strong>Referência do edital:</strong> '+esc(lesson.edital)+'</p></section>'+
       (lesson.professorAbertura?'<section class="callout professor"><h3>Aula do professor: como esta matéria cai</h3><p>'+esc(lesson.professorAbertura)+'</p></section>':"")+
       lesson.secoes.map((s,i)=>'<section id="speech-sec-'+i+'"><h2 style="font-size:1.45rem;margin-top:28px">'+esc(s.titulo)+'</h2>'+s.paragrafos.map(p=>'<p>'+esc(p)+'</p>').join("")+(s.lista?'<ul>'+s.lista.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul>':"")+'</section>').join("")+
@@ -10447,6 +10717,12 @@ function renderLesson(id){
   $("[data-back-concurso]").addEventListener("click",()=>go("#/concurso/"+progress.lastConcurso));
   $$("[data-listen-lesson]").forEach(btn=>btn.addEventListener("click",()=>speakChunks(lessonSpeechChunks(lesson),0)));
   $$("[data-voice-settings]").forEach(btn=>btn.addEventListener("click",openVoiceSettings));
+  const applyReadSize=v=>{const size=Math.min(21,Math.max(15,v));document.documentElement.style.setProperty("--read-size",size+"px");try{localStorage.setItem("estudos-read-size",String(size));}catch(e){}return size;};
+  let readSize=17;try{readSize=Number(localStorage.getItem("estudos-read-size"))||17;}catch(e){}applyReadSize(readSize);
+  const fDec=$("[data-font-dec]"),fInc=$("[data-font-inc]"),fFocus=$("[data-focus]");
+  if(fDec)fDec.addEventListener("click",()=>{readSize=applyReadSize(readSize-1);});
+  if(fInc)fInc.addEventListener("click",()=>{readSize=applyReadSize(readSize+1);});
+  if(fFocus)fFocus.addEventListener("click",()=>{const on=document.body.classList.toggle("focus-mode");fFocus.setAttribute("aria-pressed",String(on));fFocus.textContent=on?"Sair do foco":"Modo foco";});
   ensureVoicesLoaded();
   bindQuestions(lesson);
   tutorQuestionFocus=null;
@@ -12128,7 +12404,7 @@ render();
       var html='';
       if(!lista.length)html+='<p class="muted">Ninguém entrou ainda nesta semana. Seja a primeira pessoa da liga.</p>';
       html+='<div class="rank-lista">'+lista.map(function(r,i){
-        var medalha=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'º';
+        var medalha=(i+1)+'º';
         return '<div class="rank-item'+(eu&&r.id===eu.id?' eu':'')+'"><span class="rank-pos">'+medalha+'</span>'
           +'<span class="rank-nome">'+esc2(r.apelido)+(eu&&r.id===eu.id?' (você)':'')+'</span>'
           +'<span class="liga">'+liga(r.xpSemana||0)+'</span><span class="rank-xp">'+(r.xpSemana||0)+' XP</span></div>';
@@ -12169,8 +12445,8 @@ render();
     if(!kpi)return;
     var sec=document.createElement('section');
     sec.className='card cta-card rank-card';sec.id='rankCard';
-    sec.innerHTML='<div><p class="eyebrow" style="background:rgba(255,255,255,.18);color:#fff">Liga dos estudos</p>'
-      +'<h2 style="font-size:1.35rem">Ranking da semana</h2>'
+    sec.innerHTML='<div><p class="eyebrow">Liga dos estudos</p>'
+      +'<h2>Ranking da semana</h2>'
       +'<p class="muted" style="margin-bottom:0">Ganhe XP concluindo lições, respondendo questões e fazendo simulados. Suba de liga: Iniciante, Bronze, Prata, Ouro e Diamante. Participar é opcional, com apelido.</p></div>'
       +'<button class="btn accent" type="button" id="rankAbrir">Ver ranking</button>';
     kpi.after(sec);
