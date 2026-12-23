@@ -607,6 +607,12 @@ body{background:linear-gradient(180deg,var(--bg2),var(--bg) 340px) fixed,var(--b
   .lesson-body section{padding:20px 18px;border-radius:18px}
   main{padding-top:16px}
 }
+
+/* tema manual: claro, escuro ou automatico */
+html[data-theme="light"]{color-scheme:light;--bg:#f4f1fb;--bg2:#ece5fa;--surface:#fff;--surface2:#f7f4fe;--ink:#241b3a;--muted:#6f6488;--line:#e4dcf5;--brand:#6d28d9;--brand-strong:#4c1d95;--brand-soft:#ede9fe;--accent:#f59e0b;--accent-strong:#d97706;--accent-ink:#7c4a03;--accent-soft:#fef3c7;--good:#146c46;--good-bg:#e0f3e8;--bad:#b42318;--bad-bg:#fdecea;--warn:#7c5200;--warn-bg:#fff2d2;--shadow:0 6px 24px -12px rgba(76,29,149,.18)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#17102b;--bg2:#1e1438;--surface:#241a42;--surface2:#2c2050;--ink:#f3efff;--muted:#b8a9d9;--line:#3b2c63;--brand:#8b5cf6;--brand-strong:#2a1656;--brand-soft:#33235e;--accent:#fbbf24;--accent-strong:#f59e0b;--accent-ink:#fde68a;--accent-soft:#3d2c07;--good:#5fd39a;--good-bg:#123528;--bad:#ff9a8f;--bad-bg:#3d1d1a;--warn:#ffd27a;--warn-bg:#3a2d10;--shadow:0 8px 28px -14px rgba(0,0,0,.65)}
+#temaSel{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 10px;min-height:42px;font-weight:700;font-size:.88rem}
+@media(max-width:640px){#temaSel{padding:8px 6px;font-size:.82rem;max-width:118px}}
 </style>
 </head>
 <body>
@@ -11886,6 +11892,29 @@ render();
   var obs=new MutationObserver(function(){quebrar(document)});
   obs.observe(document.body,{childList:true,subtree:true});
   quebrar(document);
+})();
+</script>
+
+<script>
+(function(){
+  var salvo=localStorage.getItem('estudos-tema')||'auto';
+  function aplicar(t){
+    if(t==='auto')document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme',t);
+    localStorage.setItem('estudos-tema',t);
+  }
+  aplicar(salvo);
+  function montar(){
+    var alvo=document.getElementById('topActions');
+    if(!alvo||document.getElementById('temaSel'))return;
+    var sel=document.createElement('select');sel.id='temaSel';sel.setAttribute('aria-label','Tema');
+    sel.innerHTML='<option value="auto">Automático</option><option value="light">Claro</option><option value="dark">Escuro</option>';
+    sel.value=salvo;
+    sel.addEventListener('change',function(){salvo=sel.value;aplicar(salvo)});
+    alvo.prepend(sel);
+  }
+  new MutationObserver(montar).observe(document.body,{childList:true,subtree:true});
+  montar();
 })();
 </script>
 </body>
