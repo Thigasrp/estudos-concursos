@@ -1008,6 +1008,55 @@ table td,table th{border-bottom:1px solid var(--line)}
 .rank-item{border-top:1px solid var(--line)}
 .rank-item.eu{background:var(--brand-soft)}
 
+
+/* ===== v2: responsivo sem estouro ===== */
+html,body{max-width:100%}
+img,svg,table{max-width:100%}
+.wrap{width:min(1120px,calc(100% - 32px))}
+.topbar-in{min-width:0}
+.brand{min-width:0;flex:0 1 auto}
+.brand-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{min-width:0;flex:none}
+.nav{grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+.nav button{min-width:0;padding-inline:2px}
+.nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.list-row{min-width:0}
+.list-row .grow{min-width:0;overflow-wrap:anywhere}
+.continue-card>div{min-width:0!important}
+.summary-strip>div{min-width:0;padding:14px 16px}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 24px)}
+  #installBtn{display:none!important}
+  .brand-text small{display:none}
+  .user-menu-btn{padding:4px}
+  .user-menu-btn .um-name{display:none}
+  #temaSel{max-width:104px}
+  .sync-dot{display:none}
+  .continue-side{flex:1 1 100%;min-width:0}
+  .list-row{padding:12px 14px;gap:10px}
+  h1{font-size:23px}
+}
+@media(min-width:1024px){
+  .nav{overflow-x:hidden}
+  body.nav-collapsed .nav{overflow-x:visible}
+}
+/* v2 componentes */
+.v2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.v2-filtros{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.v2-filtros select,.v2-filtros input{min-height:40px;padding:8px 10px}
+.v2-campo{margin-bottom:14px}
+.v2-campo label{display:block;font-weight:500;margin-bottom:6px;font-size:14px}
+.v2-campo input,.v2-campo select,.v2-campo textarea{width:100%;padding:10px 12px}
+.flash-card{min-height:180px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px;font-size:17px}
+.timer-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.timer-num{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.indice-bar{height:10px;background:var(--bg2);border-radius:999px;position:relative;overflow:hidden}
+.indice-bar>span{position:absolute;inset:0 auto 0 0;background:var(--brand)}
+details.edital{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-bottom:10px}
+details.edital>summary{padding:14px 18px;cursor:pointer;font-weight:600}
+details.edital .edital-corpo{padding:0 18px 14px}
+.update-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 16px);z-index:95;background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-lg);max-width:calc(100% - 24px)}
+
 </style>
 </head>
 <body>
@@ -9174,12 +9223,16 @@ $("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
 /* ---------- conta e progresso na nuvem (Firebase) ---------- */
-function defaultProgress(){return {completed:{},attempts:{},plan:{},simulados:[],cargoChoices:{},tutorMaterials:[],voicePrefs:null,lastLesson:null,lastConcurso:null,totalAnswers:0,createdAt:Date.now(),updatedAt:Date.now()};}
+function defaultProgress(){return {completed:{},attempts:{},plan:{},simulados:[],cargoChoices:{},tutorMaterials:[],voicePrefs:null,lastLesson:null,lastConcurso:null,totalAnswers:0,perfil:null,favoritos:{},anotacoes:{},flashcards:[],revisoes:{},redacoes:[],tempoEstudo:{},motivosErro:{},explicacoes:{},createdAt:Date.now(),updatedAt:Date.now()};}
 function normalizeProgress(saved){
   const out=Object.assign(defaultProgress(),saved||{});
   out.completed=out.completed||{};out.attempts=out.attempts||{};out.plan=out.plan||{};out.simulados=Array.isArray(out.simulados)?out.simulados:[];out.cargoChoices=(out.cargoChoices&&typeof out.cargoChoices==="object"&&!Array.isArray(out.cargoChoices))?out.cargoChoices:{};
   out.tutorMaterials=(Array.isArray(out.tutorMaterials)?out.tutorMaterials:[]).filter(m=>m&&m.id&&m.texto).map(m=>({...m,texto:String(m.texto).slice(0,14000)})).slice(-12);
   out.voicePrefs=normalizeVoicePrefs(out.voicePrefs);
+  out.perfil=(out.perfil&&typeof out.perfil==="object")?out.perfil:null;
+  out.favoritos=out.favoritos||{};out.anotacoes=out.anotacoes||{};out.flashcards=Array.isArray(out.flashcards)?out.flashcards:[];
+  out.revisoes=out.revisoes||{};out.redacoes=Array.isArray(out.redacoes)?out.redacoes:[];out.tempoEstudo=out.tempoEstudo||{};
+  out.motivosErro=out.motivosErro||{};out.explicacoes=out.explicacoes||{};
   return out;
 }
 function mergeProgress(cloud,local){
@@ -10239,9 +10292,9 @@ function renderNav(active){
   const pendentes=admin&&adminRequests?adminRequests.filter(r=>normalizedRequestStatus(r)==="novo").length:0;
   const grupos=[
     ["Estudos",[
-      ["inicio","Visão geral","home","#/inicio"],
-      ["concursos","Meus concursos","book","#/concursos"],
-      ["plano","Plano de estudos","calendar","#/plano"],
+      ["inicio","Início","home","#/inicio"],
+      ["concursos","Concursos","book","#/concursos"],
+      ["plano","Plano","calendar","#/plano"],
       ["simulado","Simulados","target","#/simulado"],
       ["revisao","Revisão de erros","refresh","#/revisao","Refaça as questões que você errou"]
     ]],
@@ -10253,7 +10306,7 @@ function renderNav(active){
       ["conta","Conta e backup","sliders","#/desempenho","Backup, sincronização e conta"]
     ].concat(admin?[["admin","Administração","shield","#/admin","Pedidos de concurso recebidos"]]:[])]
   ];
-  const mobilePrimary=["inicio","concursos","plano","simulado","pedir"];
+  const mobilePrimary=["inicio","concursos","plano","simulado"];
   const all=grupos.flatMap(g=>g[1]);
   const extra=all.filter(i=>!mobilePrimary.includes(i[0])&&i[0]!=="conta");
   const extraActive=extra.some(i=>i[0]===active);
@@ -10561,6 +10614,9 @@ function renderHome(){
   const nextConcurso=next?concursoById((progress.lastConcurso&&next.concursos.includes(progress.lastConcurso))?progress.lastConcurso:next.concursos[0]):null;
   const hoje=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
   const semana=PLANO.find(w=>w.id===currentWeekId())||PLANO[0];
+  const diaSemana=(new Date().getDay()+6)%7;
+  const metasHoje=semana.metas.filter((m,idx)=>idx%7===diaSemana||(!progress.plan[m.id]&&idx<diaSemana));
+  const metasDia=metasHoje.length?metasHoje:semana.metas.filter(m=>!progress.plan[m.id]).slice(0,2);
   const erros=Object.entries(progress.attempts||{}).filter(([,a])=>!a.correct).map(([qid,a])=>({qid,a,banco:questionById(qid)})).filter(x=>x.banco).sort((x,y)=>y.a.at-x.a.at).slice(0,3);
   const searchHTML=searchTerm?'<section class="ov-section" aria-label="Resultados da busca"><div class="section-head"><div><h2>Resultados para “'+esc(searchTerm)+'”</h2></div><button class="btn small" type="button" id="clearSearch">Limpar busca</button></div><div id="searchResults" class="grid"></div></section>':"";
   pageShell("inicio",
@@ -10578,13 +10634,13 @@ function renderHome(){
       '<div><div class="stat">'+s.attempts+'</div><p>Questões respondidas</p></div>'+
       '<div><div class="stat">'+s.accuracy+'%</div><p>Aproveitamento</p></div>'+
       '<div><div class="stat">'+progress.simulados.length+'</div><p>Simulados finalizados</p></div></div></section>'+
-    '<section class="ov-section" aria-label="Plano de hoje"><div class="section-head"><div><h2>Plano de hoje</h2><p>'+esc(semana.titulo)+' · '+esc(semana.periodo)+'</p></div><button class="btn small" type="button" data-go-plan>Plano completo</button></div>'+
-      '<div class="list-card">'+semana.metas.map(m=>{
+    '<section class="ov-section" aria-label="Plano de hoje"><div class="section-head"><div><h2>Meu dia</h2><p>'+esc(semana.titulo)+' · '+esc(semana.periodo)+'</p></div><button class="btn small" type="button" data-go-plan>Plano completo</button></div>'+
+      '<div class="list-card">'+(metasDia.length?metasDia.map(m=>{
         const done=!!progress.plan[m.id];const lesson=m.licaoId?lessonById(m.licaoId):null;
         return '<div class="list-row'+(done?" done":"")+'"><button class="check-btn" type="button" data-plan-toggle-home="'+m.id+'" aria-pressed="'+done+'" aria-label="'+(done?"Desmarcar":"Marcar como feita")+': '+esc(m.texto)+'">'+icon("check")+'</button>'+
         '<div class="grow"><strong>'+esc(m.texto)+'</strong>'+(lesson?'<div class="sub">'+esc(MATERIAS[lesson.materia].nome)+' · '+lesson.minutos+' min</div>':"")+'</div>'+
         (lesson?'<button class="btn small" type="button" data-open-lesson="'+lesson.id+'">Iniciar</button>':"")+'</div>';
-      }).join("")+'</div></section>'+
+      }).join(""):'<div class="empty-state">Nenhuma atividade pendente para hoje. Use o tempo para revisar erros ou adiantar uma lição.</div>')+'</div></section>'+
     '<section class="ov-section" aria-label="Meus concursos"><div class="section-head"><div><h2>Meus concursos</h2></div><button class="btn small" type="button" data-go-concursos>Ver todos</button></div>'+
       '<div class="list-card">'+CONCURSOS.map(c=>{
         const pr=concursoProgress(c.id);const choice=cargoChoiceFor(c.id);
@@ -10887,7 +10943,7 @@ function importBackup(event){
 }
 function renderReview(){
   const errors=Object.entries(progress.attempts||{}).filter(([,a])=>!a.correct).map(([qid,a])=>({qid,a,banco:questionById(qid)})).filter(x=>x.banco).sort((x,y)=>y.a.at-x.a.at);
-  pageShell("revisao",'<p class="eyebrow">Revisão de erros</p><h1>Errar aqui é barato. Na prova, não.</h1><p class="lead">Refaça as questões erradas depois de reler ou ouvir a explicação. Quando acertar na nova tentativa, ela sai desta lista.</p>'+
+  pageShell("revisao",'<p class="eyebrow">Revisão de erros</p><h1>Revisão de erros</h1><p class="lead">Refaça as questões erradas depois de reler ou ouvir a explicação. Quando acertar na nova tentativa, ela sai desta lista.</p>'+
     (errors.length?'<section class="grid" style="margin-top:20px">'+errors.map(({qid,a,banco})=>'<article class="card"><p class="small" style="font-weight:900;color:'+materiaColor(banco.licao.materia)+'">'+esc(MATERIAS[banco.licao.materia].nome)+' · '+esc(banco.licao.titulo)+'</p>'+
       '<h3 style="white-space:pre-line">'+esc(banco.questao.enunciado)+'</h3><p><span class="pill bad">Você marcou '+esc(banco.questao.alternativas[a.selected])+'</span> <span class="pill good">Gabarito '+esc(banco.questao.alternativas[banco.questao.correta])+'</span></p>'+
       '<p class="muted">'+esc(banco.questao.explicacao)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-review-lesson="'+banco.licao.id+'" data-review-question="'+qid+'">Refazer na lição</button>'+
@@ -12253,6 +12309,7 @@ function render(){
   else if(r.name==="admin")renderAdmin();
   else if(r.name==="pedir"||r.name==="pedido"||r.name==="pedir-concurso")renderStudyRequest();
   else if(r.name==="fontes")renderSources();
+  else if(window.V2&&V2.rotas[r.name])V2.rotas[r.name](r.arg);
   else renderHome();
 }
 window.addEventListener("hashchange",()=>{stopSpeech();render();});
@@ -12441,7 +12498,7 @@ render();
   }
   function montarCard(){
     if(document.getElementById('rankCard'))return;
-    var kpi=document.querySelector('.kpi-row');
+    if(!document.querySelector('[data-page="desempenho"]'))return;var kpi=document.querySelector('.kpi-row');
     if(!kpi)return;
     var sec=document.createElement('section');
     sec.className='card cta-card rank-card';sec.id='rankCard';
@@ -12456,5 +12513,358 @@ render();
   montarCard();
 })();
 </script>
+<script>
+/* ===== Estudos Concursos 2.0 — módulos novos =====
+   Configuração, banco de questões, flashcards com revisão espaçada,
+   redação, edital verticalizado, anotações, cronômetro e índice.
+   Tudo salvo no mesmo progresso da conta (Firestore), sem custo. */
+(function(){
+"use strict";
+const $2=(s,r=document)=>r.querySelector(s), $$2=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc2=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hojeISO=()=>new Date().toISOString().slice(0,10);
+const INTERVALOS=[1,3,7,15,30,60];
+function shell(titulo,html){pageShell("inicio",html);const c=$2("#pageCrumb");if(c)c.textContent=titulo;document.title=titulo+" · Estudos Concursos";}
+function cabecalho(titulo,sub){return '<div class="ov-head"><h1>'+esc2(titulo)+'</h1>'+(sub?'<p>'+esc2(sub)+'</p>':"")+'</div>';}
+
+/* ---------- configuração inicial / perfil ---------- */
+function renderConfig(){
+  const p=progress.perfil||{};
+  const campo=(id,label,inner)=>'<div class="v2-campo"><label for="cfg-'+id+'">'+label+'</label>'+inner+'</div>';
+  const sel=(id,opcoes,atual)=>'<select id="cfg-'+id+'"><option value="">Prefiro não informar</option>'+opcoes.map(o=>'<option '+(atual===o?"selected":"")+'>'+esc2(o)+'</option>').join("")+'</select>';
+  const txt=(id,ph,atual,tipo)=>'<input id="cfg-'+id+'" type="'+(tipo||"text")+'" placeholder="'+esc2(ph)+'" value="'+esc2(atual||"")+'">';
+  shell("Configurações",cabecalho("Configuração de estudos","Opcional. Serve para montar seu plano do dia. Você pode editar quando quiser, sem perder progresso.")+
+  '<form id="cfgForm" class="card" style="max-width:720px">'+
+  campo("concurso","Qual concurso você quer prestar?",sel("concurso",CONCURSOS.map(c=>c.nome).concat(["Outro","Ainda não sei"]),p.concurso))+
+  campo("cargo","Qual cargo pretende disputar?",txt("cargo","Ex.: Técnico Administrativo",p.cargo))+
+  campo("escolaridade","Escolaridade",sel("escolaridade",["Ensino fundamental","Ensino médio","Ensino técnico","Ensino superior incompleto","Ensino superior completo","Pós-graduação"],p.escolaridade))+
+  campo("tempoDia","Quanto tempo tem por dia?",sel("tempoDia",["Até 30 minutos","30 a 60 minutos","1 a 2 horas","2 a 3 horas","Mais de 3 horas"],p.tempoDia))+
+  campo("dias","Quais dias deseja estudar?",txt("dias","Ex.: segunda a sexta",p.dias))+
+  campo("horarios","Horários preferidos",txt("horarios","Ex.: 7h15, almoço e 19h30",p.horarios))+
+  campo("dificuldade","Matérias com maior dificuldade",txt("dificuldade","Ex.: Matemática e Português",p.dificuldade))+
+  campo("nivel","Nível atual",sel("nivel",["Começando do zero","Base fraca","Intermediário","Avançado","Revisão final"],p.nivel))+
+  campo("multiplos","Estuda para mais de um concurso?",sel("multiplos",["Sim","Não"],p.multiplos))+
+  campo("formato","Prefere estudar como?",sel("formato",["Leitura","Áudio","Exercícios","Combinação de tudo"],p.formato))+
+  campo("fds","Estuda aos finais de semana?",sel("fds",["Sim","Só sábado","Só domingo","Não"],p.fds))+
+  campo("acessibilidade","Preferências de acessibilidade",txt("acessibilidade","Ex.: fonte maior, áudio, alto contraste",p.acessibilidade))+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="submit">Salvar configuração</button>'+
+  '<button class="btn" type="button" id="cfgInstalar">Instalar aplicativo</button></div>'+
+  '<p class="small muted" style="margin-top:14px">A plataforma é 100% gratuita: sem mensalidade, anúncios ou conteúdo bloqueado. Conta e progresso: <a href="#/desempenho">Desempenho</a>.</p></form>');
+  $2("#cfgForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const ids=["concurso","cargo","escolaridade","tempoDia","dias","horarios","dificuldade","nivel","multiplos","formato","fds","acessibilidade"];
+    progress.perfil={};ids.forEach(id=>progress.perfil[id]=$2("#cfg-"+id).value.trim());
+    progress.perfil.atualizadoEm=Date.now();saveProgress();toast("Configuração salva. Seu plano do dia usa essas informações.");go("#/inicio");
+  });
+  $2("#cfgInstalar").addEventListener("click",()=>{if(typeof showInstallHelp==="function")showInstallHelp();});
+}
+
+/* ---------- banco de questões ---------- */
+let qFiltro={materia:"",concurso:"",status:"todas",busca:""};
+function renderQuestoes(){
+  const todas=BANCO.map(b=>({licao:b.licao,q:b.questao}));
+  const filtradas=todas.filter(({licao,q})=>{
+    if(qFiltro.materia&&licao.materia!==qFiltro.materia)return false;
+    if(qFiltro.concurso&&!licao.concursos.includes(qFiltro.concurso))return false;
+    const a=progress.attempts[q.id];
+    if(qFiltro.status==="erradas"&&(!a||a.correct))return false;
+    if(qFiltro.status==="inéditas"&&a)return false;
+    if(qFiltro.status==="respondidas"&&!a)return false;
+    if(qFiltro.status==="favoritas"&&!progress.favoritos[q.id])return false;
+    if(qFiltro.busca&&!(q.enunciado+" "+licao.titulo).toLocaleLowerCase("pt-BR").includes(qFiltro.busca.toLocaleLowerCase("pt-BR")))return false;
+    return true;
+  }).slice(0,30);
+  shell("Banco de questões",cabecalho("Banco de questões",todas.length+" questões autorais no estilo das bancas, com resolução comentada. Questões oficiais, quando houver, serão identificadas como oficiais.")+
+  '<div class="v2-filtros"><select id="qfMateria" aria-label="Disciplina"><option value="">Todas as disciplinas</option>'+Object.entries(MATERIAS).map(([id,m])=>'<option value="'+id+'" '+(qFiltro.materia===id?"selected":"")+'>'+esc2(m.nome)+'</option>').join("")+'</select>'+
+  '<select id="qfConcurso" aria-label="Concurso"><option value="">Todos os concursos</option>'+CONCURSOS.map(c=>'<option value="'+c.id+'" '+(qFiltro.concurso===c.id?"selected":"")+'>'+esc2(c.nome)+'</option>').join("")+'</select>'+
+  '<select id="qfStatus" aria-label="Situação">'+["todas","inéditas","respondidas","erradas","favoritas"].map(x=>'<option '+(qFiltro.status===x?"selected":"")+'>'+x+'</option>').join("")+'</select>'+
+  '<input id="qfBusca" type="search" placeholder="Buscar no enunciado" value="'+esc2(qFiltro.busca)+'" aria-label="Buscar questões"></div>'+
+  '<p class="muted small">Mostrando '+filtradas.length+' questões'+(filtradas.length===30?" (refine os filtros para ver outras)":"")+'.</p>'+
+  '<div class="grid">'+filtradas.map(({licao,q},i)=>questaoHTML(licao,q,i)).join("")+'</div>');
+  const aplicar=()=>{qFiltro={materia:$2("#qfMateria").value,concurso:$2("#qfConcurso").value,status:$2("#qfStatus").value,busca:$2("#qfBusca").value.trim()};renderQuestoes();};
+  ["qfMateria","qfConcurso","qfStatus"].forEach(id=>$2("#"+id).addEventListener("change",aplicar));
+  $2("#qfBusca").addEventListener("change",aplicar);
+  bindQuestoes();
+}
+function questaoHTML(licao,q,i){
+  const a=progress.attempts[q.id];const fav=!!progress.favoritos[q.id];
+  return '<article class="question" id="bq-'+q.id+'"><div class="q-head"><div><p class="eyebrow">'+esc2(MATERIAS[licao.materia].nome)+' · '+esc2(licao.titulo)+'</p>'+
+  '<h3 style="white-space:pre-line">'+esc2(q.enunciado)+'</h3><p class="small muted">'+esc2(q.banca)+' · questão autoral</p></div>'+
+  '<button class="btn small '+(fav?"primary":"")+'" type="button" data-fav-q="'+q.id+'" aria-pressed="'+fav+'">'+(fav?"Favorita":"Favoritar")+'</button></div>'+
+  '<div class="alternatives">'+q.alternativas.map((alt,idx)=>{
+    let cls="alt";if(a&&idx===q.correta)cls+=" correct";if(a&&idx===a.selected&&!a.correct)cls+=" wrong";
+    const letra=q.alternativas.length===2?(idx===0?"C":"E"):LETRAS[idx];
+    return '<button type="button" class="'+cls+'" data-bq-answer="'+q.id+':'+idx+'" '+(a?"disabled":"")+'><span class="letter">'+letra+'</span><span>'+esc2(alt)+'</span></button>';
+  }).join("")+'</div>'+
+  (a?'<div class="explanation" role="status"><p style="margin-top:0"><strong>'+(a.correct?"Você acertou.":"Não foi dessa vez.")+'</strong></p><p>'+esc2(q.explicacao)+'</p>'+
+    (!a.correct?motivoHTML(q.id):"")+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" type="button" data-bq-retry="'+q.id+'">Refazer</button>'+
+    '<a class="btn small" href="#/licao/'+licao.id+'">Abrir a lição</a></div></div>':"")+'</article>';
+}
+const MOTIVOS=["Não conhecia o conteúdo","Esqueci a regra","Confundi as alternativas","Errei o cálculo","Interpretei incorretamente","Respondi com pressa","Falta de atenção","Chutei"];
+function motivoHTML(qid){
+  const atual=progress.motivosErro[qid];
+  if(atual)return '<p class="small muted">Motivo registrado: '+esc2(atual)+'. Isso entra no seu plano de revisão.</p>';
+  return '<div class="v2-campo" style="margin-top:12px"><label>Por que você errou? (opcional)</label><div style="display:flex;gap:8px;flex-wrap:wrap">'+
+    MOTIVOS.map(m=>'<button class="btn small" type="button" data-motivo="'+qid+'" data-motivo-valor="'+esc2(m)+'">'+esc2(m)+'</button>').join("")+'</div></div>';
+}
+function bindQuestoes(){
+  $$2("[data-bq-answer]").forEach(b=>b.addEventListener("click",()=>{
+    const [qid,idx]=b.dataset.bqAnswer.split(":");
+    const banco=questionById(qid);if(!banco)return;
+    progress.attempts[qid]={selected:Number(idx),correct:Number(idx)===banco.questao.correta,at:Date.now()};
+    progress.totalAnswers=(progress.totalAnswers||0)+1;
+    if(!progress.attempts[qid].correct)agendarRevisao(banco.licao.id,1);
+    saveProgress();renderQuestoes();
+  }));
+  $$2("[data-bq-retry]").forEach(b=>b.addEventListener("click",()=>{delete progress.attempts[b.dataset.bqRetry];saveProgress();renderQuestoes();}));
+  $$2("[data-fav-q]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.favQ;if(progress.favoritos[id])delete progress.favoritos[id];else progress.favoritos[id]={at:Date.now()};
+    saveProgress();renderQuestoes();
+  }));
+  bindMotivos(document);
+}
+function bindMotivos(raiz){
+  $$2("[data-motivo]",raiz).forEach(b=>b.addEventListener("click",()=>{
+    progress.motivosErro[b.dataset.motivo]=b.dataset.motivoValor;saveProgress();
+    toast("Motivo registrado. A revisão vai considerar isso.");render();
+  }));
+}
+
+/* ---------- revisão espaçada + flashcards ---------- */
+function agendarRevisao(licaoId,dias){
+  const atual=progress.revisoes[licaoId]||{etapa:0};
+  const etapa=Math.min(INTERVALOS.length-1,Math.max(0,atual.etapa||0));
+  const espera=dias||INTERVALOS[etapa];
+  progress.revisoes[licaoId]={etapa,due:Date.now()+espera*86400000,ultima:Date.now()};
+}
+function revisoesDevidas(){
+  const agora=Date.now();
+  return Object.entries(progress.revisoes||{}).filter(([,r])=>r.due<=agora).map(([id,r])=>({licao:lessonById(id),r})).filter(x=>x.licao);
+}
+function cartoesGerados(){
+  const feitos=LICOES.filter(l=>progress.completed[l.id]);
+  const base=(feitos.length?feitos:LICOES.slice(0,12));
+  return base.flatMap(l=>[
+    {id:"auto-"+l.id+"-macete",frente:"Qual é o macete de: "+l.titulo+"?",verso:l.macete,materia:l.materia,licaoId:l.id},
+    {id:"auto-"+l.id+"-resumo",frente:"Resuma com suas palavras: "+l.titulo,verso:(l.fechamento||[]).join(" · "),materia:l.materia,licaoId:l.id}
+  ]);
+}
+let flashIdx=0,flashAberto=false;
+function renderFlashcards(){
+  const devidas=revisoesDevidas();
+  const cartoes=cartoesGerados().concat(progress.flashcards||[]);
+  const card=cartoes[flashIdx%cartoes.length];
+  shell("Flashcards",cabecalho("Flashcards e revisão",devidas.length?devidas.length+" revisões vencidas esperando você.":"Nenhuma revisão vencida agora. Aproveite para adiantar cartões.")+
+  (devidas.length?'<section class="ov-section"><div class="list-card">'+devidas.slice(0,8).map(({licao})=>'<div class="list-row"><div class="grow"><strong>'+esc2(licao.titulo)+'</strong><div class="sub">'+esc2(MATERIAS[licao.materia].nome)+'</div></div><a class="btn small" href="#/licao/'+licao.id+'">Revisar lição</a></div>').join("")+'</div></section>':"")+
+  '<section class="ov-section"><div class="card flash-card"><p class="eyebrow">'+esc2(MATERIAS[card.materia]?MATERIAS[card.materia].nome:"Meu cartão")+' · '+(flashIdx%cartoes.length+1)+' de '+cartoes.length+'</p>'+
+  '<div>'+esc2(card.frente)+'</div>'+(flashAberto?'<div class="muted" style="font-size:15px">'+esc2(card.verso)+'</div>':'<button class="btn primary" id="flashVirar" type="button">Mostrar resposta</button>')+
+  (flashAberto?'<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+[["Não lembrei",0],["Difícil",1],["Bom",2],["Fácil",3]].map(([rotulo,n])=>'<button class="btn small" type="button" data-flash-nota="'+n+'">'+rotulo+'</button>').join("")+'</div>':"")+
+  '</div></section>'+
+  '<section class="ov-section"><div class="section-head"><div><h2>Criar cartão</h2></div></div><form id="flashForm" class="card">'+
+  '<div class="v2-campo"><label for="flashFrente">Frente (pergunta)</label><input id="flashFrente" required maxlength="240"></div>'+
+  '<div class="v2-campo"><label for="flashVerso">Verso (resposta)</label><textarea id="flashVerso" required rows="3" maxlength="1200"></textarea></div>'+
+  '<button class="btn primary" type="submit">Salvar cartão</button></form></section>');
+  const virar=$2("#flashVirar");if(virar)virar.addEventListener("click",()=>{flashAberto=true;renderFlashcards();});
+  $$2("[data-flash-nota]").forEach(b=>b.addEventListener("click",()=>{
+    const nota=Number(b.dataset.flashNota);
+    if(card.licaoId){
+      const atual=progress.revisoes[card.licaoId]||{etapa:0};
+      const etapa=nota===0?0:nota===1?Math.max(0,atual.etapa):Math.min(INTERVALOS.length-1,(atual.etapa||0)+(nota===3?2:1));
+      progress.revisoes[card.licaoId]={etapa,due:Date.now()+INTERVALOS[etapa]*86400000,ultima:Date.now()};
+    }
+    saveProgress();flashIdx++;flashAberto=false;renderFlashcards();
+  }));
+  $2("#flashForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    progress.flashcards.push({id:"meu-"+Date.now(),frente:$2("#flashFrente").value.trim(),verso:$2("#flashVerso").value.trim(),materia:"portugues"});
+    saveProgress();toast("Cartão salvo.");renderFlashcards();
+  });
+}
+
+/* ---------- redação ---------- */
+function renderRedacao(){
+  const rascunhos=progress.redacoes||[];
+  const atual=rascunhos[rascunhos.length-1]||{tema:"",texto:""};
+  shell("Redação",cabecalho("Redação","Editor com salvamento automático e verificações objetivas. Não é nota de banca: use como treino de estrutura.")+
+  '<div class="card"><div class="v2-campo"><label for="redTema">Tema</label><input id="redTema" value="'+esc2(atual.tema)+'" placeholder="Ex.: Desafios da administração pública digital"></div>'+
+  '<div class="v2-campo"><label for="redTexto">Texto</label><textarea id="redTexto" rows="16" placeholder="Escreva aqui. Salva automaticamente na sua conta.">'+esc2(atual.texto)+'</textarea></div>'+
+  '<p class="small muted" id="redStats"></p><div id="redChecks"></div>'+
+  '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="redNovo" type="button">Novo rascunho</button>'+
+  '<button class="btn" id="redExportar" type="button">Exportar texto</button></div></div>'+
+  (rascunhos.length>1?'<section class="ov-section"><h2>Rascunhos</h2><div class="list-card">'+rascunhos.map((r,i)=>'<div class="list-row"><div class="grow"><strong>'+esc2(r.tema||"Sem tema")+'</strong><div class="sub">'+new Date(r.at).toLocaleString("pt-BR")+' · '+r.texto.split(/\s+/).filter(Boolean).length+' palavras</div></div></div>').join("")+'</div></section>':""));
+  const tema=$2("#redTema"),texto=$2("#redTexto");
+  function analisar(){
+    const t=texto.value;const palavras=t.trim()?t.trim().split(/\s+/):[];
+    const paragrafos=t.split(/\n\s*\n/).filter(x=>x.trim()).length;
+    const linhas=Math.ceil(t.length/72);
+    $2("#redStats").textContent=palavras.length+" palavras · "+t.length+" caracteres · cerca de "+linhas+" linhas · "+paragrafos+" parágrafos";
+    const repetidas={};palavras.forEach(w=>{const k=w.toLocaleLowerCase("pt-BR").replace(/[^a-záéíóúâêôãõç]/g,"");if(k.length>5)repetidas[k]=(repetidas[k]||0)+1;});
+    const rep=Object.entries(repetidas).filter(([,n])=>n>=4).map(([w,n])=>w+" ("+n+"x)");
+    const conectivos=["portanto","contudo","entretanto","além disso","por outro lado","em suma","dessa forma","nesse sentido"].filter(c=>t.toLocaleLowerCase("pt-BR").includes(c));
+    const informais=["né","tipo assim","a gente","pra ","tá ","muito bom"].filter(c=>t.toLocaleLowerCase("pt-BR").includes(c));
+    $2("#redChecks").innerHTML='<ul class="small muted">'+
+      '<li>Estrutura: '+(paragrafos>=3?"introdução, desenvolvimento e conclusão possíveis ("+paragrafos+" parágrafos).":"escreva pelo menos 3 parágrafos.")+'</li>'+
+      '<li>Conectivos encontrados: '+(conectivos.length?conectivos.join(", "):"nenhum ainda")+'.</li>'+
+      '<li>Repetições frequentes: '+(rep.length?rep.join(", "):"nenhuma preocupante")+'.</li>'+
+      '<li>Linguagem informal: '+(informais.length?informais.join(", "):"não detectada")+'.</li></ul>';
+  }
+  let timer=null;
+  const salvar=()=>{clearTimeout(timer);timer=setTimeout(()=>{
+    const item={tema:tema.value,texto:texto.value,at:Date.now()};
+    if(progress.redacoes.length&&progress.redacoes[progress.redacoes.length-1].tema===item.tema)progress.redacoes[progress.redacoes.length-1]=item;
+    else progress.redacoes.push(item);
+    progress.redacoes=progress.redacoes.slice(-20);saveProgress();
+  },600);analisar();};
+  tema.addEventListener("input",salvar);texto.addEventListener("input",salvar);analisar();
+  $2("#redNovo").addEventListener("click",()=>{progress.redacoes.push({tema:"",texto:"",at:Date.now()});saveProgress();renderRedacao();});
+  $2("#redExportar").addEventListener("click",()=>{
+    const blob=new Blob([tema.value+"\n\n"+texto.value],{type:"text/plain;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="redacao.txt";a.click();URL.revokeObjectURL(a.href);
+  });
+}
+
+/* ---------- edital verticalizado ---------- */
+function renderEdital(){
+  shell("Edital verticalizado",cabecalho("Edital verticalizado","Cobertura real do conteúdo cadastrado, por concurso e disciplina. Fontes oficiais na página de fontes.")+
+  CONCURSOS.map(c=>{
+    const trilha=selectedTrilha(c)||trilhaPadrao(c.id);const licoes=lessonsOfTrilha(trilha);
+    const feitas=licoes.filter(l=>progress.completed[l.id]).length;
+    const pctEdital=licoes.length?Math.round(feitas/licoes.length*100):0;
+    const porMateria=Object.keys(MATERIAS).map(mid=>{
+      const ls=licoes.filter(l=>l.materia===mid);if(!ls.length)return "";
+      return '<h3 style="margin:16px 0 8px">'+esc2(MATERIAS[mid].nome)+'</h3><div class="list-card">'+ls.map(l=>{
+        const done=!!progress.completed[l.id];const rev=progress.revisoes[l.id];
+        const status=done?(rev&&rev.due<=Date.now()?"Revisão pendente":"Estudado"):(progress.lastLesson===l.id?"Em andamento":"Não iniciado");
+        return '<div class="list-row"><div class="grow"><strong>'+esc2(l.titulo)+'</strong><div class="sub">'+status+' · '+l.minutos+' min · '+l.questoes.length+' exercícios</div></div><a class="btn small" href="#/licao/'+l.id+'">Abrir</a></div>';
+      }).join("")+'</div>';
+    }).join("");
+    return '<details class="edital" '+(c.id===(progress.lastConcurso||"cetesb")?"open":"")+'><summary>'+esc2(c.nome)+' · '+esc2(trilha.nome)+' · '+pctEdital+'% estudado · prova '+esc2(c.dataLabel)+'</summary><div class="edital-corpo">'+
+    '<div class="progress" style="margin:6px 0 4px"><span style="width:'+pctEdital+'%"></span></div><p class="small muted">'+feitas+' de '+licoes.length+' lições · '+esc2(c.banca)+' · <a href="#/fontes">fonte oficial</a></p>'+porMateria+'</div></details>';
+  }).join(""));
+}
+
+/* ---------- anotações e favoritos ---------- */
+function renderAnotacoes(){
+  const notas=Object.entries(progress.anotacoes||{}).filter(([,t])=>t&&t.trim());
+  const favLicoes=Object.keys(progress.favoritos||{}).map(id=>lessonById(id)).filter(Boolean);
+  const favQuestoes=Object.keys(progress.favoritos||{}).map(id=>questionById(id)).filter(Boolean);
+  shell("Anotações e favoritos",cabecalho("Anotações e favoritos","Tudo privado, salvo na sua conta.")+
+  '<section class="ov-section"><h2>Anotações</h2>'+(notas.length?'<div class="list-card">'+notas.map(([id,t])=>{const l=lessonById(id);return '<div class="list-row"><div class="grow"><strong>'+esc2(l?l.titulo:id)+'</strong><div class="sub" style="white-space:pre-wrap">'+esc2(t)+'</div></div>'+(l?'<a class="btn small" href="#/licao/'+l.id+'">Abrir</a>':"")+'</div>';}).join("")+'</div>'
+    :'<div class="list-card"><div class="empty-state">Nenhuma anotação ainda. Dentro de uma lição, use o campo de anotação no fim da página.</div></div>')+'</section>'+
+  '<section class="ov-section"><h2>Favoritos</h2>'+((favLicoes.length||favQuestoes.length)?'<div class="list-card">'+
+    favLicoes.map(l=>'<div class="list-row"><div class="grow"><strong>'+esc2(l.titulo)+'</strong><div class="sub">Lição · '+esc2(MATERIAS[l.materia].nome)+'</div></div><a class="btn small" href="#/licao/'+l.id+'">Abrir</a></div>').join("")+
+    favQuestoes.map(b=>'<div class="list-row"><div class="grow"><strong>'+esc2(b.licao.titulo)+'</strong><div class="sub">Questão favorita</div></div><a class="btn small" href="#/questoes">Banco de questões</a></div>').join("")+'</div>'
+    :'<div class="list-card"><div class="empty-state">Nenhum favorito ainda.</div></div>')+'</section>'+
+  '<button class="btn" id="exportarNotas" type="button">Exportar anotações</button>');
+  $2("#exportarNotas").addEventListener("click",()=>{
+    const texto=notas.map(([id,t])=>{const l=lessonById(id);return (l?l.titulo:id)+"\n"+t;}).join("\n\n---\n\n");
+    const blob=new Blob([texto||"Sem anotações."],{type:"text/plain;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="anotacoes-estudos.txt";a.click();URL.revokeObjectURL(a.href);
+  });
+}
+
+/* ---------- cronômetro e índice (injetados) ---------- */
+let timer={rodando:false,inicio:0,acumulado:0};
+function tempoHoje(){return (progress.tempoEstudo||{})[hojeISO()]||0;}
+function fmtTempo(seg){const h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;return (h?h+"h ":"")+String(m).padStart(2,"0")+"min "+String(s).padStart(2,"0")+"s";}
+function indicePreparacao(){
+  const s=progressStats();
+  if(s.attempts<20)return null;
+  const cobertura=s.totalLessons?s.completed/s.totalLessons:0;
+  const dominio=s.attempts?s.correct/s.attempts:0;
+  const sims=progress.simulados||[];
+  const simMedia=sims.length?sims.reduce((n,x)=>n+(x.maxScore?x.correct/(x.correct+x.wrong+x.blank||1):0),0)/sims.length:dominio;
+  const nota=Math.round((dominio*.55+simMedia*.3+cobertura*.15)*1000)/10;
+  return {nota,cobertura:Math.round(cobertura*100),dominio:Math.round(dominio*100)};
+}
+function injetarExtras(){
+  const pagina=$2("[data-page]");if(!pagina||!currentUser||!progress)return;
+  const tipo=pagina.dataset.page;
+  if((tipo==="inicio"||tipo==="desempenho")&&!$2("#v2Extras")){
+    const idx=indicePreparacao();
+    const sec=document.createElement("section");sec.className="ov-section";sec.id="v2Extras";
+    sec.innerHTML='<div class="section-head"><div><h2>Tempo de estudo e preparação</h2></div></div>'+
+    '<div class="card timer-box"><div><div class="timer-num" id="timerNum">'+fmtTempo(tempoHoje()+timer.acumulado)+'</div><p class="small muted" style="margin:0">Hoje, contado de verdade a partir de agora. Sem tempo inventado.</p></div>'+
+    '<button class="btn primary" id="timerBtn" type="button">'+(timer.rodando?"Pausar":"Iniciar cronômetro")+'</button>'+
+    '<button class="btn" id="tempoManual" type="button">Lançar estudo fora da plataforma</button></div>'+
+    '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Índice de Preparação</h3>'+
+    (idx?'<div class="indice-bar" aria-label="Nota projetada '+idx.nota+' de 100"><span style="width:'+idx.nota+'%"></span></div>'+
+      '<p style="margin:10px 0 0"><strong>'+idx.nota+'</strong> de 100 projetados · '+idx.cobertura+'% do conteúdo estudado · '+idx.dominio+'% de domínio observado.</p>'+
+      '<p class="small muted">Estimativa transparente: 55% acertos em exercícios, 30% simulados, 15% cobertura. Não é probabilidade de aprovação nem nota de corte.</p>'
+      :'<p class="muted" style="margin:0">Dados insuficientes para uma estimativa confiável. Responda pelo menos 20 questões.</p>')+'</div>';
+    pagina.appendChild(sec);
+    $2("#timerBtn").addEventListener("click",()=>{
+      if(timer.rodando){
+        timer.acumulado+=Math.floor((Date.now()-timer.inicio)/1000);timer.rodando=false;
+        progress.tempoEstudo[hojeISO()]=tempoHoje()+timer.acumulado;timer.acumulado=0;saveProgress();
+      }else{timer.inicio=Date.now();timer.rodando=true;}
+      const extras=$2("#v2Extras");if(extras)extras.remove();injetarExtras();
+    });
+    $2("#tempoManual").addEventListener("click",()=>{
+      const min=prompt("Quantos minutos você estudou fora da plataforma hoje?");const n=Number(min);
+      if(n>0&&n<=1440){progress.tempoEstudo[hojeISO()]=tempoHoje()+Math.round(n*60);saveProgress();const e=$2("#v2Extras");if(e)e.remove();injetarExtras();}
+    });
+  }
+  /* lição: anotação, favorito, explique com suas palavras */
+  const corpo=$2(".lesson-body");
+  if(corpo&&!$2("#v2Licao")){
+    const id=(location.hash.split("/")[2]||"").split("?")[0];const licao=lessonById(id);
+    if(licao){
+      const fav=!!progress.favoritos[licao.id];
+      const bloco=document.createElement("section");bloco.id="v2Licao";bloco.className="card";bloco.style.marginTop="20px";
+      bloco.innerHTML='<h3 style="margin-top:0">Suas anotações desta lição</h3>'+
+      '<div class="v2-campo"><textarea id="notaLicao" rows="4" placeholder="Anote com suas palavras. Fica privado e salvo na sua conta.">'+esc2(progress.anotacoes[licao.id]||"")+'</textarea></div>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn '+(fav?"primary":"")+'" id="favLicao" type="button" aria-pressed="'+fav+'">'+(fav?"Lição favorita":"Favoritar lição")+'</button>'+
+      '<button class="btn" id="explicarBtn" type="button">Explique com suas palavras</button></div>'+
+      '<div id="explicarArea" hidden style="margin-top:14px"><div class="v2-campo"><label for="explicacaoTexto">O que você aprendeu?</label><textarea id="explicacaoTexto" rows="4">'+esc2(progress.explicacoes[licao.id]||"")+'</textarea></div>'+
+      '<button class="btn primary" id="explicacaoSalvar" type="button">Salvar e comparar</button><div id="explicacaoCheck" style="margin-top:12px"></div></div>';
+      corpo.appendChild(bloco);
+      let t=null;$2("#notaLicao").addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{progress.anotacoes[licao.id]=e.target.value;saveProgress();},600);});
+      $2("#favLicao").addEventListener("click",()=>{if(progress.favoritos[licao.id])delete progress.favoritos[licao.id];else progress.favoritos[licao.id]={at:Date.now()};saveProgress();render();});
+      $2("#explicarBtn").addEventListener("click",()=>{$2("#explicarArea").hidden=false;});
+      $2("#explicacaoSalvar").addEventListener("click",()=>{
+        progress.explicacoes[licao.id]=$2("#explicacaoTexto").value;saveProgress();
+        $2("#explicacaoCheck").innerHTML='<p class="small muted">Compare com os pontos essenciais:</p><ul>'+(licao.fechamento||[]).map(f=>'<li>'+esc2(f)+'</li>').join("")+'</ul>'+
+        '<button class="btn small" id="explicacaoRevisar" type="button">Adicionar à revisão de amanhã</button>';
+        $2("#explicacaoRevisar").addEventListener("click",()=>{agendarRevisao(licao.id,1);saveProgress();toast("Revisão agendada para amanhã.");});
+      });
+    }
+  }
+  bindMotivos(document);
+  /* menu Mais com as áreas novas */
+  const sheet=$2("#moreSheet");
+  if(sheet&&sheet.innerHTML&&!$2("#v2Mais",sheet)){
+    const extras=[["Disciplinas","#/concursos"],["Banco de questões","#/questoes"],["Flashcards","#/flashcards"],["Redação","#/redacao"],["Edital verticalizado","#/edital"],["Anotações e favoritos","#/anotacoes"],["Configurações","#/config"]];
+    const div=document.createElement("div");div.id="v2Mais";
+    div.innerHTML=extras.map(([rotulo,rota])=>'<button type="button" class="more-item" data-v2-go="'+rota+'"><span><strong>'+rotulo+'</strong></span></button>').join("");
+    const fechar=$2("#moreClose",sheet);sheet.insertBefore(div,fechar||null);
+    $$2("[data-v2-go]",div).forEach(b=>b.addEventListener("click",()=>{
+      sheet.classList.remove("show");sheet.hidden=true;const bd=$2("#moreBackdrop");if(bd)bd.classList.remove("show");go(b.dataset.v2Go);
+    }));
+  }
+}
+new MutationObserver(()=>{try{injetarExtras();}catch(e){}}).observe(document.body,{childList:true,subtree:true});
+setInterval(()=>{const el=$2("#timerNum");if(el&&timer.rodando)el.textContent=fmtTempo(tempoHoje()+timer.acumulado+Math.floor((Date.now()-timer.inicio)/1000));},1000);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&timer.rodando){timer.acumulado+=Math.floor((Date.now()-timer.inicio)/1000);timer.inicio=Date.now();}
+});
+
+/* aviso de nova versão do PWA */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if($2("#updateToast"))return;
+    const div=document.createElement("div");div.className="update-toast";div.id="updateToast";div.setAttribute("role","status");
+    div.innerHTML='<span>Uma nova versão está disponível.</span><button class="btn small primary" type="button">Atualizar agora</button>';
+    div.querySelector("button").addEventListener("click",()=>location.reload());
+    document.body.appendChild(div);
+  });
+}
+
+window.V2={rotas:{config:renderConfig,questoes:renderQuestoes,flashcards:renderFlashcards,redacao:renderRedacao,edital:renderEdital,anotacoes:renderAnotacoes,
+  disciplinas:()=>go("#/concursos"),favoritos:renderAnotacoes,tutor:()=>go("#/desempenho"),ranking:()=>go("#/desempenho")}};
+})();
+</script>
+
 </body>
 </html>
