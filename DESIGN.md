@@ -1,60 +1,50 @@
-# Duolingo — Style Reference
-> Playful classroom mascot on white paper
+# Udemy — Style Reference
+> Modern classroom whiteboard with violet ink.
 
 **Theme:** light
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-Duolingo's interface treats the page like a children's storybook: white paper canvas, chubby rounded display type, and a single saturated green that reads as 'correct answer' the moment it appears. Body copy stays calm in mid-gray so the green and its accent blue can do all the emotional work — green for progress and headings, blue for interactive links and secondary actions. Components are pill-shaped or chunky-rounded with thick 2px borders in black or color, giving every button the feel of a sticker pressed onto the page rather than a flat UI control.
+Udemy reads as a calm, instructive marketplace: white canvas with soft cool-gray surfaces, a near-black ink scale for type, and two chromatic accents — a signature violet and a warm orange — that always appear as outlined borders or small marks rather than filled panels. Components are flat and lightweight, leaning on 8px radii and hairline borders instead of heavy elevation. A 3D-illustration vocabulary (soft clay-like product objects, isometric shapes, saturated accent pops) carries the personality, while the UI itself stays disciplined and instructional.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Eager Green | `#58cc02` | `--color-eager-green` | Green text accent for links, tags, and emphasized short phrases. Do not promote it to the primary CTA color |
-| Storybook Green | `#d7ffb8` | `--color-storybook-green` | Soft highlight wash on light surfaces, subtle background tints behind footer navigation labels |
-| Spark Blue | `#1cb0f6` | `--color-spark-blue` | Blue text accent for links, tags, and emphasized short phrases. Do not promote it to the primary CTA color |
-| Fresh Leaf | `#a5ed6e` | `--color-fresh-leaf` | Green text accent for links, tags, and emphasized short phrases. Do not promote it to the primary CTA color |
-| Night Ink | `#000437` | `--color-night-ink` | Violet text accent for links, tags, and emphasized short phrases. |
-| Paper White | `#ffffff` | `--color-paper-white` | Page canvas, card surfaces, button text on green/dark fills |
-| Charcoal | `#4b4b4b` | `--color-charcoal` | Hero headings and primary body copy — the workhorse dark text that lets colored headings stand out |
-| Pencil Gray | `#777777` | `--color-pencil-gray` | Muted body paragraphs, secondary descriptive text — recedes so colored elements lead |
-| Faded Gray | `#afafaf` | `--color-faded-gray` | Disabled or low-emphasis nav labels and button borders |
+| Ink | `#2a2b3f` | `--color-ink` | Primary text, heading strokes, default icon strokes, body copy |
+| Obsidian | `#202230` | `--color-obsidian` | Card backgrounds in dark sections, inverted surfaces, footer panel |
+| Graphite | `#33364a` | `--color-graphite` | Body-level dark surfaces, secondary panel fills |
+| Slate | `#3d4055` | `--color-slate` | Card borders and muted dark backgrounds |
+| Steel | `#595c73` | `--color-steel` | Muted text, heading accents, low-emphasis borders |
+| Fog | `#9194ac` | `--color-fog` | Helper text, hairline borders, disabled strokes |
+| Mist | `#b7b9cd` | `--color-mist` | Card outlines, subtle dividers on light surfaces |
+| Chalk | `#d1d2e0` | `--color-chalk` | Light borders, icon strokes on white, card edges |
+| Porcelain | `#e9eaf2` | `--color-porcelain` | Page background, secondary surface, button ghost fills |
+| Paper | `#f6f7f9` | `--color-paper` | Off-white panel surface between white and porcelain |
+| Canvas | `#ffffff` | `--color-canvas` | Card surface, button text on dark, primary surface |
+| Aubergine | `#6d28d2` | `--color-aubergine` | Violet accent for outlined action borders, linked labels, and lightweight interactive emphasis. Do not promote it to the primary CTA color |
+| Lavender Haze | `#c0c4fc` | `--color-lavender-haze` | Tinted link hover, soft violet highlight wash, light brand surface |
+| Ember | `#c4710d` | `--color-ember` | Secondary accent — badge borders, callout borders, warm icon accent |
 
 ## Tokens — Typography
 
-### feather — Display headlines for section titles like 'free. fun. effective.' and 'duolingo english test' — a custom rounded display face that gives the brand its toy-like, mascot-friendly voice. Substitute with 'Feather Bold' or 'Nunito Black' at matching weight. letter-spacing: -0.0200em · `--font-feather`
-- **Weights:** 700
-- **Sizes:** 48px, 64px
-- **Line height:** 1.20
-- **Letter spacing:** -0.0200em
-- **Role:** Display headlines for section titles like 'free. fun. effective.' and 'duolingo english test' — a custom rounded display face that gives the brand its toy-like, mascot-friendly voice. Substitute with 'Feather Bold' or 'Nunito Black' at matching weight. letter-spacing: -0.0200em
-
-### duolingo-sans — Body paragraphs and nav links at 17px/500 — a geometric sans that stays readable while letting weight 700 carry emphasis. Substitute with 'DIN Next', 'Inter', or 'Nunito Sans' · `--font-duolingo-sans`
-- **Weights:** 500
-- **Sizes:** 13px, 14px, 15px, 17px, 19px, 32px
-- **Line height:** 1.15, 1.18, 1.20, 1.21, 1.23, 1.33, 1.40, 1.41, 1.47
-- **Letter spacing:** normal
-- **Role:** Body paragraphs and nav links at 17px/500 — a geometric sans that stays readable while letting weight 700 carry emphasis. Substitute with 'DIN Next', 'Inter', or 'Nunito Sans'
-
-### duolingo-sans — All weight-700 uses: uppercase nav labels at 15px (ls 0.0530em), subheadings at 19px and 32px, link emphasis at 13px. Same family as body — the visual distinction is weight, not face change. letter-spacing: 0.0530em on uppercase nav · `--font-duolingo-sans`
-- **Weights:** 700
-- **Sizes:** 13px, 14px, 15px, 17px, 19px, 32px
-- **Line height:** 1.23, 1.21, 1.33, 1.40, 1.20
-- **Letter spacing:** 0.0530em
-- **Role:** All weight-700 uses: uppercase nav labels at 15px (ls 0.0530em), subheadings at 19px and 32px, link emphasis at 13px. Same family as body — the visual distinction is weight, not face change. letter-spacing: 0.0530em on uppercase nav
+### Udemy Sans — Single-family system: weight 700 for display headlines, 500 for subheadings and nav labels, 400 for body and UI, 300 sparingly for muted large text. The custom face has open apertures and a humanist x-height — it reads as instructional, not corporate. · `--font-udemy-sans`
+- **Substitute:** Inter, Source Sans 3, IBM Plex Sans
+- **Weights:** 300, 400, 500, 700
+- **Sizes:** 12px, 14px, 16px, 18px, 24px, 32px
+- **Line height:** 1.10, 1.20, 1.40, 1.50, 1.60
+- **Role:** Single-family system: weight 700 for display headlines, 500 for subheadings and nav labels, 400 for body and UI, 300 sparingly for muted large text. The custom face has open apertures and a humanist x-height — it reads as instructional, not corporate.
 
 ### Type Scale
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |------|--------|--------|------|-------------|----------------|-------|
-| caption | — | — | 13px | 1.23 | — | `--text-caption` |
-| nav-label | — | — | 15px | 1.33 | 0.795px | `--text-nav-label` |
-| body | — | — | 17px | 1.18 | — | `--text-body` |
-| subheading | — | — | 19px | 1.4 | — | `--text-subheading` |
-| heading-sm | — | — | 32px | 1.2 | — | `--text-heading-sm` |
-| heading | — | — | 48px | 1.2 | -0.96px | `--text-heading` |
-| display | — | — | 64px | 1.2 | -1.28px | `--text-display` |
+| caption | — | — | 12px | 1.5 | — | `--text-caption` |
+| body-sm | — | — | 14px | 1.5 | — | `--text-body-sm` |
+| body | — | — | 16px | 1.6 | — | `--text-body` |
+| subheading | — | — | 18px | 1.5 | — | `--text-subheading` |
+| heading-sm | — | — | 24px | 1.4 | — | `--text-heading-sm` |
+| heading | — | — | 32px | 1.2 | — | `--text-heading` |
 
 ## Tokens — Spacing & Shapes
 
@@ -66,150 +56,180 @@ Duolingo's interface treats the page like a children's storybook: white paper ca
 
 | Name | Value | Token |
 |------|-------|-------|
+| 4 | 4px | `--spacing-4` |
 | 8 | 8px | `--spacing-8` |
 | 12 | 12px | `--spacing-12` |
 | 16 | 16px | `--spacing-16` |
+| 20 | 20px | `--spacing-20` |
 | 24 | 24px | `--spacing-24` |
 | 32 | 32px | `--spacing-32` |
-| 40 | 40px | `--spacing-40` |
+| 36 | 36px | `--spacing-36` |
 | 48 | 48px | `--spacing-48` |
 | 64 | 64px | `--spacing-64` |
-| 80 | 80px | `--spacing-80` |
+| 88 | 88px | `--spacing-88` |
 | 96 | 96px | `--spacing-96` |
 
 ### Border Radius
 
 | Element | Value |
 |---------|-------|
-| links | 12px |
-| buttons | 12px |
-| nav-items | 12px |
+| cards | 8px |
+| pills | 1000px |
+| inputs | 4px |
+| buttons | 8px |
+| largeCards | 16px |
+| featureCards | 24px |
+
+### Shadows
+
+| Name | Value | Token |
+|------|-------|-------|
+| sm | `oklch(0.6295 0.0204 306.5 / 0.08) 0px 2px 8px 0px, oklch(...` | `--shadow-sm` |
 
 ### Layout
 
 - **Page max-width:** 1200px
-- **Section gap:** 80-120px
-- **Card padding:** 16-24px
-- **Element gap:** 12px
+- **Section gap:** 48px
+- **Card padding:** 24px
+- **Element gap:** 16px
 
 ## Components
 
-### Primary CTA Button
-**Role:** Filled green button for 'Get started' and top-of-page conversion
+### Outlined Violet Action
+**Role:** Primary action trigger
 
-Fill #58cc02, white text, duolingo-sans 700 at 15px uppercase with 0.0530em tracking, 12px border-radius, 16px horizontal padding. No border — color alone carries the button. Sits directly on white canvas.
+Transparent fill, 1.5px #6d28d2 border, 8px radius, 12px 24px padding. Label in Udemy Sans 16px weight 500, #6d28d2. On hover a double-layer cool shadow appears. This is the signature control — the brand speaks through outline, not fill.
 
-### Outlined Account Button
-**Role:** Secondary CTA below primary on hero
+### Solid Dark Action
+**Role:** Inverse action on light surfaces
 
-Transparent fill, text in #1cb0f6, duolingo-sans 700 at 14px, 12px border-radius, 16px horizontal padding, 2px solid border in #afafaf. Pairs with the green CTA as a calm ghost alternative.
+#202230 fill, white text weight 500 at 16px, 8px radius, 12px 24px padding. Used sparingly where the outlined violet would lose contrast against a colored illustration.
 
-### Nav Language Pill
-**Role:** Language selector in top header
+### Ghost Neutral Button
+**Role:** Secondary text action
 
-Transparent fill, text in #777777 at 15px uppercase with 0.0530em tracking, 12px border-radius, 10px vertical and 16px horizontal padding, 2px solid border in #afafaf. Behaves like a sticker tag.
+Transparent fill, 1px #d1d2e0 border, 8px radius, 12px 20px padding, label #2a2b3f weight 500 16px.
 
-### Section Headline
-**Role:** Display heading for marketing sections
+### Pill Search Field
+**Role:** Hero-level search
 
-feather 700 at 48-64px, line-height 1.2, letter-spacing -0.0200em, color #58cc02. The signature voice of the brand — large, rounded, unmistakably green.
+Full-width white pill at 1000px radius, 48px tall, magnifier icon at left in #2a2b3f, placeholder #9194ac, 1px #d1d2e0 border, 16px horizontal padding.
 
-### Hero Headline
-**Role:** Opening page headline above CTA
+### Text Input
+**Role:** Form input
 
-duolingo-sans 700 at 32px, color #4b4b4b (Charcoal). Stays neutral so the green CTA below it carries the color weight.
+White fill, 4px radius, 1px #d1d2e0 border, 16px text, 12px 16px padding. Focus ring shifts to 1.5px #6d28d2.
 
-### Body Paragraph
-**Role:** Marketing body text in sections
+### Category Card
+**Role:** Topic landing tile
 
-duolingo-sans 500 at 17px, line-height 1.18, color #777777 (Pencil Gray). Mid-gray intentionally recedes so colored headlines dominate.
+16px radius, white surface, 0px top padding with full-bleed illustration, then 24px bottom padding for label and arrow. 1px #d1d2e0 border, 8px inner image radius. Label is 18px weight 500 #2a2b3f.
 
-### Footer Background
-**Role:** Full-width green band at bottom
+### Course Thumbnail Card
+**Role:** Course listing tile
 
-#58cc02 fill, white and #d7ffb8 text labels, generous 48px vertical padding, contains language grid and site links. The colored surface that anchors the page.
+8px radius, white fill, 1px #e9eaf2 border. Top half is a 16:9 image with top corners matched, bottom half has 16px padding with title 16px weight 500 and instructor 14px weight 400 #595c73.
 
-### Footer Link Item
-**Role:** Text links in footer nav
+### Testimonial Card
+**Role:** Social proof block
 
-duolingo-sans at small sizes, color #a5ed6 (Fresh Leaf) for links, white for section headers. 8px margin between items, stacked vertically.
+White surface, 8px radius, 24px padding, no border. Large violet quotation glyph top-left at 32px, quote text 16px weight 400 #2a2b3f, author block with 40px avatar + name 14px weight 500 + role 14px weight 400 #595c73, and a violet arrow link at bottom.
 
-### Language Flag Pill
-**Role:** Language selector in mid-page band
+### Certification Provider Card
+**Role:** Certification upsell tile
 
-Circular flag emoji + language name in duolingo-sans 700 at 15px uppercase, inline arrangement with 10-12px gaps, no background fill.
+On dark #202230 panel. Image fills top with 16px radius, 24px padding below with provider name 18px weight 700 white, topic 14px weight 400 #b7b9cd.
 
-### App Store Badge
-**Role:** Download badge for mobile apps
+### Pagination Indicator
+**Role:** Carousel page control
 
-Black rectangular badge with white icon and duolingo-sans text, 4b4b4b text color. Functions as a visual anchor on white sections.
+Pill at 1000px radius, 24px wide x 6px tall, #6d28d2 fill for active state, #d1d2e0 for inactive. Surrounded by 40px circular ghost prev/next buttons with #2a2b3f chevrons.
 
-### Section Feature Illustration
-**Role:** Decorative mascot illustration beside text
+### Logo Lockup
+**Role:** Brand mark
 
-Flat colored mascot characters placed in the right half of each section, no container or background. Illustrations carry the secondary palette (pink, purple, yellow, orange) while UI stays green/blue.
+Lowercase wordmark 'udemy' in Udemy Sans 24px weight 700, #2a2b3f, preceded by a rounded-square violet badge with white 'U' glyph. Icon and wordmark share a 28px cap height.
+
+### Footer Link List
+**Role:** Site directory
+
+Vertical list, 8px row gap, each item 14px weight 400 #595c73, hover transitions to #2a2b3f.
+
+### Dark Hero Band
+**Role:** Section inversion
+
+#202230 full-bleed band with 48px vertical padding. Internal card at 16px radius, #33364a fill, hosts image placeholder on right and text stack on left with 32px gap.
 
 ## Do's and Don'ts
 
 ### Do
-- Use #58cc02 for any heading or CTA that needs to read as 'progress' or 'go' — it is the only saturated color allowed on large display text.
-- Set display headlines at 48-64px in feather 700 with -0.0200em letter-spacing; this rounded weight is the brand voice.
-- Give every button and pill a 12px border-radius and pair it with a 2px solid border in #afafaf or color — outlined buttons are first-class citizens, not a fallback.
-- Reserve uppercase at 15px with 0.0530em tracking for nav labels and language pills; never apply it to body copy.
-- Keep body text in #777777 at 17px/500 — mid-gray is the default so colored elements can lead.
-- Use #1cb0f6 (Spark Blue) exclusively for interactive links and outlined secondary CTAs; it is the 'curious' companion to the green.
-- Build sections as white-on-white with illustrations floating beside text; introduce #58cc02 only at the footer band and within display headings.
+- Use outlined violet #6d28d2 with 1.5px stroke as the primary action treatment — never a flooded fill.
+- Set page background to #e9eaf2 and card surfaces to #ffffff; band intermediate sections in #f6f7f9.
+- Use 8px radius for buttons and small cards, 16px for feature cards, 1000px for pills and search.
+- Keep type to one family (Udemy Sans / Inter) and use weight 700 for display, 500 for subheadings and nav, 400 for body, 300 only for muted large text.
+- Reach for 1px #d1d2e0 or #e9eaf2 borders before adding shadow; reserve the double-layer cool shadow for hover and lift states.
+- Pair the violet Aubergine with the warm Ember #c4710d as a secondary accent — never introduce a third chromatic hue.
+- Maintain 24px card padding and 16px element gap as the default interior rhythm.
 
 ### Don't
-- Don't put colored text in body paragraphs — body stays in #777777 or #4b4b4b so the green headlines own the page.
-- Don't use sharp corners; even small tags and pills use 12px radius.
-- Don't introduce gradients, shadows, or glass effects — Duolingo's surfaces are flat sticker-like fills with thick borders.
-- Don't use feather at sizes below 48px; it is a display face only. Subheadings 19-32px use duolingo-sans 700.
-- Don't place CTA buttons on colored backgrounds without testing contrast — green on green or blue on green will disappear.
-- Don't apply the secondary palette (pink, purple, mascot illustration colors) to UI chrome; those colors live only inside character art.
-- Don't stretch the green to small UI text; #58cc02 is for headings, CTA fills, and the footer band, not body or link text.
+- Don't fill buttons with #6d28d2 — the brand voice comes from outline, not flood.
+- Don't use solid #6d28d2 as a panel background; reserve violet for stroke, icon, and small marks.
+- Don't add gradients — the surface language is flat and instructional.
+- Don't mix radii on the same component class: all standard buttons share 8px, all pills share 1000px.
+- Don't introduce a third type family; the single-family discipline is part of the identity.
+- Don't apply warm orange #c4710d to body text or large fills — keep it to badge borders and small icon accents.
+- Don't use pure #000 or #fff for surfaces — use #2a2b3f for ink and #e9eaf2 for canvas to preserve the cool instructional tone.
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 0 | Paper White | `#ffffff` | Page canvas — every section sits on pure white |
-| 1 | Storybook Green | `#d7ffb8` | Soft tint wash behind highlighted footer labels |
-| 2 | Eager Green | `#58cc02` | Footer band and primary CTA fills — bold colored surface |
-| 3 | Night Ink | `#000437` | Deep accent surface for emphasis text and dark CTAs |
+| 0 | Canvas | `#e9eaf2` | Page background |
+| 1 | Paper | `#f6f7f9` | Soft banded sections between cards |
+| 2 | Card | `#ffffff` | Card surfaces, input fills, raised content |
+| 3 | Inverted Panel | `#202230` | Dark hero/banner sections, certification blocks |
+
+## Elevation
+
+- **Button hover, card lift:** `oklch(0.6295 0.0204 306.5 / 0.08) 0px 2px 8px 0px, oklch(0.6295 0.0204 306.5 / 0.12) 0px 4px 16px 0px`
 
 ## Imagery
 
-Illustration-driven storybook language: flat 2D mascot characters (the owl Duo and diverse human figures) with rounded geometric shapes, bold black outlines, and a secondary palette of pink, purple, yellow, orange, and blue that never appears in the UI chrome itself. Illustrations sit beside text in the right half of each section on pure white, no containers or backgrounds. Photography is absent — the characters are the visual content. Iconography uses thick outlined strokes consistent with the mascot style. Image density is moderate: each section gets one large character illustration, leaving the rest of the page to typography and whitespace.
+Illustration-driven, not photographic. 3D clay-like renders dominate category cards: geometric solids, isometric phones and tablets, oversized hands holding objects, a golden trophy, confetti on white. Tiles use saturated local color (teal, red, gold, cobalt) on neutral beige backdrops. Course thumbnails mix portrait photography (instructor headshots in context) with product-screenshot mockups. Imagery is always contained inside 8–16px rounded cards — never full-bleed hero photography. Icon style is mono-stroke line icons at 1.5px weight, typically in #2a2b3f on white, with the violet Aubergine reserved for active and brand-marked icons.
 
 ## Layout
 
-Single-column full-width sections stacked vertically, each ~800-900px tall. Max content width ~1200px centered. Sections alternate text-left/illustration-right with generous vertical breathing room (80-120px between sections). No card grids or multi-column feature layouts — each section is a single text block paired with one illustration. Navigation is a minimal top bar with logo and language selector, reappearing as a sticky bar between sections. Footer is a full-bleed green band spanning the page width. The rhythm is editorial: headline, paragraph, CTA, illustration, repeat.
+Max-width 1200px centered content column on a #e9eaf2 canvas. Hero is a top-anchored search bar with a large brand wordmark at left, followed by a 2-column band: a left text block describing the value prop and a right 3D-illustration placeholder. Below, a 3-column category grid with carousel pagination, then a single dark #202230 hero band for course content, then a 4-column testimonial grid, then another dark band for certification providers, then a multi-column footer. Vertical rhythm uses 48px between major sections, 24px within cards, 16px between list items. Navigation is a minimal top bar with a search field, login link, and outlined action — no mega-menu, no sidebar.
 
 ## Agent Prompt Guide
 
 Quick Color Reference:
-- text (heading): #58cc02
-- text (body): #777777
-- text (hero/heading dark): #4b4b4b
-- background (page): #ffffff
-- background (footer band): #58cc02
-- border (outlined button): #afafaf
-- accent (interactive link): #1cb0f6
-- primary action: no distinct CTA color
+- text: #2a2b3f
+- background: #e9eaf2
+- card surface: #ffffff
+- border: #d1d2e0
+- accent: #6d28d2 (Aubergine violet)
+- secondary accent: #c4710d (Ember)
+- primary action: #6d28d2 (outlined action border)
 
 Example Component Prompts:
-No distinct primary action color was observed; use the extracted neutral button treatments instead of inventing a filled CTA color.
-3. Section Headline: feather 700 at 48px, line-height 1.2, letter-spacing -0.0200em, color #58cc02. Used for 'free. fun. effective.' and similar section titles.
-5. Body Paragraph: duolingo-sans 500 at 17px, line-height 1.18, color #777777, max-width ~480px to keep reading comfortable.
+
+1. Outlined Violet Action Button: 12px 24px padding, 8px radius, transparent fill, 1.5px #6d28d2 border, label 'Enroll now' in Udemy Sans 16px weight 500 #6d28d2. On hover add the double-layer cool shadow: oklch(0.6295 0.0204 306.5 / 0.08) 0px 2px 8px 0px, oklch(0.6295 0.0204 306.5 / 0.12) 0px 4px 16px 0px.
+
+2. Category Card: White #ffffff surface, 16px radius, 1px #d1d2e0 border. Top half is a 16:9 illustration placeholder, bottom 24px padding holds 'Generative AI' label in 18px weight 500 #2a2b3f and a right arrow in #2a2b3f.
+
+3. Testimonial Card: White #ffffff, 8px radius, no border, 24px padding. Opening quote glyph at 32px #6d28d2, quote body 16px weight 400 #2a2b3f, 40px circular avatar, author name 14px weight 500 #2a2b3f, role 14px weight 400 #595c73, footer link 'View course →' in 14px weight 500 #6d28d2.
+
+4. Dark Hero Band: Full-width #202230 panel, 48px vertical padding, internal card at 16px radius with #33364a fill. Left column has heading 32px weight 700 white over subtext 16px weight 400 #b7b9cd. Right column is a #2a2b3f image placeholder block.
+
+5. Pill Search Field: 1000px radius, 48px tall, white #ffffff fill, 1px #d1d2e0 border, magnifier icon #2a2b3f at left 16px, placeholder 'Search for anything' in 16px weight 400 #9194ac, spans full content width.
 
 ## Similar Brands
 
-- **Headspace** — Same mascot-led illustration system with thick outlines and a single saturated accent color against white canvas
-- **Babbel** — Light-mode language-learning landing pages with rounded display type and green as the primary CTA color
-- **Khan Academy Kids** — Flat rounded mascots, playful rounded display headings, and bold sticker-style buttons with thick borders
-- **Memrise** — Minimal white-canvas marketing pages with one dominant green and casual rounded display typography
-- **ClassDojo** — Playful rounded mascot illustrations, thick outlined UI components, and bright single-accent CTAs on white backgrounds
+- **Coursera** — Same light-canvas marketplace layout with 3D-illustration category cards, though Coursera leans more photographic and uses blue rather than violet.
+- **Skillshare** — Equal emphasis on outlined-not-filled action language and a single chromatic accent (Skillshare's teal, Udemy's violet) over a neutral ink scale.
+- **Notion** — Shares the quiet 8px-radius card grammar, minimal elevation, and white-on-cool-gray surface stack.
+- **Duolingo** — Both lean on custom type, one chromatic brand color used sparingly, and dark-panel section inversions to break up light marketplaces.
 
 ## Quick Start
 
@@ -218,75 +238,88 @@ No distinct primary action color was observed; use the extracted neutral button 
 ```css
 :root {
   /* Colors */
-  --color-eager-green: #58cc02;
-  --color-storybook-green: #d7ffb8;
-  --color-spark-blue: #1cb0f6;
-  --color-fresh-leaf: #a5ed6e;
-  --color-night-ink: #000437;
-  --color-paper-white: #ffffff;
-  --color-charcoal: #4b4b4b;
-  --color-pencil-gray: #777777;
-  --color-faded-gray: #afafaf;
+  --color-ink: #2a2b3f;
+  --color-obsidian: #202230;
+  --color-graphite: #33364a;
+  --color-slate: #3d4055;
+  --color-steel: #595c73;
+  --color-fog: #9194ac;
+  --color-mist: #b7b9cd;
+  --color-chalk: #d1d2e0;
+  --color-porcelain: #e9eaf2;
+  --color-paper: #f6f7f9;
+  --color-canvas: #ffffff;
+  --color-aubergine: #6d28d2;
+  --color-lavender-haze: #c0c4fc;
+  --color-ember: #c4710d;
 
   /* Typography — Font Families */
-  --font-feather: 'feather', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-duolingo-sans: 'duolingo-sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-udemy-sans: 'Udemy Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-caption: 13px;
-  --leading-caption: 1.23;
-  --text-nav-label: 15px;
-  --leading-nav-label: 1.33;
-  --tracking-nav-label: 0.795px;
-  --text-body: 17px;
-  --leading-body: 1.18;
-  --text-subheading: 19px;
-  --leading-subheading: 1.4;
-  --text-heading-sm: 32px;
-  --leading-heading-sm: 1.2;
-  --text-heading: 48px;
+  --text-caption: 12px;
+  --leading-caption: 1.5;
+  --text-body-sm: 14px;
+  --leading-body-sm: 1.5;
+  --text-body: 16px;
+  --leading-body: 1.6;
+  --text-subheading: 18px;
+  --leading-subheading: 1.5;
+  --text-heading-sm: 24px;
+  --leading-heading-sm: 1.4;
+  --text-heading: 32px;
   --leading-heading: 1.2;
-  --tracking-heading: -0.96px;
-  --text-display: 64px;
-  --leading-display: 1.2;
-  --tracking-display: -1.28px;
 
   /* Typography — Weights */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
 
   /* Spacing */
   --spacing-unit: 4px;
+  --spacing-4: 4px;
   --spacing-8: 8px;
   --spacing-12: 12px;
   --spacing-16: 16px;
+  --spacing-20: 20px;
   --spacing-24: 24px;
   --spacing-32: 32px;
-  --spacing-40: 40px;
+  --spacing-36: 36px;
   --spacing-48: 48px;
   --spacing-64: 64px;
-  --spacing-80: 80px;
+  --spacing-88: 88px;
   --spacing-96: 96px;
 
   /* Layout */
   --page-max-width: 1200px;
-  --section-gap: 80-120px;
-  --card-padding: 16-24px;
-  --element-gap: 12px;
+  --section-gap: 48px;
+  --card-padding: 24px;
+  --element-gap: 16px;
 
   /* Border Radius */
-  --radius-xl: 12px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-full: 1000px;
 
   /* Named Radii */
-  --radius-links: 12px;
-  --radius-buttons: 12px;
-  --radius-nav-items: 12px;
+  --radius-cards: 8px;
+  --radius-pills: 1000px;
+  --radius-inputs: 4px;
+  --radius-buttons: 8px;
+  --radius-largecards: 16px;
+  --radius-featurecards: 24px;
+
+  /* Shadows */
+  --shadow-sm: oklch(0.6295 0.0204 306.5 / 0.08) 0px 2px 8px 0px, oklch(0.6295 0.0204 306.5 / 0.12) 0px 4px 16px 0px;
 
   /* Surfaces */
-  --surface-paper-white: #ffffff;
-  --surface-storybook-green: #d7ffb8;
-  --surface-eager-green: #58cc02;
-  --surface-night-ink: #000437;
+  --surface-canvas: #e9eaf2;
+  --surface-paper: #f6f7f9;
+  --surface-card: #ffffff;
+  --surface-inverted-panel: #202230;
 }
 ```
 
@@ -295,52 +328,60 @@ No distinct primary action color was observed; use the extracted neutral button 
 ```css
 @theme {
   /* Colors */
-  --color-eager-green: #58cc02;
-  --color-storybook-green: #d7ffb8;
-  --color-spark-blue: #1cb0f6;
-  --color-fresh-leaf: #a5ed6e;
-  --color-night-ink: #000437;
-  --color-paper-white: #ffffff;
-  --color-charcoal: #4b4b4b;
-  --color-pencil-gray: #777777;
-  --color-faded-gray: #afafaf;
+  --color-ink: #2a2b3f;
+  --color-obsidian: #202230;
+  --color-graphite: #33364a;
+  --color-slate: #3d4055;
+  --color-steel: #595c73;
+  --color-fog: #9194ac;
+  --color-mist: #b7b9cd;
+  --color-chalk: #d1d2e0;
+  --color-porcelain: #e9eaf2;
+  --color-paper: #f6f7f9;
+  --color-canvas: #ffffff;
+  --color-aubergine: #6d28d2;
+  --color-lavender-haze: #c0c4fc;
+  --color-ember: #c4710d;
 
   /* Typography */
-  --font-feather: 'feather', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-duolingo-sans: 'duolingo-sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-udemy-sans: 'Udemy Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-caption: 13px;
-  --leading-caption: 1.23;
-  --text-nav-label: 15px;
-  --leading-nav-label: 1.33;
-  --tracking-nav-label: 0.795px;
-  --text-body: 17px;
-  --leading-body: 1.18;
-  --text-subheading: 19px;
-  --leading-subheading: 1.4;
-  --text-heading-sm: 32px;
-  --leading-heading-sm: 1.2;
-  --text-heading: 48px;
+  --text-caption: 12px;
+  --leading-caption: 1.5;
+  --text-body-sm: 14px;
+  --leading-body-sm: 1.5;
+  --text-body: 16px;
+  --leading-body: 1.6;
+  --text-subheading: 18px;
+  --leading-subheading: 1.5;
+  --text-heading-sm: 24px;
+  --leading-heading-sm: 1.4;
+  --text-heading: 32px;
   --leading-heading: 1.2;
-  --tracking-heading: -0.96px;
-  --text-display: 64px;
-  --leading-display: 1.2;
-  --tracking-display: -1.28px;
 
   /* Spacing */
+  --spacing-4: 4px;
   --spacing-8: 8px;
   --spacing-12: 12px;
   --spacing-16: 16px;
+  --spacing-20: 20px;
   --spacing-24: 24px;
   --spacing-32: 32px;
-  --spacing-40: 40px;
+  --spacing-36: 36px;
   --spacing-48: 48px;
   --spacing-64: 64px;
-  --spacing-80: 80px;
+  --spacing-88: 88px;
   --spacing-96: 96px;
 
   /* Border Radius */
-  --radius-xl: 12px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-full: 1000px;
+
+  /* Shadows */
+  --shadow-sm: oklch(0.6295 0.0204 306.5 / 0.08) 0px 2px 8px 0px, oklch(0.6295 0.0204 306.5 / 0.12) 0px 4px 16px 0px;
 }
 ```
