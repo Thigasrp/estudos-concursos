@@ -565,34 +565,48 @@ body.speech-on .toast{bottom:calc(var(--nav-h) + 92px + max(env(safe-area-inset-
   .card,.question{box-shadow:none}
 }
 
-/* ===== redesign editorial: menos vibe coding, mais leitura ===== */
-:root{--radius:10px;--radius-sm:8px;--shadow:none;--shadow-lg:0 8px 30px -18px rgba(16,38,46,.35)}
-body{background:var(--bg)}
-.topbar{background:var(--surface);backdrop-filter:none}
-.brand-mark{background:var(--brand-strong);border-radius:8px;box-shadow:none}
-.btn{border-radius:8px;font-weight:700;box-shadow:none}
-.btn.primary,.listen-btn{box-shadow:none}
-.eyebrow{background:transparent;color:var(--muted);padding:0;border-radius:0;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
-.card,.callout{border-radius:10px;box-shadow:none}
-h1{font-weight:800}h2{font-weight:750}
-.lesson-body{font-size:1.07rem;line-height:1.82;max-width:66ch}
-.lesson-body p{margin:1em 0}
-.lesson-body section{padding:0;margin:0 0 8px;border-top:1px solid var(--line);padding-top:26px;margin-top:26px;border-radius:0}
-.lesson-body section:first-of-type{border-top:0;padding-top:0;margin-top:0}
-.lesson-body h2{font-size:1.45rem;margin:.1em 0 .6em}
-.lesson-body h3{font-size:1.08rem;margin:1.4em 0 .4em}
-.lesson-body ul,.lesson-body ol{margin:.8em 0;padding-left:22px}
-.lesson-body li{margin:.55em 0}
-.lesson-body li::marker{color:var(--brand);font-weight:800}
-.callout{padding:16px 18px;border-left:3px solid var(--brand);background:var(--surface)}
-.callout.example{border-left-color:var(--brand);background:var(--surface)}
-.callout.macete{border-left-color:var(--good);background:var(--surface)}
-.callout.pegadinha{border-left-color:var(--accent-strong);background:var(--surface)}
-.callout h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-table{font-size:.95rem}
-th{text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink)}
-.pill{border-radius:6px}
-@media(max-width:640px){.lesson-body{font-size:1.04rem;line-height:1.78}}
+
+/* ===== identidade propria: violeta + cards de app de cursos ===== */
+:root{
+  --bg:#f4f1fb;--bg2:#ece5fa;--surface:#ffffff;--surface2:#f7f4fe;
+  --ink:#241b3a;--muted:#6f6488;--line:#e4dcf5;
+  --brand:#6d28d9;--brand-strong:#4c1d95;--brand-soft:#ede9fe;--on-brand:#fff;
+  --accent:#f59e0b;--accent-strong:#d97706;--accent-ink:#7c4a03;--accent-soft:#fef3c7;
+  --radius:20px;--radius-sm:14px;
+  --shadow:0 6px 24px -12px rgba(76,29,149,.18);
+  --shadow-lg:0 18px 44px -18px rgba(76,29,149,.35);
+  --pt:#7c3aed;--mat:#db2777;--info:#059669;--esp:#ea580c;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#17102b;--bg2:#1e1438;--surface:#241a42;--surface2:#2c2050;
+  --ink:#f3efff;--muted:#b8a9d9;--line:#3b2c63;
+  --brand:#8b5cf6;--brand-strong:#2a1656;--brand-soft:#33235e;
+  --accent:#fbbf24;--accent-soft:#3d2c07;--accent-ink:#fde68a;
+  --shadow:0 8px 28px -14px rgba(0,0,0,.65);--shadow-lg:0 20px 48px -18px rgba(0,0,0,.75);
+}}
+body{background:linear-gradient(180deg,var(--bg2),var(--bg) 340px) fixed,var(--bg)}
+.topbar{background:color-mix(in srgb,var(--surface) 94%,transparent);border-bottom:1px solid var(--line)}
+.brand-mark{background:linear-gradient(145deg,#7c3aed,#4c1d95);border-radius:12px}
+.btn{border-radius:14px;font-weight:800;box-shadow:none}
+.btn.primary{background:linear-gradient(145deg,#7c3aed,#6d28d9);border-color:transparent}
+.btn.primary:hover{background:#5b21b6}
+.eyebrow{background:var(--brand-soft);color:var(--brand);padding:5px 12px;border-radius:999px;text-transform:none;letter-spacing:0;font-size:.8rem}
+.card{border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.pill{border-radius:999px}
+.lesson-body{max-width:72ch}
+.lesson-body section{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px 26px;margin:18px 0}
+.lesson-body section:first-of-type{padding:24px 26px;margin:18px 0}
+.callout{border-radius:16px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--surface2)}
+.callout.example{background:var(--brand-soft);border-left-color:var(--brand)}
+.callout.macete{background:var(--good-bg);border-left-color:var(--good)}
+.callout.pegadinha{background:var(--accent-soft);border-left-color:var(--accent-strong)}
+.callout h3{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink)}
+.lesson-row,.trilha-card,.curso-card{border-radius:18px}
+.bottom-nav,.tabbar{background:var(--surface)}
+@media(max-width:640px){
+  .lesson-body section{padding:20px 18px;border-radius:18px}
+  main{padding-top:16px}
+}
 </style>
 </head>
 <body>
