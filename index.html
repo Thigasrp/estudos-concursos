@@ -12866,5 +12866,221 @@ window.V2={rotas:{config:renderConfig,questoes:renderQuestoes,flashcards:renderF
 })();
 </script>
 
+<script>
+/* ===== 2.1 Termômetro, comparador, viabilidade ===== */
+(function(){
+"use strict";
+const $3=(s,r=document)=>r.querySelector(s),$$3=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc3=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shell3(titulo,html){pageShell("desempenho",html);const c=$3("#pageCrumb");if(c)c.textContent=titulo;document.title=titulo+" · Estudos Concursos";}
+const MAPA=[[/portugu/i,["portugues"]],[/matem|racioc/i,["matematica"]],[/inform|office|dados|tecnologia/i,["informatica"]],[/ingl/i,["ingles"]],[/administra|arquiv|atendimento|rotina/i,["administracao","especificos"]],[/espec/i,["especificos","administracao"]],[/b[aá]sic/i,["portugues","matematica","informatica"]],[/complement/i,["informatica"]],[/discursiva|reda/i,["portugues"]]];
+function materiasDoBloco(rotulo){for(const[re,ids]of MAPA)if(re.test(rotulo))return ids;return["especificos"];}
+function num(txt){const m=String(txt).replace(/\./g,"").match(/\d+(?:,\d+)?/);return m?parseFloat(m[0].replace(",",".")):0;}
+function blocos(c){
+  return c.distribuicao.map(d=>{
+    const q=num(d.questoes);
+    let peso=1,max=q;
+    if(/100 pontos/.test(d.peso)){max=100;peso=q?100/q:100;}
+    else if(/^2/.test(d.peso)){peso=2;max=q*2;}
+    else if(/160/.test(c.minimo)&&/espec/i.test(d.materia)){max=160;peso=q?160/q:1;}
+    const ids=materiasDoBloco(d.materia);
+    let tent=0,acertos=0,erros=0;
+    BANCO.forEach(b=>{if(!ids.includes(b.licao.materia))return;const a=progress.attempts[b.questao.id];if(a){tent++;a.correct?acertos++:erros++;}});
+    const taxaBruta=tent?acertos/tent:null;
+    const taxa=(acertos+2)/(tent+4); /* suavização: amostra pequena não vira certeza */
+    return{rotulo:d.materia,questoes:q,peso,max,ids,tent,acertos,erros,taxa,taxaBruta,pontos:max*taxa};
+  });
+}
+const MINIMOS={cetesb:{texto:"Sem mínimo geral informado no resumo; específicos valem 60 de 90 pontos.",pct:null},
+coren:{texto:"Objetiva: mínimo 34 pontos e mínimos por bloco (10/8/12); discursiva mínimo 50 de 100. Erro desconta 1.",pct:34/120*100},
+sertaozinho:{texto:"Mínimo 50 pontos no total e não zerar Específicos.",pct:null},
+receita:{texto:"Mínimo 50% nos Básicos, 50% nos Específicos, não zerar disciplina; discursiva 50%.",pct:50}};
+function termometro(c){
+  const bs=blocos(c);const max=bs.reduce((n,b)=>n+b.max,0);const pontos=bs.reduce((n,b)=>n+b.pontos,0);
+  const tent=bs.reduce((n,b)=>n+b.tent,0);
+  const licoes=lessonsOfTrilha(selectedTrilha(c)||trilhaPadrao(c.id));
+  const cobertura=licoes.length?Math.round(licoes.filter(l=>progress.completed[l.id]).length/licoes.length*100):0;
+  const confianca=tent>=80?"Alta":tent>=30?"Média":tent>=10?"Baixa":"Insuficiente";
+  return{bs,max,pontos,nota:max?pontos/max*100:0,tent,cobertura,confianca};
+}
+function registrarHistorico(c,t){
+  progress.termometroHistorico=progress.termometroHistorico||[];
+  const hoje=new Date().toISOString().slice(0,10);
+  const ex=progress.termometroHistorico.find(h=>h.data===hoje&&h.concurso===c.id);
+  if(ex)ex.nota=Math.round(t.nota*10)/10;
+  else progress.termometroHistorico.push({data:hoje,concurso:c.id,nota:Math.round(t.nota*10)/10});
+  progress.termometroHistorico=progress.termometroHistorico.slice(-180);saveProgress();
+}
+function evolucao(c,dias){
+  const h=(progress.termometroHistorico||[]).filter(x=>x.concurso===c.id);
+  if(h.length<2)return null;
+  const atual=h[h.length-1];const alvo=Date.now()-dias*86400000;
+  const antes=[...h].reverse().find(x=>new Date(x.data).getTime()<=alvo)||h[0];
+  if(antes===atual)return null;
+  return Math.round((atual.nota-antes.nota)*10)/10;
+}
+let concursoSel=null,cenario=null;
+function renderTermometro(){
+  const c=CONCURSOS.find(x=>x.id===concursoSel)||CONCURSOS.find(x=>x.id===progress.lastConcurso)||CONCURSOS[0];
+  concursoSel=c.id;const t=termometro(c);registrarHistorico(c,t);
+  progress.metasNota=progress.metasNota||{};const meta=progress.metasNota[c.id]||80;
+  const minimo=MINIMOS[c.id]||{texto:"Não verificado.",pct:null};
+  const fmt=n=>n.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
+  const ev=(dias,rotulo)=>{const v=evolucao(c,dias);return rotulo+": "+(v===null?"sem histórico suficiente":(v>=0?"+":"")+fmt(v)+" ponto(s)");};
+  const historico=(progress.termometroHistorico||[]).filter(h=>h.concurso===c.id).slice(-14);
+  const maxH=Math.max(100,...historico.map(h=>h.nota));
+  const melhorias=t.bs.map(b=>{
+    const alvo=0.85;const potencial=Math.max(0,(alvo-b.taxa)*b.max);
+    const licao=LICOES.find(l=>b.ids.includes(l.materia)&&!progress.completed[l.id])||LICOES.find(l=>b.ids.includes(l.materia));
+    return{...b,potencial,licao,prioridade:potencial>8?"Alta":potencial>4?"Média":"Baixa"};
+  }).sort((a,b)=>b.potencial-a.potencial);
+  shell3("Termômetro de preparação",
+  '<div class="ov-head"><h1>Termômetro de preparação</h1><p>Estimativa dos pontos que você faria hoje, pela estrutura da prova e seu desempenho real. Não é probabilidade de aprovação.</p></div>'+
+  '<div class="v2-filtros"><select id="termConcurso" aria-label="Concurso">'+CONCURSOS.map(x=>'<option value="'+x.id+'" '+(x.id===c.id?"selected":"")+'>'+esc3(x.nome)+' · '+esc3(x.cargo)+'</option>').join("")+'</select></div>'+
+  (t.confianca==="Insuficiente"?'<div class="card" style="margin-bottom:14px"><strong>Dados insuficientes para uma estimativa confiável.</strong><p class="muted" style="margin:6px 0 0">Você tem '+t.tent+' questões consideradas neste concurso. Responda pelo menos 10 no banco de questões; a barra abaixo usa uma estimativa conservadora enquanto isso.</p></div>':"")+
+  '<section class="card"><div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><p class="eyebrow">Nota projetada</p><div style="font-size:34px;font-weight:600">'+fmt(t.nota)+'<span class="muted" style="font-size:16px"> de 100</span></div>'+
+  '<p class="muted small" style="margin:4px 0 0">'+fmt(t.pontos)+' de '+t.max+' pontos da prova · '+t.tent+' questões consideradas · confiança '+t.confianca.toLocaleLowerCase("pt-BR")+' · cobertura do conteúdo '+t.cobertura+'%</p></div>'+
+  '<div class="small muted">'+ev(1,"Evolução diária")+'<br>'+ev(7,"Semanal")+'<br>'+ev(30,"Mensal")+'<br>Atualizado em '+new Date().toLocaleDateString("pt-BR")+'</div></div>'+
+  '<div class="indice-bar" style="margin-top:16px;height:14px" role="img" aria-label="Nota projetada '+fmt(t.nota)+' de 100, meta '+meta+'"><span style="width:'+Math.min(100,t.nota)+'%"></span>'+
+  (minimo.pct?'<i style="position:absolute;top:-2px;bottom:-2px;left:'+minimo.pct+'%;width:2px;background:var(--warn)"></i>':"")+
+  '<i style="position:absolute;top:-2px;bottom:-2px;left:'+meta+'%;width:2px;background:var(--ink)"></i></div>'+
+  '<p class="small muted">Mínimo do edital: '+esc3(minimo.texto)+' Nota de corte histórica: não verificada. Distância da sua meta: '+fmt(Math.max(0,meta-t.nota))+' ponto(s).</p>'+
+  '<label class="small" for="metaNota">Meta pessoal (0 a 100)</label> <input id="metaNota" type="number" min="1" max="100" value="'+meta+'" style="width:90px;padding:8px"> <button class="btn small" id="salvarMeta" type="button">Salvar meta</button>'+
+  (historico.length>1?'<div style="display:flex;align-items:flex-end;gap:4px;height:72px;margin-top:18px" aria-label="Gráfico de evolução">'+historico.map(h=>'<div title="'+h.data+': '+h.nota+'" style="flex:1;background:var(--brand);opacity:.75;border-radius:3px 3px 0 0;height:'+Math.max(4,h.nota/maxH*100)+'%"></div>').join("")+'</div><p class="small muted">Evolução registrada dia a dia a partir do primeiro uso.</p>':"")+
+  '</section>'+
+  '<section class="ov-section"><div class="section-head"><div><h2>Onde melhorar sua nota</h2><p>Potencial teórico até 85% de acerto no bloco, multiplicado pelos pontos disponíveis. Não é ganho garantido.</p></div></div>'+
+  '<div class="list-card">'+melhorias.map(b=>'<div class="list-row"><div class="grow"><strong>'+esc3(b.rotulo)+'</strong><div class="sub">Acerto estimado '+Math.round(b.taxa*100)+'%'+(b.tent?" ("+b.acertos+" de "+b.tent+")":" (sem questões ainda)")+' · vale '+b.max+' pontos · '+b.erros+' erros · prioridade '+b.prioridade.toLocaleLowerCase("pt-BR")+'</div>'+
+  (b.licao?'<div class="sub">Assunto recomendado: '+esc3(b.licao.titulo)+'</div>':"")+'</div><strong>+'+fmt(b.potencial)+'</strong>'+
+  (b.licao?'<a class="btn small primary" href="#/licao/'+b.licao.id+'">Estudar agora</a>':"")+'<a class="btn small" href="#/questoes">Resolver questões</a></div>').join("")+'</div></section>'+
+  '<section class="ov-section"><div class="section-head"><div><h2>Simulador de evolução</h2><p>Hipotético: não altera suas estatísticas reais.</p></div></div><div class="card" id="simulador">'+
+  t.bs.map((b,i)=>'<div class="v2-campo"><label for="sim-'+i+'">'+esc3(b.rotulo)+' — <span id="simVal-'+i+'">'+Math.round((cenario&&cenario[i]!=null?cenario[i]:b.taxa)*100)+'%</span> de acerto</label>'+
+  '<input id="sim-'+i+'" type="range" min="0" max="100" value="'+Math.round((cenario&&cenario[i]!=null?cenario[i]:b.taxa)*100)+'" data-sim="'+i+'" style="width:100%"></div>').join("")+
+  '<p id="simResultado" style="font-weight:600"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="simRestaurar" type="button">Restaurar valores atuais</button>'+
+  '<button class="btn" id="simSalvar" type="button">Salvar cenário</button><button class="btn" id="simMeta" type="button">Transformar em meta</button></div>'+
+  '<p class="small muted" id="simSalvos"></p></div></section>'+
+  '<p class="small muted">Metodologia: pontos máximos de cada bloco da distribuição oficial cadastrada × taxa de acerto estimada nas disciplinas correspondentes, com suavização para amostras pequenas e sem contar disciplina não estudada como dominada. Penalidades e mínimos do edital aparecem separados acima. Fontes em <a href="#/fontes">fontes oficiais</a>.</p>');
+  $3("#termConcurso").addEventListener("change",e=>{concursoSel=e.target.value;cenario=null;renderTermometro();});
+  $3("#salvarMeta").addEventListener("click",()=>{const v=Math.min(100,Math.max(1,Number($3("#metaNota").value)||80));progress.metasNota[c.id]=v;saveProgress();renderTermometro();});
+  function simular(){
+    const valores=t.bs.map((b,i)=>Number($3("#sim-"+i).value)/100);cenario=valores;
+    const pontos=t.bs.reduce((n,b,i)=>n+b.max*valores[i],0);const nota=t.max?pontos/t.max*100:0;
+    const questoesExtras=t.bs.reduce((n,b,i)=>n+Math.max(0,(valores[i]-b.taxa))*b.questoes,0);
+    $3("#simResultado").textContent="Cenário: "+fmt(nota)+" de 100 ("+(nota>=t.nota?"+":"")+fmt(nota-t.nota)+" ponto(s)), distância da meta "+fmt(Math.max(0,meta-nota))+", equivalente a cerca de "+Math.round(questoesExtras)+" questões corretas a mais."+(minimo.pct?(nota>=minimo.pct?" Atinge o mínimo geral estimado.":" Ainda abaixo do mínimo geral estimado."):"");
+    return nota;
+  }
+  $$3("[data-sim]").forEach(r=>r.addEventListener("input",()=>{$3("#simVal-"+r.dataset.sim).textContent=r.value+"%";simular();}));
+  simular();
+  $3("#simRestaurar").addEventListener("click",()=>{cenario=null;renderTermometro();});
+  $3("#simSalvar").addEventListener("click",()=>{
+    progress.cenarios=progress.cenarios||[];progress.cenarios.push({concurso:c.id,nota:Math.round(simular()*10)/10,at:Date.now()});
+    progress.cenarios=progress.cenarios.slice(-10);saveProgress();
+    $3("#simSalvos").textContent="Cenários salvos: "+progress.cenarios.filter(x=>x.concurso===c.id).map(x=>x.nota).join(" · ");
+  });
+  $3("#simMeta").addEventListener("click",()=>{progress.metasNota[c.id]=Math.round(simular());saveProgress();toast("Cenário virou sua meta pessoal.");renderTermometro();});
+}
+
+/* ---------- comparador + filtros + detalhe + PcD + próximos + viabilidade ---------- */
+const DETALHES={
+cetesb:{orgao:"CETESB",escolaridade:"Ensino médio/técnico",cidade:"Ribeirão Preto (polo)",uf:"SP",esfera:"Estadual",regime:"CLT",jornada:"40h",salarioNum:5614.38,pcd:"Reserva PcD prevista no edital; confira percentual, laudo e prazos na fonte oficial.",taxa:"Ver edital",isencao:"Redução de 50% para estudante (pedida no caso cadastrado)"},
+coren:{orgao:"Coren-SP",escolaridade:"Ensino médio",cidade:"Ribeirão Preto (lotação pode variar)",uf:"SP",esfera:"Federal (autarquia)",regime:"CLT",jornada:"40h",salarioNum:5389,pcd:"Vagas PcD previstas; laudo e prazos conforme edital Quadrix.",taxa:"R$ 93,83",isencao:"Prazo CadÚnico/REDOME encerrado neste edital"},
+sertaozinho:{orgao:"Câmara de Sertãozinho",escolaridade:"Ensino médio",cidade:"Sertãozinho",uf:"SP",esfera:"Municipal",regime:"Estatutário",jornada:"35h",salarioNum:3227.05,pcd:"Concorrência também às vagas PcD; condições no edital Vunesp.",taxa:"R$ 80",isencao:"Redução de 50% pelo REDOME"},
+receita:{orgao:"Receita Federal",escolaridade:"Superior em qualquer área",cidade:"Nacional",uf:"BR",esfera:"Federal",regime:"Estatutário",jornada:"40h",salarioNum:12735.99,pcd:"6 vagas PcD no edital cadastrado; isenção CadÚnico/REDOME no prazo do edital.",taxa:"Ver edital",isencao:"Isenção CadÚnico/REDOME"}};
+const DIST_RP={cetesb:0,coren:0,sertaozinho:22,receita:null};
+let compSel=new Set(["cetesb","coren"]),compFiltro={busca:"",escolaridade:"",salarioMin:"",esfera:""};
+function renderComparar(){
+  const lista=CONCURSOS.filter(c=>{const d=DETALHES[c.id];
+    if(compFiltro.busca&&!(c.nome+" "+c.cargo).toLocaleLowerCase("pt-BR").includes(compFiltro.busca.toLocaleLowerCase("pt-BR")))return false;
+    if(compFiltro.escolaridade&&!d.escolaridade.toLocaleLowerCase("pt-BR").includes(compFiltro.escolaridade))return false;
+    if(compFiltro.salarioMin&&d.salarioNum<Number(compFiltro.salarioMin))return false;
+    if(compFiltro.esfera&&d.esfera!==compFiltro.esfera)return false;
+    return true;});
+  const sel=CONCURSOS.filter(c=>compSel.has(c.id));
+  const linhas=[["Órgão",c=>DETALHES[c.id].orgao],["Cargo",c=>c.cargo],["Escolaridade",c=>DETALHES[c.id].escolaridade],["Banca",c=>c.banca],
+  ["Remuneração (edital)",c=>c.salario],["Jornada",c=>DETALHES[c.id].jornada],["Regime",c=>DETALHES[c.id].regime],
+  ["Cidade de lotação/prova",c=>DETALHES[c.id].cidade+" · "+c.local],["Data da prova",c=>c.dataLabel],["Formato",c=>c.formato],
+  ["Mínimos/eliminação",c=>c.minimo],["Taxa",c=>DETALHES[c.id].taxa],["Isenção",c=>DETALHES[c.id].isencao],
+  ["Informações PcD",c=>DETALHES[c.id].pcd],["Distância de Ribeirão Preto",c=>DIST_RP[c.id]===null?"Depende da lotação":DIST_RP[c.id]+" km (referência)"],
+  ["Fonte oficial",c=>c.fontes.map(f=>'<a href="'+esc3(f.url)+'" target="_blank" rel="noopener">'+esc3(f.rotulo)+'</a>').join("<br>")],
+  ["Minha preparação",c=>{const t=termometro(c);return "Nota projetada "+t.nota.toLocaleString("pt-BR",{maximumFractionDigits:1})+" · cobertura "+t.cobertura+"%";}]];
+  const compat=sel.length>=2?compatibilidade(sel):null;
+  shell3("Comparar concursos",
+  '<div class="ov-head"><h1>Comparar concursos</h1><p>Selecione de 2 a 5 cargos. Campo sem dado oficial aparece como não verificado, nunca inventado.</p></div>'+
+  '<div class="v2-filtros"><input id="cfBusca" type="search" placeholder="Pesquisar" value="'+esc3(compFiltro.busca)+'">'+
+  '<select id="cfEsc"><option value="">Qualquer escolaridade</option><option value="médio" '+(compFiltro.escolaridade==="médio"?"selected":"")+'>Ensino médio</option><option value="superior" '+(compFiltro.escolaridade==="superior"?"selected":"")+'>Superior</option></select>'+
+  '<select id="cfEsfera"><option value="">Qualquer esfera</option>'+["Municipal","Estadual","Federal"].map(e=>'<option '+(compFiltro.esfera===e?"selected":"")+'>'+e+'</option>').join("")+'</select>'+
+  '<input id="cfSalario" type="number" placeholder="Salário mínimo (R$)" value="'+esc3(compFiltro.salarioMin)+'" style="max-width:190px">'+
+  '<button class="btn" id="cfSalvar" type="button">Salvar filtros</button></div>'+
+  '<div class="list-card" style="margin-bottom:16px">'+lista.map(c=>'<label class="list-row" style="cursor:pointer"><input type="checkbox" data-comp="'+c.id+'" '+(compSel.has(c.id)?"checked":"")+'><span class="grow"><strong>'+esc3(c.nome)+' · '+esc3(c.cargo)+'</strong><span class="sub" style="display:block">'+esc3(c.salario)+' · prova '+esc3(c.dataLabel)+'</span></span></label>').join("")+'</div>'+
+  (sel.length>=2?'<div style="overflow-x:auto"><table class="table" style="min-width:560px"><thead><tr><th>Campo</th>'+sel.map(c=>'<th>'+esc3(c.nome)+'</th>').join("")+'</tr></thead><tbody>'+
+    linhas.map(([rotulo,fn])=>'<tr><th style="text-align:left">'+rotulo+'</th>'+sel.map(c=>'<td>'+fn(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'
+    :'<div class="list-card"><div class="empty-state">Selecione pelo menos dois concursos para comparar.</div></div>')+
+  (compat?'<section class="ov-section"><h2>Compatibilidade entre os selecionados</h2><div class="card"><p style="margin-top:0"><strong>'+compat.pct+'% de disciplinas em comum</strong> entre '+sel.map(c=>esc3(c.nome)).join(" e ")+'.</p>'+
+    '<p class="small muted">Em comum: '+esc3(compat.comuns.join(", ")||"nenhuma")+'. Exclusivas: '+esc3(compat.exclusivas.join(", ")||"nenhuma")+'. '+(compat.conflito?"Atenção: há provas no mesmo dia ("+compat.conflito+").":"Sem conflito de data entre eles.")+'</p>'+
+    '<a class="btn" href="#/plano">Gerar plano unificado</a></div></section>':"")+
+  '<section class="ov-section"><h2>Concursos próximos de mim</h2><div class="card"><p style="margin-top:0">Referência: <strong>Ribeirão Preto/SP</strong>. Distâncias são referência rodoviária aproximada, sem horário ou preço de passagem inventados.</p><div class="list-card">'+
+    CONCURSOS.map(c=>'<div class="list-row"><div class="grow"><strong>'+esc3(c.nome)+'</strong><div class="sub">'+esc3(DETALHES[c.id].cidade)+' · '+(DIST_RP[c.id]===null?"lotação nacional, depende da vaga":DIST_RP[c.id]===0?"na mesma cidade":"cerca de "+DIST_RP[c.id]+" km, bate e volta viável")+'</div></div></div>').join("")+'</div></div></section>'+
+  '<section class="ov-section"><h2>Calculadora de viabilidade</h2><div class="card" id="viabilidade">'+
+    [["salAtual","Salário atual (R$)"],["benAtual","Benefícios atuais (R$)"],["salNovo","Salário do concurso (R$)"],["benNovo","Benefícios do concurso (R$)"],["transporte","Transporte diário ida e volta (R$)"],["dias","Dias presenciais por mês"],["taxa","Taxa + custo da prova (R$)"],["tempoDesloc","Deslocamento diário total (min)"]].map(([id,rotulo])=>'<div class="v2-campo"><label for="vb-'+id+'">'+rotulo+'</label><input id="vb-'+id+'" type="number" min="0" value="'+(id==="dias"?22:0)+'"></div>').join("")+
+    '<p id="vbResultado" style="font-weight:600"></p><p class="small muted">Estimativa bruta com os valores que você informar. Líquido só com preenchimento manual dos valores líquidos. Dados ficam no seu aparelho/conta e são opcionais.</p></div></section>'+
+  '<p class="small muted">Última verificação das informações cadastradas: 23/12/2026, a partir dos editais e fontes oficiais ligados acima. Salário é o do edital cadastrado, separado de benefícios; benefício condicional não é somado como garantido.</p>');
+  const aplicar=()=>{compFiltro={busca:$3("#cfBusca").value.trim(),escolaridade:$3("#cfEsc").value,esfera:$3("#cfEsfera").value,salarioMin:$3("#cfSalario").value};renderComparar();};
+  ["cfBusca","cfEsc","cfEsfera","cfSalario"].forEach(id=>$3("#"+id).addEventListener("change",aplicar));
+  $3("#cfSalvar").addEventListener("click",()=>{progress.filtrosConcursos=compFiltro;saveProgress();toast("Filtros salvos no seu perfil.");});
+  $$3("[data-comp]").forEach(ch=>ch.addEventListener("change",()=>{
+    if(ch.checked&&compSel.size>=5){ch.checked=false;toast("Máximo de 5 concursos por comparação.");return;}
+    ch.checked?compSel.add(ch.dataset.comp):compSel.delete(ch.dataset.comp);renderComparar();
+  }));
+  function viabilidade(){
+    const v=id=>Number($3("#vb-"+id).value)||0;
+    const atual=v("salAtual")+v("benAtual"),novo=v("salNovo")+v("benNovo");
+    const custoTransporte=v("transporte")*v("dias");
+    const ganho=novo-atual-custoTransporte;
+    $3("#vbResultado").textContent="Diferença mensal após transporte: R$ "+ganho.toLocaleString("pt-BR",{minimumFractionDigits:2})+
+      " · anual estimado: R$ "+(ganho*12).toLocaleString("pt-BR",{minimumFractionDigits:2})+
+      " · custo de transporte/mês: R$ "+custoTransporte.toLocaleString("pt-BR",{minimumFractionDigits:2})+
+      " · custo para participar: R$ "+v("taxa").toLocaleString("pt-BR",{minimumFractionDigits:2})+
+      " · deslocamento/mês: "+Math.round(v("tempoDesloc")*v("dias")/60*10)/10+"h.";
+  }
+  $$3("#viabilidade input").forEach(i=>i.addEventListener("input",viabilidade));viabilidade();
+}
+function compatibilidade(sel){
+  const conjuntos=sel.map(c=>new Set(lessonsOfTrilha(selectedTrilha(c)||trilhaPadrao(c.id)).map(l=>MATERIAS[l.materia].nome)));
+  const todas=new Set([].concat(...conjuntos.map(s=>[...s])));
+  const comuns=[...todas].filter(m=>conjuntos.every(s=>s.has(m)));
+  const exclusivas=[...todas].filter(m=>conjuntos.filter(s=>s.has(m)).length===1);
+  const datas=sel.map(c=>c.dataProva);const conflito=datas.find((d,i)=>datas.indexOf(d)!==i);
+  return{pct:todas.size?Math.round(comuns.length/todas.size*100):0,comuns,exclusivas,conflito:conflito?new Date(conflito+"T12:00:00").toLocaleDateString("pt-BR"):null};
+}
+
+/* integração: resumo na inicial, botões em concursos/desempenho e menu Mais */
+function injetar21(){
+  const pagina=$3("[data-page]");if(!pagina||!progress)return;
+  if(pagina.dataset.page==="inicio"&&!$3("#termResumo")){
+    const c=CONCURSOS.find(x=>x.id===progress.lastConcurso)||CONCURSOS[0];const t=termometro(c);
+    const sec=document.createElement("section");sec.className="ov-section";sec.id="termResumo";
+    sec.innerHTML='<div class="card" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center"><div><p class="eyebrow">Termômetro · '+esc3(c.nome)+'</p>'+
+    '<strong style="font-size:24px">'+t.nota.toLocaleString("pt-BR",{maximumFractionDigits:1})+' de 100</strong> <span class="muted small">projetados hoje · confiança '+t.confianca.toLocaleLowerCase("pt-BR")+'</span></div>'+
+    '<a class="btn primary" href="#/termometro">Ver termômetro</a></div>';
+    const alvo=$3(".summary-strip",pagina);if(alvo)alvo.after(sec);else pagina.appendChild(sec);
+  }
+  if(pagina.dataset.page==="concursos"&&!$3("#btnComparar")){
+    const div=document.createElement("div");div.id="btnComparar";div.style.margin="0 0 16px";
+    div.innerHTML='<a class="btn primary" href="#/comparar">Comparar concursos</a> <a class="btn" href="#/termometro">Termômetro de preparação</a>';
+    pagina.prepend(div);
+  }
+  const sheet=$3("#moreSheet");
+  if(sheet&&sheet.innerHTML&&!$3("#v21Mais",sheet)){
+    const div=document.createElement("div");div.id="v21Mais";
+    div.innerHTML=[["Termômetro de preparação","#/termometro"],["Comparar concursos","#/comparar"]].map(([r,rota])=>'<button type="button" class="more-item" data-v21-go="'+rota+'"><span><strong>'+r+'</strong></span></button>').join("");
+    const fechar=$3("#moreClose",sheet);sheet.insertBefore(div,fechar||null);
+    $$3("[data-v21-go]",div).forEach(b=>b.addEventListener("click",()=>{sheet.classList.remove("show");sheet.hidden=true;const bd=$3("#moreBackdrop");if(bd)bd.classList.remove("show");go(b.dataset.v21Go);}));
+  }
+}
+new MutationObserver(()=>{try{injetar21();}catch(e){}}).observe(document.body,{childList:true,subtree:true});
+if(window.V2){V2.rotas.termometro=renderTermometro;V2.rotas.comparar=renderComparar;}
+window.__termometroTeste={blocos,termometro,compatibilidade};
+})();
+</script>
+
 </body>
 </html>
