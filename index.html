@@ -8601,7 +8601,7 @@ const DESAFIO = {
     const extra=PROFESSOR_EXTRA[licao.id]||PROFESSOR_POR_MATERIA[licao.materia]||PROFESSOR_POR_MATERIA.especificos;
     licao.professorAbertura=licao.id.startsWith("mat-ref-")
       ?"Aula de reforço, sem pressa e sem vergonha de voltar um passo. Vou partir do dia a dia, desenhar a ideia, resolver exemplos comentados e fechar com exercícios em escada, do aquecimento à questão de banca. Travou? Pergunta ao tutor aqui na lição mesmo."
-      :"Senta que lá vem aula. Vou explicar o conteúdo passo a passo, comparar o que todo mundo mistura, mostrar os erros clássicos de aluno e fechar com revisão rápida. Travou em algum ponto? Pergunta ao tutor aqui na lição mesmo, sem sair da página.";
+      :"Aqui a matéria é explicada passo a passo, com o que todo mundo mistura e os erros que mais derrubam em prova. Travou, pergunta ao tutor sem sair da lição.";
     licao.secoes=[...licao.secoes,
       {titulo:"Comparando o que a banca mistura",paragrafos:[extra[0]]},
       {titulo:"Erros clássicos de aluno (não seja esse aluno)",paragrafos:[extra[1],"Antes de marcar a alternativa, faça a pergunta do professor: o que exatamente a questão pediu, e qual detalhe a alternativa errada trocou? Se você não sabe dizer onde a errada erra, ainda não sabe a questão — mesmo tendo acertado."]},
@@ -10146,8 +10146,8 @@ function renderHome(){
   const next=last&&!progress.completed[last.id]?last:(trilhasAtuais.flatMap(t=>lessonsOfTrilha(t)).find(l=>!progress.completed[l.id])||LICOES[0]);
   const nextConcurso=next?concursoById((progress.lastConcurso&&next.concursos.includes(progress.lastConcurso))?progress.lastConcurso:next.concursos[0]):null;
   pageShell("inicio",
-    '<section class="hero"><div><p class="eyebrow">Olá, '+esc(firstName(currentUser.name))+'</p><h1>Continue de onde parou.</h1>'+
-    '<p class="lead">Uma lição bem feita por vez: leia ou ouça, resolva os exercícios, revise os erros e avance nas trilhas dos quatro concursos até março de 2027.</p>'+
+    '<section class="hero"><div><p class="eyebrow">Olá, '+esc(firstName(currentUser.name))+'</p><h1>Bora estudar, uma lição por vez.</h1>'+
+    '<p class="lead">Lê ou ouve a lição, resolve os exercícios e revisa onde errou. Cetesb e Coren-SP são dia 7 de março, Receita e Sertãozinho dia 21. É pra lá que a gente tá indo.</p>'+
     '<div class="searchbar" role="search">'+icon("search")+'<input id="homeSearch" type="search" placeholder="Buscar lição: crase, Excel, aduaneira, contabilidade..." aria-label="Buscar lições" value="'+esc(searchTerm)+'"><button class="btn primary" id="homeSearchBtn" type="button">Buscar</button></div>'+
     '<div id="searchResults"></div></div>'+
     '<aside class="card"><p class="eyebrow">Próxima lição</p><h2 style="font-size:1.45rem">'+esc(next.titulo)+'</h2><p class="muted">'+esc(next.resumo)+'</p>'+
@@ -10160,10 +10160,10 @@ function renderHome(){
       '<div class="card"><div class="stat">'+s.attempts+'</div><p class="muted">questões respondidas</p></div>'+
       '<div class="card"><div class="stat">'+s.accuracy+'%</div><p class="muted">de acertos nas lições</p></div>'+
       '<div class="card"><div class="stat">'+s.wrong+'</div><p class="muted">erros para revisar</p></div></section>'+
-    '<section class="card cta-card" style="border-color:color-mix(in srgb,var(--mat) 45%,var(--line))"><div><p class="eyebrow" style="color:var(--mat)">Matemática travando?</p><h2 style="font-size:1.35rem">Reforço de matemática do zero, sem vergonha de voltar um passo</h2><p class="muted" style="margin-bottom:0">Leitura do enunciado para reconhecer que conta é essa, frações, porcentagem, regra de três, fórmula de Bhaskara, conversão de unidades, área em metros quadrados e volume em metros cúbicos — do dia a dia, passo a passo, com exercícios em escada. Faça um simulado e o diagnóstico aponta exatamente a lição de reforço do tema em que você errou.</p></div><button class="btn accent" type="button" data-open-lesson="mat-ref-enunciado">Começar pelo reforço</button></section>'+
-    '<div class="section-head"><div><h2>Quatro concursos, todos os cargos</h2><p>Abra um concurso e escolha o cargo: todos os cargos do edital têm trilha — a completa e as introdutórias — além da visão geral.</p></div><button class="btn" data-go-plan type="button">Ver plano semanal</button></div>'+
+    '<section class="card cta-card" style="border-color:color-mix(in srgb,var(--mat) 45%,var(--line))"><div><p class="eyebrow" style="color:var(--mat)">Matemática</p><h2 style="font-size:1.35rem">Do zero, sem vergonha de voltar um passo</h2><p class="muted" style="margin-bottom:0">Primeiro reconhecer que conta o enunciado tá pedindo. Depois fração, porcentagem, regra de três, Bhaskara, m² e m³, em escada. O simulado aponta onde você errou e manda direto pra lição certa.</p></div><button class="btn accent" type="button" data-open-lesson="mat-ref-enunciado">Começar pelo reforço</button></section>'+
+    '<div class="section-head"><div><h2>Os quatro concursos</h2><p>Escolhe o concurso e o cargo. A trilha completa é a do cargo principal, as outras são introdutórias nos específicos.</p></div><button class="btn" data-go-plan type="button">Ver plano semanal</button></div>'+
     '<section class="grid two">'+CONCURSOS.map(concursoCard).join("")+'</section>'+
-    '<section class="card cta-card"><div><h2 style="font-size:1.35rem;margin-top:0">Não achou o seu concurso?</h2><p class="muted" style="margin-bottom:0">Peça uma nova trilha. Vamos verificar a possibilidade de adicionar conforme o edital vigente e provas anteriores.</p></div><button class="btn accent" type="button" data-go-pedir>'+icon("send")+' Pedir um concurso</button></section>'+
+    '<section class="card cta-card"><div><h2 style="font-size:1.35rem;margin-top:0">Seu concurso não tá aqui?</h2><p class="muted" style="margin-bottom:0">Pede que a gente monta a trilha pelo edital e por provas anteriores.</p></div><button class="btn accent" type="button" data-go-pedir>'+icon("send")+' Pedir um concurso</button></section>'+
     installCardHTML()+'<p class="notice" style="margin-top:18px"><strong>Conflito de agenda:</strong> Receita Federal e Câmara de Sertãozinho são no mesmo dia, 21/03/2027. Estude as duas trilhas, compare simulados e escolha a prova com dados — não no impulso.</p>'+
     '<footer class="footer">Conteúdo de estudo original, organizado a partir dos editais oficiais. Confira sempre datas, locais e retificações nas páginas das bancas. <a href="#/fontes">Ver fontes oficiais</a>.</footer>');
   bindConcursoButtons();
@@ -12002,7 +12002,7 @@ render();
     if(!kpi)return;
     var sec=document.createElement('section');
     sec.className='card cta-card rank-card';sec.id='rankCard';
-    sec.innerHTML='<div><p class="eyebrow" style="background:rgba(255,255,255,.18);color:#fff">🏆 Liga dos estudos</p>'
+    sec.innerHTML='<div><p class="eyebrow" style="background:rgba(255,255,255,.18);color:#fff">Liga dos estudos</p>'
       +'<h2 style="font-size:1.35rem">Ranking da semana</h2>'
       +'<p class="muted" style="margin-bottom:0">Ganhe XP concluindo lições, respondendo questões e fazendo simulados. Suba de liga: Iniciante, Bronze, Prata, Ouro e Diamante. Participar é opcional, com apelido.</p></div>'
       +'<button class="btn accent" type="button" id="rankAbrir">Ver ranking</button>';
