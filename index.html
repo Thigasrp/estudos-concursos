@@ -613,6 +613,17 @@ html[data-theme="light"]{color-scheme:light;--bg:#f4f1fb;--bg2:#ece5fa;--surface
 html[data-theme="dark"]{color-scheme:dark;--bg:#17102b;--bg2:#1e1438;--surface:#241a42;--surface2:#2c2050;--ink:#f3efff;--muted:#b8a9d9;--line:#3b2c63;--brand:#8b5cf6;--brand-strong:#2a1656;--brand-soft:#33235e;--accent:#fbbf24;--accent-strong:#f59e0b;--accent-ink:#fde68a;--accent-soft:#3d2c07;--good:#5fd39a;--good-bg:#123528;--bad:#ff9a8f;--bad-bg:#3d1d1a;--warn:#ffd27a;--warn-bg:#3a2d10;--shadow:0 8px 28px -14px rgba(0,0,0,.65)}
 #temaSel{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 10px;min-height:42px;font-weight:700;font-size:.88rem}
 @media(max-width:640px){#temaSel{padding:8px 6px;font-size:.82rem;max-width:118px}}
+
+/* ranking estilo ligas */
+.rank-card{background:linear-gradient(145deg,#6d28d9,#4c1d95);color:#fff;border:0}
+.rank-card .muted{color:#ddd6fe}.rank-card h2{color:#fff}
+.rank-lista{display:grid;gap:8px;margin-top:14px}
+.rank-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.rank-item.eu{border-color:var(--brand);background:var(--brand-soft)}
+.rank-pos{font-weight:900;font-size:1.1rem;width:34px;text-align:center}
+.rank-nome{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-xp{font-weight:900;color:var(--brand)}
+.liga{font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
 </style>
 </head>
 <body>
@@ -11915,6 +11926,91 @@ render();
   }
   new MutationObserver(montar).observe(document.body,{childList:true,subtree:true});
   montar();
+})();
+</script>
+
+<script>
+(function(){
+  function semanaAtual(){var d=new Date();var dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);return d.toISOString().slice(0,10)}
+  function xpTotal(){
+    try{
+      var feitas=Object.keys(progress.completed||{}).length;
+      return feitas*50+(progress.totalAnswers||0)*5+(progress.simulados||[]).length*100;
+    }catch(e){return 0}
+  }
+  function liga(xp){return xp>=1000?'Diamante':xp>=600?'Ouro':xp>=300?'Prata':xp>=100?'Bronze':'Iniciante'}
+  function esc2(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  async function abrirRanking(){
+    var fundo=document.createElement('div');
+    fundo.style.cssText='position:fixed;inset:0;background:rgba(20,10,40,.55);z-index:80;overflow:auto;padding:18px 12px';
+    fundo.innerHTML='<div class="card" style="max-width:640px;margin:24px auto;padding:24px">'
+      +'<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><p class="eyebrow">Ranking da semana</p><h2 style="margin:.2em 0">Liga dos estudos</h2>'
+      +'<p class="muted">XP: lição concluída vale 50, questão respondida vale 5, simulado vale 100. Zera toda segunda. Só entra quem quiser, com apelido.</p></div>'
+      +'<button class="btn small" id="rankFechar" type="button">Fechar</button></div>'
+      +'<div id="rankCorpo"><p class="muted">Carregando…</p></div></div>';
+    document.body.appendChild(fundo);
+    fundo.querySelector('#rankFechar').onclick=function(){fundo.remove()};
+    fundo.addEventListener('click',function(e){if(e.target===fundo)fundo.remove()});
+    var corpo=fundo.querySelector('#rankCorpo');
+    var logado=typeof currentUser!=='undefined'&&currentUser&&currentUser.uid&&!guestMode;
+    if(typeof db==='undefined'||!db){corpo.innerHTML='<p class="muted">Ranking indisponível agora. Tente com internet.</p>';return}
+    try{
+      var snap=await db.collection('ranking').where('semana','==',semanaAtual()).orderBy('xpSemana','desc').limit(30).get();
+      var lista=[];snap.forEach(function(doc){lista.push(Object.assign({id:doc.id},doc.data()))});
+      var eu=logado?lista.find(function(r){return r.id===currentUser.uid}):null;
+      var html='';
+      if(!lista.length)html+='<p class="muted">Ninguém entrou ainda nesta semana. Seja a primeira pessoa da liga.</p>';
+      html+='<div class="rank-lista">'+lista.map(function(r,i){
+        var medalha=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1)+'º';
+        return '<div class="rank-item'+(eu&&r.id===eu.id?' eu':'')+'"><span class="rank-pos">'+medalha+'</span>'
+          +'<span class="rank-nome">'+esc2(r.apelido)+(eu&&r.id===eu.id?' (você)':'')+'</span>'
+          +'<span class="liga">'+liga(r.xpSemana||0)+'</span><span class="rank-xp">'+(r.xpSemana||0)+' XP</span></div>';
+      }).join('')+'</div>';
+      if(!logado)html+='<p class="muted" style="margin-top:16px">Entre com sua conta pra participar do ranking.</p>';
+      else if(eu)html+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn primary" id="rankAtualizar" type="button">Atualizar meu XP ('+xpTotal()+' no total)</button>'
+        +'<button class="btn danger" id="rankSair" type="button">Sair do ranking</button></div>';
+      else html+='<div style="margin-top:18px"><label style="font-weight:800">Seu apelido no ranking<br>'
+        +'<input id="rankApelido" maxlength="24" placeholder="Ex.: Thiago RP" style="width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></label>'
+        +'<button class="btn primary" id="rankEntrar" type="button" style="width:100%;margin-top:12px">Entrar no ranking</button>'
+        +'<p class="small muted">Só o apelido e o XP ficam visíveis. E-mail e progresso detalhado continuam privados. Dá pra sair quando quiser.</p></div>';
+      corpo.innerHTML=html;
+      async function gravar(apelido,base){
+        var total=xpTotal();
+        await db.collection('ranking').doc(currentUser.uid).set({
+          apelido:apelido,semana:semanaAtual(),xpBase:base,xpTotal:total,
+          xpSemana:Math.max(0,total-base),updatedAt:Date.now()});
+        fundo.remove();abrirRanking();
+      }
+      var entrar=corpo.querySelector('#rankEntrar');
+      if(entrar)entrar.onclick=async function(){
+        var ap=corpo.querySelector('#rankApelido').value.trim();
+        if(ap.length<2){alert('Escolha um apelido com pelo menos 2 letras.');return}
+        entrar.disabled=true;entrar.textContent='Entrando…';
+        try{await gravar(ap,xpTotal())}catch(e){alert('Não consegui entrar no ranking agora. Tente de novo em instantes.');entrar.disabled=false;entrar.textContent='Entrar no ranking'}
+      };
+      var atualizar=corpo.querySelector('#rankAtualizar');
+      if(atualizar)atualizar.onclick=function(){gravar(eu.apelido,eu.xpBase||0)};
+      var sair=corpo.querySelector('#rankSair');
+      if(sair)sair.onclick=async function(){await db.collection('ranking').doc(currentUser.uid).delete();fundo.remove();abrirRanking()};
+    }catch(e){
+      corpo.innerHTML='<p class="muted">O ranking ainda está sendo liberado. Tente de novo em instantes.</p>';
+    }
+  }
+  function montarCard(){
+    if(document.getElementById('rankCard'))return;
+    var kpi=document.querySelector('.kpi-row');
+    if(!kpi)return;
+    var sec=document.createElement('section');
+    sec.className='card cta-card rank-card';sec.id='rankCard';
+    sec.innerHTML='<div><p class="eyebrow" style="background:rgba(255,255,255,.18);color:#fff">🏆 Liga dos estudos</p>'
+      +'<h2 style="font-size:1.35rem">Ranking da semana, igual Duolingo</h2>'
+      +'<p class="muted" style="margin-bottom:0">Ganhe XP concluindo lições, respondendo questões e fazendo simulados. Suba de liga: Iniciante, Bronze, Prata, Ouro e Diamante. Participar é opcional, com apelido.</p></div>'
+      +'<button class="btn accent" type="button" id="rankAbrir">Ver ranking</button>';
+    kpi.after(sec);
+    sec.querySelector('#rankAbrir').onclick=abrirRanking;
+  }
+  new MutationObserver(montarCard).observe(document.body,{childList:true,subtree:true});
+  montarCard();
 })();
 </script>
 </body>
