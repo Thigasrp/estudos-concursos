@@ -26,11 +26,12 @@ Editais com trilha hoje:
 | Concurso | Banca | Trilhas |
 |---|---|---|
 | CETESB | FCC | 13 cargos |
+| SERTPREV (Instituto Municipal de Previdência de Sertãozinho/SP) | Avança SP | 2 cargos |
 | Coren-SP | Quadrix | 9 cargos |
 | Câmara Municipal de Sertãozinho/SP | Vunesp | 5 cargos |
 | Receita Federal (Analista-Tributário e Auditor-Fiscal) | FGV | 2 cargos |
 
-São **29 trilhas selecionáveis, 94 lições e 442 exercícios**, cobrindo Português, Matemática/Raciocínio Lógico, Informática e Conhecimentos Específicos de cada cargo. As trilhas dos cargos principais são completas; as dos demais cargos são introdutórias nos conhecimentos específicos e vão sendo aprofundadas com o tempo.
+São **31 trilhas selecionáveis, 103 lições e 478 exercícios**, cobrindo Português, Matemática/Raciocínio Lógico, Informática e Conhecimentos Específicos de cada cargo. As trilhas dos cargos principais são completas; as dos demais cargos são introdutórias nos conhecimentos específicos e vão sendo aprofundadas com o tempo.
 
 Novos concursos entram sob demanda, pelo sistema de pedidos explicado abaixo — qualidade antes de quantidade.
 

@@ -1,2 +1,2 @@
 # Conteúdos
-94 lições e 442 exercícios autorais em 29 trilhas de 4 concursos (CETESB, Coren-SP, Sertãozinho, Receita Federal), organizados pelos editais oficiais. Questões são autorais no estilo das bancas, identificadas como autorais. Ampliação progressiva com exemplos resolvidos, flashcards e referências oficiais.
+103 lições e 478 exercícios autorais em 31 trilhas de 5 concursos (CETESB, SERTPREV, Coren-SP, Câmara de Sertãozinho, Receita Federal), organizados pelos editais oficiais. Questões são autorais no estilo das bancas, identificadas como autorais. Ampliação progressiva com exemplos resolvidos, flashcards e referências oficiais.

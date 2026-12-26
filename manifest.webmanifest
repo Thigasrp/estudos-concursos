@@ -1,7 +1,7 @@
 {
   "name": "Estudos Concursos",
   "short_name": "Estudos",
-  "description": "Lições, exercícios, simulados e plano de estudos para CETESB, Coren-SP, Câmara de Sertãozinho e Receita Federal.",
+  "description": "Lições, exercícios, simulados e plano de estudos para CETESB, SERTPREV, Coren-SP, Câmara de Sertãozinho e Receita Federal.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
