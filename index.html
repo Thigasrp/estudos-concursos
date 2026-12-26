@@ -9400,6 +9400,48 @@ function trilhaProgress(trilha){
   return {done,total:lessons.length,percent:pct(done,lessons.length)};
 }
 function nivelLabel(trilha){return trilha.nivel==="completa"?"Trilha completa":"Trilha introdutória";}
+/* ---------- embaralhamento das alternativas ----------
+   As questões autorais nasceram com a resposta certa concentrada na letra B.
+   Ao carregar, cada questão de múltipla escolha (4+ alternativas) tem as
+   alternativas permutadas de forma determinística (pelo id) e equilibrada
+   entre as letras, com a explicação comentada reordenada junto. Questões
+   Certo/Errado (2 alternativas) não são mexidas. No simulado, uma segunda
+   permutação por item garante distribuição equilibrada dentro da prova. */
+function hashTexto(txt){let h=2166136261;for(let i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rngSeed(seed){let s=(seed>>>0)||1;return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+function explicacaoReordenada(explicacao,ordem){
+  /* ordem[novaPosicao] = indiceAntigo. Reordena os trechos "A) ... B) ..."
+     quando eles existem um por alternativa; nos demais casos, remove os
+     rótulos de letra para a explicação não apontar para a letra errada. */
+  const partes=explicacao.split(/(?=(?:^| )[A-E]\) )/).map(x=>x.trim()).filter(Boolean);
+  const rotulos=partes.map(x=>x[0]);
+  const parseavel=partes.length===ordem.length&&rotulos.every((x,i)=>x==="ABCDE"[i]);
+  if(parseavel){
+    return ordem.map((antigo,nova)=>"ABCDE"[nova]+partes[antigo].slice(1)).join(" ");
+  }
+  const prefixo=partes.length&&!/^[A-E]\)/.test(partes[0])?partes[0]+" ":"";
+  const resto=explicacao.slice(prefixo.length).replace(/(^|\s)[A-E](?:\/[A-E])*\)\s*/g,"$1").trim();
+  return (prefixo+resto).trim();
+}
+function permutarQuestao(q,alvo,seed){
+  const n=q.alternativas.length;
+  if(n<4)return q;
+  const rnd=rngSeed(seed);
+  const outras=q.alternativas.map((_,i)=>i).filter(i=>i!==q.correta);
+  for(let i=outras.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=outras[i];outras[i]=outras[j];outras[j]=t;}
+  const ordem=[];let k=0;
+  for(let pos=0;pos<n;pos++)ordem.push(pos===alvo?q.correta:outras[k++]);
+  return {...q,alternativas:ordem.map(i=>q.alternativas[i]),correta:alvo,explicacao:explicacaoReordenada(q.explicacao,ordem)};
+}
+(function equilibrarBanco(){
+  const todas=[];
+  LICOES.forEach(l=>l.questoes.forEach(q=>{if(q.alternativas.length>=4)todas.push(q);}));
+  todas.sort((a,b)=>hashTexto(a.id)-hashTexto(b.id));
+  const porId={};
+  todas.forEach((q,i)=>{porId[q.id]=permutarQuestao(q,i%q.alternativas.length,hashTexto(q.id));});
+  LICOES.forEach(l=>{l.questoes=l.questoes.map(q=>porId[q.id]||q);});
+})();
+
 
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
@@ -12486,6 +12528,20 @@ function renderSimuladoIntro(concursoId){
   const c=concursoById(concursoId),cfg=simConfigFor(c);
   const seed=Math.floor(Math.random()*100000)+1;
   const items=cfg.montar(seed);
+  /* Distribuição equilibrada das letras do gabarito dentro deste simulado:
+     cada questão de múltipla escolha é permutada para uma letra-alvo,
+     com alvos repartidos igualmente entre A–E (ou A–D) e embaralhados. */
+  (function equilibrarSimulado(){
+    const multi=items.filter(it=>it.alternativas.length>=4);
+    if(!multi.length)return;
+    const rnd=rngSeed(seed*7919+13);
+    const alvos=multi.map((it,i)=>i%it.alternativas.length);
+    for(let i=alvos.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=alvos[i];alvos[i]=alvos[j];alvos[j]=t;}
+    multi.forEach((it,i)=>{
+      const q=permutarQuestao({alternativas:it.alternativas,correta:it.correta,explicacao:it.banco.questao.explicacao},alvos[i],seed+hashTexto(it.banco.questao.id));
+      it.alternativas=q.alternativas;it.correta=q.correta;it.explicacao=q.explicacao;
+    });
+  })();
   simulado={concurso:c.id,cargoId:cfg.trilha.id,cargoNome:cfg.trilha.nome,phase:"intro",seed,items,answers:Array(items.length).fill(null),current:0,remaining:cfg.minutos*60,startedAt:0,duration:0,result:null,saved:false};
   const simChoice=cargoChoiceFor(c.id);
   pageShell("simulado",'<div class="breadcrumb"><button type="button" data-back-sim>Simulados</button><span>›</span><span>'+esc(c.nome)+'</span></div>'+
@@ -12577,13 +12633,13 @@ function renderSimuladoResult(){
       const label=idx=>item.alternativas.length===2?(idx===0?"Certo":"Errado"):"letra "+LETRAS[idx];
       return '<article class="card"><p class="small" style="font-weight:900;color:'+materiaColor(item.banco.licao.materia)+'">Questão '+(i+1)+' · '+esc(item.bloco)+' · '+esc(item.banco.licao.titulo)+'</p>'+
       '<h3 style="white-space:pre-line">'+esc(item.enunciado)+'</h3><p>'+(blank?'<span class="pill warn">Em branco</span>':ok?'<span class="pill good">Você acertou</span>':'<span class="pill bad">Você marcou '+esc(label(resp))+'</span>')+' <span class="pill good">Gabarito: '+esc(label(item.correta))+'</span></p>'+
-      '<p class="muted">'+esc(item.banco.questao.explicacao)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" data-sim-listen-exp="'+i+'">'+icon("volume")+' Ouvir explicação</button><button class="btn small" type="button" data-open-lesson="'+item.banco.licao.id+'">Abrir lição</button></div></article>';
+      '<p class="muted">'+esc(item.explicacao||item.banco.questao.explicacao)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" data-sim-listen-exp="'+i+'">'+icon("volume")+' Ouvir explicação</button><button class="btn small" type="button" data-open-lesson="'+item.banco.licao.id+'">Abrir lição</button></div></article>';
     }).join("")+'</section>');
   bindConcursoButtons();
   bindTutor("simulado",()=>{
     const d=diagnosticoSimulado(simulado.items,simulado.answers);
     const erros=simulado.items.map((it,i)=>({it,i})).filter(x=>simulado.answers[x.i]!==x.it.correta).slice(0,8)
-      .map(x=>"Questão "+(x.i+1)+" ("+x.it.banco.licao.titulo+"): "+x.it.enunciado+" Gabarito: "+x.it.alternativas[x.it.correta]+". Explicação: "+x.it.banco.questao.explicacao).join("\n");
+      .map(x=>"Questão "+(x.i+1)+" ("+x.it.banco.licao.titulo+"): "+x.it.enunciado+" Gabarito: "+x.it.alternativas[x.it.correta]+". Explicação: "+(x.it.explicacao||x.it.banco.questao.explicacao)).join("\n");
     return "Simulado finalizado de "+concursoById(simulado.concurso).nome+". Resultado: "+simulado.result.correct+" acertos, "+simulado.result.wrong+" erros, "+simulado.result.blank+" em branco. Temas fracos em ordem: "+d.prioridades.map(t=>t.tema+" ("+t.correct+"/"+t.total+")").join("; ")+". Questões erradas:\n"+erros+"\nAjude o aluno a montar a ordem de revisão e explique o que ele pedir, sem inventar gabarito diferente do informado.";
   });
   bindTutorReforco("simulado",()=>({perfil:perfilAluno(simulado.concurso,{simuladoAtual:true})}));
@@ -12592,7 +12648,7 @@ function renderSimuladoResult(){
   $("#goReview").addEventListener("click",()=>go("#/revisao"));
   $$("[data-sim-listen-exp]").forEach(b=>b.addEventListener("click",()=>{
     const i=Number(b.dataset.simListenExp),item=simulado.items[i];
-    speakChunks([{label:"Explicação da questão "+(i+1),text:"Explicação da questão "+(i+1)+". "+item.banco.questao.explicacao}],0);
+    speakChunks([{label:"Explicação da questão "+(i+1),text:"Explicação da questão "+(i+1)+". "+(item.explicacao||item.banco.questao.explicacao)}],0);
   }));
 }
 

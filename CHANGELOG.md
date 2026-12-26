@@ -1,6 +1,6 @@
 # Changelog
 ## 2.2 — 2026-12-25
-Novo concurso SERTPREV (Edital 01/2026, Avança SP): trilha completa de Analista Previdenciário (prova 07/03/2027 à tarde, 50 questões, mínimo de 50 pontos) e trilha introdutória de Técnico Administrativo Previdenciário (manhã, 40 questões), com 9 lições novas de específicos de RPPS e 36 questões autorais, simulados no formato real dos dois cargos, termômetro e comparador atualizados. Cache v25. Contas, progresso, ranking, tutor e pedidos preservados.
+Novo concurso SERTPREV (Edital 01/2026, Avança SP): trilha completa de Analista Previdenciário (prova 07/03/2027 à tarde, 50 questões, mínimo de 50 pontos) e trilha introdutória de Técnico Administrativo Previdenciário (manhã, 40 questões), com 9 lições novas de específicos de RPPS e 36 questões autorais, simulados no formato real dos dois cargos, termômetro e comparador atualizados. Cache v26. Correção pedida em teste: alternativas embaralhadas e gabarito equilibrado entre as letras A–E no banco inteiro (antes 71% das respostas certas caíam na letra B) e dentro de cada simulado, com explicação comentada reordenada junto; questões Certo/Errado sem alteração. Contas, progresso, ranking, tutor e pedidos preservados.
 ## 2.1 — 2026-12-23
 Termômetro de preparação por concurso com mínimos do edital, meta pessoal, evolução e confiança; Onde melhorar sua nota; Simulador de evolução; Comparar concursos com filtros salvos, compatibilidade, informações PcD, próximos de Ribeirão Preto e calculadora de viabilidade. Metodologia documentada na própria tela.
 ## 2.0 — 2026-12-23
