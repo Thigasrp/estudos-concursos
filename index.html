@@ -1059,6 +1059,11 @@ details.edital .edital-corpo{padding:0 18px 14px}
 .update-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 16px);z-index:95;background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-lg);max-width:calc(100% - 24px)}
 
 </style>
+<script>
+window.__erros=[];window.addEventListener("error",function(e){window.__erros.push((e.message||"erro")+" @"+(e.lineno||""));});
+setTimeout(function(){var a=document.getElementById("app");if(a&&a.textContent.indexOf("Carregando suas trilhas")>-1){a.innerHTML="<main style='padding:24px;font-family:sans-serif'><h1>Estudos Concursos</h1><p>O carregamento travou neste aparelho.</p><p style='color:#b00'>"+(window.__erros.join("<br>")||"Sem erro registrado, a conexão com a conta não respondeu.")+"</p><button onclick='limparEEntrar()' style='padding:12px 18px;font-size:16px'>Limpar cache e entrar</button></main>";}},8000);
+function limparEEntrar(){var fim=function(){location.href=location.pathname+"?v="+Date.now();};try{if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}).then(function(){if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}).then(fim,fim);}else fim();},fim);}else fim();}catch(e){fim();}}
+</script>
 </head>
 <body>
 <header class="topbar">
