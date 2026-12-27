@@ -10364,7 +10364,7 @@ function splitSpeechText(text,maxLen){
     const frase=sentence.trim();
     if(!frase)return;
     if(frase.length<=max){pushPiece(frase);return;}
-    const clauses=frase.split(/(?<=[,;:])\s+|\s+—\s+/).filter(Boolean);
+    const clauses=frase.replace(/([,;:])\s+/g,"$1\u0002").split(/\u0002|\s+—\s+/).filter(Boolean);
     let current="";
     clauses.forEach(clause=>{
       const part=clause.trim();
@@ -12752,7 +12752,7 @@ render();
       if(p.dataset.quebrado||p.textContent.length<460)return;
       if(p.querySelector('a,button,input,select,table,ul,ol'))return;
       var html=p.innerHTML;
-      var partes=html.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9“"])/);
+      var partes=html.replace(/([.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9“"])/g,"$1\u0002").split("\u0002");
       if(partes.length<3)return;
       var blocos=[],atual='';
       partes.forEach(function(frase){
