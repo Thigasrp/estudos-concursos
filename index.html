@@ -9710,6 +9710,7 @@ function initFirebase(){
     auth=firebase.auth();
     db=firebase.firestore();
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+    setTimeout(()=>{if(!authReady){authReady=true;firebaseUnavailable=true;authError="A conexão com sua conta demorou demais neste aparelho. Você pode entrar de novo ou continuar só para ler.";render();}},6000);
     auth.onAuthStateChanged(handleAuthState,()=>{
       authReady=true;firebaseUnavailable=true;
       authError="Não consegui conectar ao serviço de contas agora. Confira sua internet e recarregue a página, ou continue só para ler.";
@@ -13215,7 +13216,7 @@ document.addEventListener("visibilitychange",()=>{
 });
 
 /* aviso de nova versão do PWA */
-if("serviceWorker" in navigator){
+if("serviceWorker" in navigator&&navigator.serviceWorker.controller){
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
     if($2("#updateToast"))return;
     const div=document.createElement("div");div.className="update-toast";div.id="updateToast";div.setAttribute("role","status");
