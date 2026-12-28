@@ -11138,10 +11138,15 @@ function renderLesson(id){
     setTimeout(()=>{const el=document.getElementById("question-"+qid);if(el)el.scrollIntoView({block:"center"});},80);
   }
 }
+function textoBaseHTML(lesson){
+  if(!lesson||!lesson.id||lesson.id.indexOf("pt-texto-denso")!==0)return "";
+  const sec=(lesson.secoes||[])[0];if(!sec||!sec.paragrafos)return "";
+  return '<details open style="margin:0 0 16px;border:1px solid var(--border);border-radius:8px;padding:14px 16px"><summary style="cursor:pointer;font-weight:600">Texto base — leia antes de responder</summary>'+sec.paragrafos.map(par=>'<p style="line-height:1.7">'+esc(par)+'</p>').join("")+'</details>';
+}
 function questionHTML(lesson,q,index){
   const attempt=progress.attempts[q.id];
   const answered=!!attempt;
-  return '<article class="question" id="question-'+q.id+'"><div class="q-head"><div><p class="eyebrow">Questão '+(index+1)+' de '+lesson.questoes.length+'</p><h3 style="white-space:pre-line">'+esc(q.enunciado)+'</h3><p class="small muted">'+esc(q.banca)+'</p></div>'+
+  return '<article class="question" id="question-'+q.id+'">'+textoBaseHTML(lesson)+'<div class="q-head"><div><p class="eyebrow">Questão '+(index+1)+' de '+lesson.questoes.length+'</p><h3 style="white-space:pre-line">'+esc(q.enunciado)+'</h3><p class="small muted">'+esc(q.banca)+'</p></div>'+
     '<button class="btn small ghost listen-mini" type="button" data-listen-question="'+q.id+'" aria-label="Ouvir questão '+(index+1)+' e alternativas">'+icon("volume")+' Ouvir</button></div>'+
     '<div class="alternatives" role="group" aria-label="Alternativas da questão '+(index+1)+'">'+q.alternativas.map((alt,i)=>{
       let cls="alt";
@@ -12581,7 +12586,7 @@ function renderSimuladoProva(){
     '<div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><p class="eyebrow">'+esc(cfg.titulo)+'</p><h1 style="font-size:2rem;margin:0">Questão '+(simulado.current+1)+' de '+simulado.items.length+'</h1><p class="muted" style="margin:4px 0">'+esc(item.bloco)+' · '+esc(item.banco.licao.titulo)+'</p></div>'+
     '<div class="card" style="padding:12px 18px;text-align:center"><div class="timer" id="simTimer">'+formatTime(simulado.remaining)+'</div><span class="small muted">'+answered+' respondidas</span></div></div>'+
     '<div class="progress" style="margin:16px 0"><span style="width:'+pct(answered,simulado.items.length)+'%"></span></div>'+
-    '<article class="question"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h2 style="font-size:1.35rem;white-space:pre-line;margin-top:0">'+esc(item.enunciado)+'</h2><button class="btn small" id="listenSimQuestion" type="button">'+icon("volume")+' Ouvir</button></div>'+
+     '<article class="question">'+textoBaseHTML(item.banco.licao)+'<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h2 style="font-size:1.35rem;white-space:pre-line;margin-top:0">'+esc(item.enunciado)+'</h2><button class="btn small" id="listenSimQuestion" type="button">'+icon("volume")+' Ouvir</button></div>'+
     '<div class="alternatives">'+item.alternativas.map((alt,i)=>'<button type="button" class="alt '+(simulado.answers[simulado.current]===i?"correct":"")+'" data-sim-answer="'+i+'" aria-pressed="'+(simulado.answers[simulado.current]===i)+'"><span class="letter">'+(item.alternativas.length===2?(i===0?"C":"E"):LETRAS[i])+'</span><span>'+esc(alt)+'</span></button>').join("")+'</div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="simPrev" type="button" '+(simulado.current===0?"disabled":"")+'>← Anterior</button>'+
     '<button class="btn" id="simBlank" type="button">Deixar em branco</button>'+
