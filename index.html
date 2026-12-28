@@ -1349,34 +1349,171 @@ const PORTUGUES = [
     materia: "portugues",
     concursos: [...TODOS],
     titulo: "Ortografia e acentuação: as regras que a banca realmente cobra",
-    resumo: "Acentuação das oxítonas, paroxítonas e proparoxítonas, hiatos, ditongos e as grafias que mais derrubam candidato (porquê, mau/mal, há/a).",
+    resumo: "Sílaba tônica, oxítonas, paroxítonas e proparoxítonas, ditongo crescente, hiato, acentos diferenciais, hífen, trema e os pares que confundem (porquê, mau/mal, há/a).",
     minutos: 25,
     edital: "Cetesb/FCC: ortografia e acentuação. Coren/Quadrix: ortografia oficial. Sertãozinho/Vunesp: classes e sentido das palavras (grafia correta dentro das questões). Receita/FGV: gramática a partir do texto.",
-    intro: "Acentuação parece decoreba, mas são só três perguntas: onde está a sílaba forte? A palavra termina como? Tem hiato ou ditongo? Respondendo nessa ordem, você acerta quase tudo. E ortografia de prova não é a palavra difícil rara: é o par que confunde todo mundo — mau/mal, há/a, por que/porquê, a fim de/afim, senão/se não.",
+    intro: "Acentuação parece decoreba, mas são só três perguntas: onde está a sílaba forte? A palavra termina como? Tem hiato ou ditongo? Respondendo nessa ordem, você acerta quase tudo. Depois vêm o hífen, o trema que sumiu e os pares que confundem todo mundo: mau/mal, há/a, por que/porquê, a fim de/afim, senão/se não.",
     secoes: [
       {
-        titulo: "1. Primeiro ache a sílaba forte (tônica)",
-        paragrafos: [
-          "Toda palavra tem uma sílaba mais forte. Se a forte é a última, a palavra é oxítona (ca-FÉ, ja-CA-RÉ). Se é a penúltima, paroxítona (CA-sa; em 'facilmente', fa-cil-MEN-te, a forte é 'men'). Se é a antepenúltima, proparoxítona (MÉ-di-co, LÂM-pa-da). Regra de ouro: TODA proparoxítona é acentuada, sem exceção. Se você identificou proparoxítona e não tem acento, está errado.",
-        ],
-        lista: [
-          "Oxítonas acentuadas: terminadas em a, e, o (seguidos ou não de s), em, ens e ditongos abertos éi, éu, ói. Ex.: sofá, café, avó, parabéns, herói, céu.",
-          "Paroxítonas acentuadas: as que NÃO terminam em a, e, o, em, ens (com ou sem s). Ex.: fácil, táxi, lápis, hífen, órfã, caráter. Se termina em a/e/o/em, em geral não acentua: casa, parede, livro, viagem.",
-          "Proparoxítonas: todas acentuadas. Ex.: médico, lâmpada, trânsito, última.",
-        ],
+            "tipo": "conceito",
+            "titulo": "1. Primeiro ache a sílaba forte (tônica)",
+            "paragrafos": [
+                  "Toda palavra tem uma sílaba mais forte, a tônica. Se a forte é a última, a palavra é oxítona: ca-FÉ, ja-CA-RÉ. Se é a penúltima, paroxítona: CA-sa; em facilmente, fa-cil-MEN-te, a forte é men. Se é a antepenúltima, proparoxítona: MÉ-di-co, LÂM-pa-da. Regra de ouro: toda proparoxítona é acentuada, sem exceção. Se você identificou proparoxítona e não há acento, a grafia está errada.",
+                  "Nas paroxítonas, cuidado com a regra resumida demais. Não basta dizer que paroxítona terminada em a, e ou o não leva acento: história, série, água, farmácia e lírio levam. Elas terminam em ditongo oral crescente, nas sequências -ia, -ie, -io, -ua, -uo e semelhantes, e paroxítona terminada em ditongo oral é acentuada. O Acordo chama essas palavras de proparoxítonas aparentes, porque, se você pronunciar a sequência final como hiato, his-TÓ-ri-a, sé-ri-e, á-gu-a, a forte cai na antepenúltima sílaba. Para a prova, a posição segura é uma só: história, série e água sempre com acento, sem brigar pela classificação quando a questão só pede a grafia. Se a questão cobrar a classificação, lembre que há gramáticas que as tratam como paroxítonas terminadas em ditongo crescente e o texto do Acordo as trata como proparoxítonas aparentes; o acento não muda em nenhuma das duas leituras."
+            ],
+            "simples": "Ache a sílaba forte, olhe a terminação e só então decida. História, série e água têm acento porque terminam em ditongo crescente, mesmo terminando em a ou e.",
+            "contraexemplo": "Casa, parede e livro são paroxítonas terminadas em a, e e o sem ditongo final, e não levam acento. Já história termina em -ia e leva. A diferença não é a última letra sozinha: é a sequência vocálica final inteira.",
+            "checagem": {
+                  "pergunta": "Qual grafia está certa: farmacia ou farmácia? E parede leva acento?",
+                  "resposta": "Farmácia, com acento, porque termina em ditongo crescente -ia. Parede não leva: é paroxítona terminada em e, sem ditongo final."
+            },
+            "lista": [
+                  "Oxítonas acentuadas: terminadas em a, e, o (seguidos ou não de s), em, ens e ditongos abertos éi, éu, ói. Exemplos: sofá, café, avó, porém, parabéns, herói, céu, papéis.",
+                  "Paroxítonas acentuadas: terminadas em l, n, r, x, ps, ã ou ãs, ão ou ãos, i ou is, um, uns, us e ditongo oral. Exemplos: fácil, hífen, caráter, tórax, bíceps, órfã, órgão, júri, álbum, vírus e história.",
+                  "Paroxítonas sem acento, em geral: terminadas em a, e, o, em, ens, sem ditongo final. Exemplos: casa, parede, livro, viagem, falam.",
+                  "Ditongo crescente final leva acento agudo ou circunflexo conforme o timbre da vogal forte: história, série, lírio e água com agudo; amêndoa, Islândia e Mântua com circunflexo.",
+                  "Proparoxítonas: todas acentuadas. Exemplos: médico, lâmpada, trânsito, última."
+            ]
       },
       {
-        titulo: "2. Hiato e ditongo: o i e o u sozinhos na sílaba",
-        paragrafos: [
-          "Hiato é quando duas vogais ficam em sílabas separadas: sa-ú-de, pa-ís, ba-ú. O i e o u do hiato recebem acento quando estão sozinhos na sílaba (podendo vir com s): saúde, país, baú, egoísta. Mas se vierem depois de ditongo, não acentua: feiura, bocaiuva. Ditongo aberto éi, éu, ói só recebe acento em oxítona e monossílabo tônico: herói, céu, dói; mas ideia, assembleia, jiboia (paroxítonas) perderam o acento no Acordo Ortográfico. Esse é um dos pontos mais cobrados: 'idéia' com acento hoje está errado.",
-        ],
+            "tipo": "conceito",
+            "titulo": "2. Hiato e ditongo: o i e o u sozinhos na sílaba",
+            "paragrafos": [
+                  "Hiato é quando duas vogais ficam em sílabas separadas: sa-ú-de, pa-ís, ba-ú. O i e o u tônicos do hiato recebem acento quando estão sozinhos na sílaba, podendo vir seguidos de s: saúde, saída, país, baú, egoísta, juízes, raízes. Mas há exceções que a banca cobra: não se acentua o i ou o u antes de nh, como em rainha, bainha e moinho; nem quando o i ou o u forma sílaba com a consoante seguinte l, m, n, r ou z, como em juiz, raiz, ruim, ainda, triunfo e atrair. Repare no par juiz, sem acento, e juízes, com acento: no plural, o i fica sozinho na sílaba, ju-í-zes, e a exceção deixa de valer.",
+                  "Depois de ditongo, a posição da palavra decide. Em paroxítona, o i ou o u tônico precedido de ditongo não leva acento: feiura, baiuca, bocaiuva. Em oxítona, se o i ou o u está no fim da palavra ou seguido de s, leva acento: Piauí, teiú, tuiuiús. Se a oxítona termina em outra consoante, dispensa: cauim. E o ditongo aberto éi, éu, ói só recebe acento em oxítona e monossílabo tônico: herói, céu, dói, papéis. Em paroxítona, perdeu o acento no Acordo: ideia, assembleia, jiboia, heroico. Escrever ideia com acento, na grafia antiga, hoje está errado."
+            ],
+            "simples": "I ou u forte sozinho na sílaba leva acento, salvo antes de nh ou colado na consoante seguinte. Depois de ditongo, paroxítona não acentua e oxítona final acentua: feiura sem, Piauí com.",
+            "contraexemplo": "Destróier e gêiser são paroxítonas com acento, mas não pelo ditongo: elas terminam em r, e paroxítona terminada em r é acentuada. Ideia, sem essa terminação, fica sem acento.",
+            "checagem": {
+                  "pergunta": "Quais levam acento: rainha, saúde, feiura e Piauí?",
+                  "resposta": "Saúde e Piauí. Rainha não leva, por vir antes de nh, e feiura não leva, por ser paroxítona com u depois de ditongo."
+            },
+            "lista": [
+                  "Hiato com acento: saúde, saída, país, baú, egoísta, juízes.",
+                  "Sem acento antes de nh: rainha, bainha, moinho.",
+                  "Sem acento formando sílaba com l, m, n, r, z: juiz, raiz, ruim, ainda, triunfo, atrair.",
+                  "Depois de ditongo: feiura e baiuca sem acento, por serem paroxítonas; Piauí e teiú com acento, por serem oxítonas terminadas em i ou u."
+            ]
       },
       {
-        titulo: "3. Os pares que derrubam candidato",
-        paragrafos: [
-          "Mau (com u) é adjetivo, contrário de bom: 'mau atendimento'. Mal (com l) é advérbio, contrário de bem: 'atendeu mal', e também substantivo ('o mal'). Há é verbo haver, indica tempo passado ou existência: 'há dois meses', 'há vagas'. A é preposição, indica futuro/distância: 'daqui a dois meses'. Por que (separado) é pergunta ou 'pelo qual': 'por que você faltou?'. Porque (junto) é resposta/causa: 'porque estava doente'. Porquê (junto com acento) é substantivo, 'o motivo': 'não sei o porquê'. Por quê (separado com acento) é no fim da frase: 'você faltou por quê?'. A fim de = com a finalidade de; afim = semelhante, parecido. Senão = caso contrário; se não = condição ('se não estudar, não passa').",
-        ],
+            "tipo": "conceito",
+            "titulo": "3. Têm, contêm, pôr e pôde: os acentos que ficaram",
+            "paragrafos": [
+                  "O Acordo tirou a maioria dos acentos diferenciais, mas manteve alguns que a banca adora. Ter e vir no plural levam circunflexo: eles têm, eles vêm; no singular, sem acento: ele tem, ele vem. Nos derivados de ter e vir, o singular leva acento agudo e o plural, circunflexo: ele contém, eles contêm; ele detém, eles detêm; ele mantém, eles mantêm; ele intervém, eles intervêm; ele provém, eles provêm. A lógica é marcar o plural, porque a pronúncia das duas formas é muito parecida.",
+                  "Pôr, o verbo, mantém o circunflexo para se distinguir da preposição por: vou pôr o documento na mesa, por escrito. Pôde, do pretérito, mantém o circunflexo para se distinguir de pode, do presente: ontem ele não pôde comparecer, mas hoje pode. Já para, pelo e polo perderam o acento diferencial em todos os sentidos: ele para o ônibus para os passageiros; o pelo do gato e a decisão pelo edital; o polo industrial. Também perderam o circunflexo as vogais dobradas: voo, enjoo, leem, veem, creem. O acento de fôrma, para distinguir de forma, é facultativo: as duas grafias são aceitas."
+            ],
+            "simples": "Plural de ter e vir tem circunflexo: têm e vêm. Derivado no singular tem agudo e no plural tem circunflexo: contém e contêm. Pôr e pôde mantêm o acento; para, pelo e polo perderam.",
+            "contraexemplo": "Escrever ele contêm, com circunflexo no singular, está errado: singular é contém, com agudo. E escrever pára, pélo ou pólo com acento diferencial também está errado na grafia atual.",
+            "checagem": {
+                  "pergunta": "Complete: os candidatos ___ direito a recurso e o edital ___ as regras. (têm ou tem; contém ou contêm)",
+                  "resposta": "Os candidatos têm direito a recurso e o edital contém as regras. Candidatos, no plural, pede têm; edital, no singular, pede contém."
+            },
+            "tabela": {
+                  "colunas": [
+                        "Singular",
+                        "Plural",
+                        "Observação"
+                  ],
+                  "linhas": [
+                        [
+                              "ele tem, ele vem",
+                              "eles têm, eles vêm",
+                              "circunflexo marca o plural"
+                        ],
+                        [
+                              "ele contém, ele detém",
+                              "eles contêm, eles detêm",
+                              "agudo no singular, circunflexo no plural"
+                        ],
+                        [
+                              "ele mantém, ele intervém",
+                              "eles mantêm, eles intervêm",
+                              "vale para os derivados de ter e vir"
+                        ],
+                        [
+                              "pode, no presente",
+                              "pôde, no pretérito",
+                              "circunflexo só no passado"
+                        ],
+                        [
+                              "por, preposição",
+                              "pôr, verbo",
+                              "circunflexo só no verbo"
+                        ]
+                  ]
+            }
       },
+      {
+            "tipo": "conceito",
+            "titulo": "4. Hífen com prefixos: o encontro das letras decide",
+            "paragrafos": [
+                  "Com prefixo, olhe o encontro entre o fim do prefixo e o começo da palavra seguinte. Se o segundo elemento começa por h, usa-se hífen: anti-higiênico, super-homem, pré-história. Se o prefixo termina na mesma vogal que inicia o segundo elemento, usa-se hífen: micro-ondas, anti-inflamatório, contra-almirante, semi-interno. Se as vogais são diferentes, junta tudo sem hífen: autoescola, antiaéreo, infraestrutura, extraescolar. A exceção conhecida é o prefixo co-, que se aglutina mesmo diante de o: coobrigação, coordenar, cooperar.",
+                  "Se o prefixo termina em vogal e o segundo elemento começa por r ou s, não há hífen e a consoante dobra: antissocial, contrarregra, microssistema, suprarrenal, minissaia. Mas se o prefixo termina em r e o segundo elemento começa por r, o hífen fica: hiper-requintado, inter-resistente, super-revista. Com circum- e pan-, há hífen diante de vogal, m, n ou h: circum-navegação, pan-africano. E há prefixos que sempre pedem hífen diante de palavra com vida própria: ex-presidente, vice-presidente, sota-piloto; e os tônicos pré-, pós- e pró-: pré-escolar, pós-graduação, pró-europeu. Quando pré, pos e pro são átonos e fazem parte da palavra, junta sem hífen: prever, pospor, promover."
+            ],
+            "simples": "Vogais iguais ou h no começo do segundo elemento: hífen. Vogais diferentes: junta. R ou s depois de prefixo terminado em vogal: dobra a letra e some o hífen. Ex-, vice-, pré-, pós- e pró- tônicos: hífen.",
+            "contraexemplo": "Microempresa, sem hífen, está certo porque as vogais do encontro são diferentes. Já micro-ondas leva hífen porque o encontro é de o com o. Trocar os dois é o erro clássico.",
+            "checagem": {
+                  "pergunta": "Qual é a grafia certa: anti-social ou antissocial? E microondas ou micro-ondas?",
+                  "resposta": "Antissocial, sem hífen e com s dobrado, e micro-ondas, com hífen pelo encontro de vogais iguais."
+            },
+            "lista": [
+                  "Com hífen diante de h: anti-higiênico, super-homem, extra-humano, pré-história.",
+                  "Com hífen entre vogais iguais: micro-ondas, anti-inflamatório, contra-almirante.",
+                  "Sem hífen entre vogais diferentes: autoescola, antiaéreo, infraestrutura.",
+                  "Sem hífen, com r ou s dobrado: antissocial, contrarregra, microssistema, suprarrenal.",
+                  "Com hífen quando o prefixo termina em r e o segundo elemento começa por r: hiper-requintado, inter-resistente, super-revista.",
+                  "Sempre com hífen: ex-presidente, vice-reitor, pré-escolar, pós-graduação, pró-europeu."
+            ]
+      },
+      {
+            "tipo": "conceito",
+            "titulo": "5. Hífen em compostos, bem e mal, e locuções",
+            "paragrafos": [
+                  "Palavra composta por justaposição, sem elemento de ligação, formando uma unidade de sentido e mantendo o acento de cada parte, leva hífen: guarda-chuva, segunda-feira, decreto-lei, médico-cirurgião, azul-escuro, primeiro-ministro, conta-gotas. Espécies de plantas e animais também levam hífen, mesmo com elemento de ligação: couve-flor, erva-doce, bem-te-vi, andorinha-do-mar. Mas há compostos consagrados que perderam a noção de composição e se aglutinaram: girassol, madressilva, mandachuva, pontapé, paraquedas. Esses se escrevem juntos, sem hífen, e a banca cobra justamente a troca.",
+                  "Com bem e mal, a regra principal é: diante de vogal ou h, hífen, como em bem-estar, mal-estar, bem-humorado e mal-humorado. O bem também pode levar hífen diante de consoante, como em bem-criado e bem-visto, enquanto o mal, nesses casos, se aglutina: malcriado, malvisto, malnascido. E há formas aglutinadas consagradas com bem: benfeito, benfeitor, benquerença. Levam hífen ainda os compostos com além, aquém, recém e sem: além-mar, aquém-mar, recém-casado, recém-nascido, sem-vergonha, sem-número. Já as locuções, em geral, não levam hífen: fim de semana, sala de jantar, cor de vinho, dia a dia. As exceções são formas consagradas pelo uso: água-de-colônia, arco-da-velha, cor-de-rosa, mais-que-perfeito, pé-de-meia, à queima-roupa. Por fim, o hífen liga pronome átono depois do verbo e no meio dele: amá-lo, dá-se, amá-lo-ei; mas hei de, hás de e hão de se escrevem sem hífen."
+            ],
+            "simples": "Composto que virou uma palavra só de sentido leva hífen, salvo os consagrados aglutinados como girassol e paraquedas. Locução comum não leva hífen: fim de semana. Além, recém e sem pedem hífen.",
+            "contraexemplo": "Fim-de-semana com hífen está errado, porque é locução. E gira-sol também está errado, porque girassol é composto consagrado aglutinado. O hífen não é enfeite de palavra conhecida.",
+            "checagem": {
+                  "pergunta": "Quais levam hífen: guarda-chuva, fim de semana, além-mar e paraquedas?",
+                  "resposta": "Guarda-chuva e além-mar. Fim de semana é locução sem hífen e paraquedas é composto aglutinado."
+            },
+            "lista": [
+                  "Compostos com hífen: guarda-chuva, segunda-feira, decreto-lei, médico-cirurgião, couve-flor, bem-te-vi.",
+                  "Compostos aglutinados, sem hífen: girassol, madressilva, mandachuva, pontapé, paraquedas.",
+                  "Bem e mal: bem-estar, mal-estar, bem-humorado, mal-humorado, bem-criado, malcriado, benfeito.",
+                  "Além, aquém, recém e sem: além-mar, recém-casado, sem-vergonha, sem-número.",
+                  "Locuções sem hífen: fim de semana, sala de jantar, cor de vinho. Exceções consagradas: cor-de-rosa, pé-de-meia, à queima-roupa."
+            ]
+      },
+      {
+            "tipo": "conceito",
+            "titulo": "6. Trema: abolido, menos no nome estrangeiro",
+            "paragrafos": [
+                  "O trema foi inteiramente suprimido em palavras portuguesas ou aportuguesadas. Escreve-se linguiça, tranquilo, cinquenta, frequência, aguentar, arguir e pinguim, sem os dois pontinhos sobre o u. A pronúncia não mudou: o u de linguiça e de tranquilo continua sendo pronunciado, só não é mais marcado na escrita. Também não se usa trema para separar vogais, nem em poesia: saudade e saudar se escrevem sem trema, mesmo quando a pronúncia separa as vogais.",
+                  "A única conservação é em nomes próprios estrangeiros e nas palavras derivadas deles, que mantêm os sinais diacríticos do nome original: Müller e mülleriano, Hübner e hübneriano. Ou seja, o trema que aparece em prova hoje ou é erro, em palavra comum, ou é a exceção do nome estrangeiro. Se a alternativa traz lingüiça ou tranqüilo com trema, está errada; se traz Müller com trema, está certa."
+            ],
+            "simples": "Palavra portuguesa não tem mais trema: linguiça, tranquilo, cinquenta. Só nome próprio estrangeiro e derivado conservam: Müller, mülleriano.",
+            "contraexemplo": "Escrever freqüência com trema, na grafia antiga, está errado. O certo é frequência, sem trema, ainda que o u continue pronunciado.",
+            "checagem": {
+                  "pergunta": "Qual grafia está certa: tranqüilo ou tranquilo? E mülleriano leva trema?",
+                  "resposta": "Tranquilo, sem trema. O derivado mülleriano leva trema porque vem do nome próprio estrangeiro Müller."
+            }
+      },
+      {
+            "tipo": "conceito",
+            "titulo": "7. Os pares que derrubam candidato",
+            "paragrafos": [
+                  "Mau, com u, é adjetivo, contrário de bom: mau atendimento. Mal, com l, é advérbio, contrário de bem: atendeu mal; e também substantivo: o mal. Há é verbo haver, indica tempo passado ou existência: há dois meses, há vagas. A é preposição, indica futuro ou distância: daqui a dois meses. A fim de significa com a finalidade de; afim significa semelhante, parecido. Senão significa caso contrário; se não é condição: se não estudar, não passa.",
+                  "Os porquês são quatro e se decidem pelo uso na frase. Por que, separado, é pergunta ou equivale a pelo qual: por que você faltou? Porque, junto, é resposta ou causa: porque estava doente. Porquê, junto e com acento, é substantivo, o motivo: não sei o porquê. Por quê, separado e com acento, aparece no fim da frase: você faltou por quê? Troque mentalmente por motivo: se couber o motivo, é porquê junto com acento."
+            ],
+            "simples": "Mau é o contrário de bom e mal é o contrário de bem. Há olha para trás, tempo passado; a olha para a frente. Porquê junto com acento é o motivo, substantivo.",
+            "contraexemplo": "Ele é um mal funcionário está errado: antes de substantivo, o adjetivo é mau. E trabalho aqui a dois anos também está errado para tempo passado: o certo é há dois anos.",
+            "checagem": {
+                  "pergunta": "Complete: ele faltou ___ estava doente e ninguém sabe o ___ da demora. (porque ou por que; porquê ou por quê)",
+                  "resposta": "Porque estava doente, com a causa junta e sem acento, e o porquê da demora, junto e com acento, porque é substantivo, o motivo."
+            }
+      }
     ],
     exemplo: {
       titulo: "Exemplo resolvido passo a passo",
@@ -1388,14 +1525,82 @@ const PORTUGUES = [
         "'médico': proparoxítona — toda proparoxítona é acentuada. (D) certa. 'fácil': paroxítona terminada em l — precisa de acento; 'facil' errada. (E) errada.",
       ],
       resposta: "Alternativa D. Método: sílaba forte → terminação → hiato/ditongo. Sem decorar lista.",
+      porque: "Cada palavra foi testada pela mesma ordem de perguntas, e não pela memória visual. É esse método que funciona quando a banca troca as palavras.",
     },
-    macete: "Proparoxítona sem acento não existe. Achou a forte na antepenúltima, já sabe que tem acento — e que a alternativa sem acento está errada.",
-    pegadinha: "A banca mistura palavra certa com grafia antiga (idéia, vôo, assembléia). Desde o Acordo Ortográfico, ditongo aberto em paroxítona e vogais dobradas não têm mais acento: ideia, voo, assembleia, leem, veem.",
+    exemplos: [
+      {
+            "titulo": "Exemplo resolvido passo a passo",
+            "passos": [
+                  "Pergunta: qual palavra está acentuada corretamente? (A) idéia (B) saude (C) heroi (D) médico (E) facil",
+                  "Teste cada uma: 'ideia' é paroxítona com ditongo aberto — pelo acordo, sem acento. (A) errada.",
+                  "'saúde': hiato sa-ú-de, u sozinho na sílaba — precisa de acento; 'saude' está errada. (B) errada.",
+                  "'herói': oxítona terminada em ditongo aberto ói — precisa de acento; 'heroi' está errada. (C) errada.",
+                  "'médico': proparoxítona — toda proparoxítona é acentuada. (D) certa. 'fácil': paroxítona terminada em l — precisa de acento; 'facil' errada. (E) errada."
+            ],
+            "resposta": "Alternativa D. Método: sílaba forte → terminação → hiato/ditongo. Sem decorar lista.",
+            "porque": "Cada palavra foi testada pela mesma ordem de perguntas, e não pela memória visual. É esse método que funciona quando a banca troca as palavras."
+      },
+      {
+            "titulo": "Exemplo do ditongo crescente e do hiato com exceção",
+            "passos": [
+                  "Palavras para julgar: historia, série, rainha, juiz e juízes.",
+                  "História termina em ditongo crescente -ia: leva acento, mesmo terminando em a. Sem acento, está errada.",
+                  "Série termina em ditongo crescente -ie: leva acento e está certa como está escrita.",
+                  "Rainha tem i antes de nh: exceção do hiato, sem acento. Está certa.",
+                  "Juiz tem i formando sílaba com o z: sem acento. Juízes tem i sozinho na sílaba, ju-í-zes: com acento. Os dois estão certos, cada um pelo seu motivo."
+            ],
+            "resposta": "Só historia está errada. O certo é história, com acento.",
+            "porque": "A regra resumida de paroxítona terminada em a ou e sem acento derruba história e série. Olhar a sequência final inteira e a sílaba do i resolve os cinco casos."
+      },
+      {
+            "titulo": "Exemplo com têm, contém, pôde e pôr na mesma frase",
+            "passos": [
+                  "Frase para corrigir: os candidatos tem direito a recurso, o edital contêm as regras e ontem o fiscal pode pôr o aviso no mural.",
+                  "Candidatos está no plural, então o verbo é têm, com circunflexo.",
+                  "Edital está no singular, então o derivado é contém, com acento agudo.",
+                  "Ontem indica passado, então é pôde, com circunflexo, e não pode.",
+                  "Pôr é verbo e mantém o circunflexo, diferente da preposição por. Esse já estava certo."
+            ],
+            "resposta": "Os candidatos têm direito a recurso, o edital contém as regras e ontem o fiscal pôde pôr o aviso no mural.",
+            "porque": "Cada acento foi decidido por uma pergunta curta: é plural ou singular, é passado ou presente, é verbo ou preposição. Sem decorar a frase."
+      },
+      {
+            "titulo": "Exemplo de hífen e trema em aviso de repartição",
+            "passos": [
+                  "Aviso para corrigir: o ex presidente, recém chegado, pediu microondas novo e linguiça no almoço de fim-de-semana.",
+                  "Ex- sempre leva hífen diante de palavra com vida própria: ex-presidente.",
+                  "Recém também pede hífen: recém-chegado.",
+                  "Micro-ondas leva hífen porque o prefixo termina em o e a palavra seguinte começa em o, vogais iguais.",
+                  "Linguiça está certa sem trema, porque palavra portuguesa perdeu o sinal. Fim de semana é locução e não leva hífen."
+            ],
+            "resposta": "O ex-presidente, recém-chegado, pediu micro-ondas novo e linguiça no almoço de fim de semana.",
+            "porque": "Hífen com prefixo se decide pelo encontro das letras e pelos prefixos que sempre pedem hífen. Locução comum e palavra portuguesa sem trema completam o aviso."
+      }
+    ],
+    fontes: [
+      {
+            "titulo": "ABL — Nota editorial da 5ª edição do VOLP (acentuação, trema e hífen no Acordo de 1990)",
+            "url": "https://www.academia.org.br/sites/default/files/conteudo/nota_editorial.pdf",
+            "conferidoEm": "2026-12-28"
+      },
+      {
+            "titulo": "TCE-PR — Guia gramatical e ortográfico da língua portuguesa (acentuação, trema e hífen)",
+            "url": "https://www1.tce.pr.gov.br/multimidia/2014/12/pdf/00271451.pdf",
+            "conferidoEm": "2026-12-28"
+      }
+    ],
+    macete: "Proparoxítona sem acento não existe, e história, série e água têm acento pelo ditongo crescente final. Achou a forte na antepenúltima, ou a palavra termina em -ia, -ie, -io, -ua, já sabe que tem acento.",
+    pegadinha: "A banca mistura palavra certa com grafia antiga (idéia, vôo, assembléia) e com a regra resumida demais, que faz você tirar o acento de história e série. Desde o Acordo, ditongo aberto em paroxítona e vogais dobradas não têm acento: ideia, voo, assembleia, leem, veem. Mas ditongo crescente final mantém: história, série, água.",
     fechamento: [
-      "Toda proparoxítona é acentuada.",
-      "Oxítona em a/e/o/em/ens e ditongo aberto: acentua. Paroxítona fora dessas terminações: acentua.",
-      "Hiato com i/u sozinho: acentua (saúde, país). Ideia/assembleia: sem acento.",
-      "Mau≠mal, há (passado)≠a (futuro), os quatro porquês pelo uso na frase.",
+      "Toda proparoxítona é acentuada. História, série e água levam acento pelo ditongo crescente final, mesmo terminando em a ou e.",
+      "Oxítona em a, e, o, em, ens e ditongo aberto: acentua. Paroxítona terminada em l, n, r, x, ps, ã, ão, i, um, us ou ditongo oral: acentua.",
+      "Hiato com i ou u sozinho na sílaba: acentua, como saúde e país. Antes de nh ou formando sílaba com l, m, n, r, z: não acentua, como rainha, juiz e ruim.",
+      "Depois de ditongo: feiura sem acento, por ser paroxítona; Piauí com acento, por ser oxítona terminada em i.",
+      "Eles têm e eles vêm com circunflexo; ele contém e eles contêm; pôr e pôde mantêm o acento; para, pelo e polo perderam.",
+      "Hífen com prefixo: vogais iguais ou h pedem hífen, como micro-ondas e anti-higiênico; vogais diferentes juntam, como autoescola; r e s dobram sem hífen, como antissocial.",
+      "Ex-, vice-, pré-, pós- e pró- tônicos levam hífen. Compostos como guarda-chuva levam; girassol e paraquedas se aglutinam; fim de semana, sem hífen.",
+      "Trema só em nome próprio estrangeiro e derivado: Müller, mülleriano. Linguiça, tranquilo e cinquenta, sem trema.",
+      "Mau é contrário de bom, mal é contrário de bem; há é tempo passado, a é futuro; os quatro porquês pelo uso na frase."
     ],
     questoes: [
       {
@@ -1454,6 +1659,96 @@ const PORTUGUES = [
         explicacao: "A) 'café' é oxítona. B) 'fácil' é paroxítona (terminada em l). C) Certa: LÂM-pa-da, forte na antepenúltima, proparoxítona, sempre acentuada. D) 'herói' é oxítona. E) 'país' é oxítona com hiato.",
         banca: "Estilo Vunesp: classificação quanto à sílaba tônica.",
       },
+      {
+              "id": "pt-ortografia-acentuacao-n1",
+              "nivel": 1,
+              "enunciado": "Assinale a alternativa em que todas as palavras estão acentuadas corretamente:",
+              "alternativas": [
+                      "historia, série, água, farmacia",
+                      "história, serie, água",
+                      "história, série, água",
+                      "historia, série, agua",
+                      "história, série, agua"
+              ],
+              "correta": 2,
+              "explicacao": "A) Errada: faltam os acentos de história e farmácia, palavras terminadas em ditongo crescente. B) Errada: série também termina em ditongo crescente e leva acento. C) Certa: história, série e água são acentuadas por terminarem em sequência vocálica pós-tônica do tipo -ia, -ie e -ua. D) Errada: história e água precisam de acento. E) Errada: água precisa de acento, embora história e série estejam certas.",
+              "banca": "Estilo FCC: paroxítonas terminadas em ditongo crescente."
+      },
+      {
+              "id": "pt-ortografia-acentuacao-n2",
+              "nivel": 2,
+              "enunciado": "Assinale a alternativa em que todas as palavras estão grafadas corretamente:",
+              "alternativas": [
+                      "raínha, juíz, ruím, saúde",
+                      "rainha, juiz, ruim, saúde",
+                      "rainha, juiz, ruim, saude",
+                      "rainha, juíz, ruim, feiúra",
+                      "raínha, juiz, ruim, Piauí"
+              ],
+              "correta": 1,
+              "explicacao": "A) Errada: rainha, juiz e ruim não levam acento no i do hiato, pelas exceções da regra. B) Certa: rainha vem antes de nh, juiz e ruim formam sílaba com a consoante seguinte, e saúde tem u tônico sozinho na sílaba. C) Errada: saúde precisa de acento no u do hiato. D) Errada: juiz não leva acento e feiura, paroxítona com i depois de ditongo, também não. E) Errada: rainha não leva acento, embora Piauí esteja certo por ser oxítona terminada em i depois de ditongo.",
+              "banca": "Estilo Vunesp: hiato com i e u e suas exceções."
+      },
+      {
+              "id": "pt-ortografia-acentuacao-n3",
+              "nivel": 2,
+              "enunciado": "Assinale a frase correta quanto ao acento diferencial e às formas de ter e conter:",
+              "alternativas": [
+                      "Eles tem direito ao recurso e o edital contêm todas as regras do certame.",
+                      "Ele têm direito ao recurso e os editais contém as regras.",
+                      "Ontem ele pode comparecer ao local, mas hoje pôde também.",
+                      "Eles têm direito ao recurso e o edital contém as regras.",
+                      "Ele vai por o documento na mesa para análise da comissão."
+              ],
+              "correta": 3,
+              "explicacao": "A) Errada: com sujeito no plural, o certo é têm, e edital, no singular, contém com acento agudo. B) Errada: ele pede tem, sem acento, e editais, no plural, pedem contêm com circunflexo. C) Errada: ontem pede pôde, do pretérito, e hoje pede pode, do presente. D) Certa: têm é a forma plural de ter e contém é a forma singular de conter. E) Errada: o verbo é pôr, com circunflexo, e não a preposição por.",
+              "banca": "Estilo FCC: têm, contém, pôde e pôr."
+      },
+      {
+              "id": "pt-ortografia-acentuacao-n4",
+              "nivel": 2,
+              "enunciado": "Assinale a alternativa em que todas as palavras estão grafadas corretamente quanto ao hífen:",
+              "alternativas": [
+                      "micro-ondas, antissocial, anti-higiênico, ex-presidente",
+                      "microondas, antissocial, anti-higiênico, ex-presidente",
+                      "micro-ondas, anti-social, anti-higiênico, ex-presidente",
+                      "micro-ondas, antissocial, antihigiênico, ex presidente",
+                      "micro-ondas, antissocial, anti-higiênico, expresidente, pré-escolar"
+              ],
+              "correta": 0,
+              "explicacao": "A) Certa: vogais iguais pedem hífen em micro-ondas, o s dobra sem hífen em antissocial, o h pede hífen em anti-higiênico e ex- sempre leva hífen. B) Errada: micro-ondas leva hífen porque o prefixo termina na mesma vogal que inicia o segundo elemento. C) Errada: depois de prefixo terminado em vogal, o s dobra e o hífen some, como em antissocial. D) Errada: anti-higiênico e ex-presidente levam hífen. E) Errada: ex-presidente leva hífen, embora pré-escolar esteja certo.",
+              "banca": "Estilo Quadrix: hífen com prefixos."
+      },
+      {
+              "id": "pt-ortografia-acentuacao-n5",
+              "nivel": 3,
+              "enunciado": "Assinale a alternativa em que todas as expressões estão grafadas corretamente quanto ao hífen:",
+              "alternativas": [
+                      "bem estar, mal-criado, além-mar, fim-de-semana, girassol",
+                      "bem-estar, malcriado, além mar, fim de semana, gira-sol",
+                      "bem-estar, malcriado, além-mar, fim de semana, girassol, recém casado",
+                      "bem-estar, mal-criado, além-mar, fim-de-semana, para-quedas",
+                      "bem-estar, malcriado, além-mar, fim de semana, girassol"
+              ],
+              "correta": 4,
+              "explicacao": "A) Errada: bem-estar leva hífen diante de vogal, malcriado se aglutina e fim de semana é locução sem hífen. B) Errada: além-mar leva hífen e girassol é composto consagrado aglutinado, sem hífen. C) Errada: recém-casado leva hífen, como os compostos com recém. D) Errada: malcriado e paraquedas são aglutinados e fim de semana não leva hífen. E) Certa: bem-estar e além-mar levam hífen, malcriado e girassol se aglutinam e fim de semana é locução sem hífen.",
+              "banca": "Estilo FCC: hífen em compostos e locuções."
+      },
+      {
+              "id": "pt-ortografia-acentuacao-n6",
+              "nivel": 3,
+              "enunciado": "Assinale a alternativa em que todas as palavras estão grafadas corretamente quanto ao trema:",
+              "alternativas": [
+                      "lingüiça, tranqüilo, cinquenta, mülleriano",
+                      "linguiça, tranquilo, cinqüenta, mulleriano",
+                      "linguiça, tranquilo, cinquenta, mülleriano",
+                      "linguiça, tranqüilo, cinquenta, Müller",
+                      "linguiça, tranquilo, cinquenta, mülleriano, freqüência"
+              ],
+              "correta": 2,
+              "explicacao": "A) Errada: linguiça e tranquilo perderam o trema, como toda palavra portuguesa ou aportuguesada. B) Errada: cinquenta não leva trema e mülleriano, derivado de nome próprio estrangeiro, conserva o sinal. C) Certa: o trema sumiu das palavras portuguesas e só se conserva em nomes próprios estrangeiros e derivados, como Müller e mülleriano. D) Errada: tranquilo não leva trema, embora Müller esteja certo. E) Errada: frequência também perdeu o trema.",
+              "banca": "Estilo Vunesp: trema abolido e sua única conservação."
+      }
     ],
   },
   {
@@ -9504,7 +9799,7 @@ const TEXTOS_DENSOS = [
 /* Comparação que confunde + erro clássico, por lição comum. */
 const PROFESSOR_EXTRA = {
   "pt-interpretacao": ["Ideia central × detalhe × inferência: central resume o texto inteiro; detalhe está escrito numa linha; inferência é conclusão que o texto autoriza sem você inventar dado novo. Se a alternativa precisa de informação de fora, não é inferência.", "Aluno lê a alternativa bem escrita e se convence. Professor manda o contrário: responda com suas palavras antes de olhar as alternativas, depois elimine. Quem procura a certa cai na bonita; quem elimina a errada acha a certa."],
-  "pt-ortografia-acentuacao": ["Oxítona × paroxítona × proparoxítona se decide pela sílaba forte, não pelo acento que já está (ou não) na palavra. A banca escreve a palavra errada justamente para você testar a regra, não a memória visual.", "Decorar lista de palavras em vez de aplicar o método: sílaba forte → terminação → hiato/ditongo. E atenção à grafia antiga (idéia, vôo): hoje é ideia, voo."],
+  "pt-ortografia-acentuacao": ["Oxítona, paroxítona e proparoxítona se decidem pela sílaba forte, não pelo acento que já está, ou não está, na palavra. História, série e água levam acento pelo ditongo crescente final, embora terminem em a ou e; rainha, juiz e ruim não levam, pelas exceções do hiato; feiura não leva e Piauí leva, porque uma é paroxítona e a outra é oxítona. No hífen, compare micro-ondas, com vogais iguais, e autoescola, com vogais diferentes; e antissocial, com s dobrado, e anti-higiênico, com h. A banca escreve a palavra errada justamente para você testar a regra, não a memória visual.", "Decorar lista de palavras em vez de aplicar o método: sílaba forte, terminação, hiato ou ditongo e, no hífen, o encontro das letras. Outros erros clássicos: tirar o acento de história e série pela regra resumida demais, manter a grafia antiga de idéia e vôo, escrever ele contêm no singular, anti-social com hífen, fim-de-semana com hífen e lingüiça com trema. Hoje é ideia, voo, ele contém, antissocial, fim de semana e linguiça."],
   "pt-crase": ["Crase é fusão de preposição 'a' com artigo 'a(s)': só existe se os dois 'a' existirem. Troque por 'para a' ou por masculino 'ao': se couber, tem crase. As exceções aparentes têm explicação: 'àquele' funde com o 'a' do pronome, e 'bife à milanesa' funde com o artigo da palavra escondida 'moda'. Casa, terra e distância mudam quando vêm especificadas; horário e dia da semana seguem o paralelismo dos dois lados.", "Achar que crase é 'acento de palavra feminina'. Antes de verbo, de pronome pessoal e de palavra masculina em geral não há crase — e a banca coloca 'à partir de' para pescar quem decora sem testar. Outros erros clássicos: 'à minhas salas' misturando singular com plural, 'a questão à que me refiro' com acento onde não vai, e 'de segunda à sexta' quebrando o paralelismo."],
   "pt-classes-pronomes": ["Pronome pessoal reto (eu, ele) é sujeito; oblíquo (me, o, lhe) é complemento. 'Entre eu e você' está errado porque depois de preposição usa-se 'mim'. Quem confunde função confunde a forma.", "Confundir 'se' pronome com 'se' conjunção e errar a função na frase. Pergunte sempre: essa palavra está no lugar de um nome ou está ligando orações?"],
   "pt-verbos": ["Tempo verbal marca quando; modo marca a atitude (certeza no indicativo, hipótese/desejo no subjuntivo, ordem no imperativo). 'Se eu vir' é futuro do subjuntivo de ver; 'se eu ver' é o erro que a banca adora.", "Conjugar pelo som ('se eu fazer', 'quando ele por') em vez de pela forma do verbo. Verbos irregulares (ver, vir, pôr, ter, haver) concentram quase todas as questões."],
