@@ -11163,7 +11163,7 @@ function questionHTML(lesson,q,index){
       const letter=q.alternativas.length===2?(i===0?'C':'E'):LETRAS[i];return '<button type="button" class="'+cls+'" data-answer="'+q.id+':'+i+'" '+(answered?"disabled":"")+' aria-label="Alternativa '+letter+'"><span class="letter">'+letter+'</span><span>'+esc(alt)+'</span></button>';
     }).join("")+'</div>'+
     (answered?'<div class="explanation" role="status"><p style="margin-top:0"><strong>'+(attempt.correct?"Você acertou.":"Não foi dessa vez.")+'</strong> Gabarito: '+(q.alternativas.length===2?q.alternativas[q.correta]:'letra '+LETRAS[q.correta])+'.</p><p>'+esc(q.explicacao)+'</p>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" data-listen-explanation="'+q.id+'">'+icon("volume")+' Ouvir explicação</button><button class="btn small" type="button" data-retry="'+q.id+'">Refazer questão</button><button class="btn small" type="button" data-tutor-question="'+q.id+'">Perguntar ao tutor sobre esta questão</button></div></div>':"")+
+      (!attempt.correct&&window.V2&&V2.motivoHTML?V2.motivoHTML(q.id):"")+'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" type="button" data-listen-explanation="'+q.id+'">'+icon("volume")+' Ouvir explicação</button><button class="btn small" type="button" data-retry="'+q.id+'">Refazer questão</button><button class="btn small" type="button" data-tutor-question="'+q.id+'">Perguntar ao tutor sobre esta questão</button></div></div>':"")+
     '</article>';
 }
 function bindQuestions(lesson){
@@ -11171,6 +11171,7 @@ function bindQuestions(lesson){
     const [qid,idx]=btn.dataset.answer.split(":");const q=lesson.questoes.find(x=>x.id===qid);const selected=Number(idx);
     progress.attempts[qid]={selected,correct:selected===q.correta,at:Date.now(),lessonId:lesson.id};
     progress.totalAnswers=(progress.totalAnswers||0)+1;
+    if(!progress.attempts[qid].correct&&window.V2&&V2.agendarRevisao)V2.agendarRevisao(lesson.id,1,true);
     if(lesson.questoes.every(x=>progress.attempts[x.id])&&!progress.completed[lesson.id]){
       progress.completed[lesson.id]={at:Date.now(),auto:true};
       toast("Você respondeu todos os exercícios. Lição marcada como concluída.");
@@ -13079,7 +13080,7 @@ function bindQuestoes(){
     const banco=questionById(qid);if(!banco)return;
     progress.attempts[qid]={selected:Number(idx),correct:Number(idx)===banco.questao.correta,at:Date.now()};
     progress.totalAnswers=(progress.totalAnswers||0)+1;
-    if(!progress.attempts[qid].correct)agendarRevisao(banco.licao.id,1);
+    if(!progress.attempts[qid].correct)agendarRevisao(banco.licao.id,1,true);
     saveProgress();renderQuestoes();
   }));
   $$2("[data-bq-retry]").forEach(b=>b.addEventListener("click",()=>{delete progress.attempts[b.dataset.bqRetry];saveProgress();renderQuestoes();}));
@@ -13090,18 +13091,24 @@ function bindQuestoes(){
   bindMotivos(document);
 }
 function bindMotivos(raiz){
-  $$2("[data-motivo]",raiz).forEach(b=>b.addEventListener("click",()=>{
-    progress.motivosErro[b.dataset.motivo]=b.dataset.motivoValor;saveProgress();
-    toast("Motivo registrado. A revisão vai considerar isso.");render();
-  }));
+  $$2("[data-motivo]",raiz).forEach(b=>{
+    if(b.dataset.motivoLigado)return;
+    b.dataset.motivoLigado="1";
+    b.addEventListener("click",()=>{
+      progress.motivosErro[b.dataset.motivo]=b.dataset.motivoValor;saveProgress();
+      toast("Motivo registrado. A revisão vai considerar isso.");
+      const campo=b.closest?b.closest(".v2-campo"):null;
+      if(campo){const p=document.createElement("p");p.className="small muted";p.textContent="Motivo registrado: "+b.dataset.motivoValor+". Isso entra no seu plano de revisão.";campo.replaceWith(p);}
+    });
+  });
 }
 
 /* ---------- revisão espaçada + flashcards ---------- */
-function agendarRevisao(licaoId,dias){
+function agendarRevisao(licaoId,dias,voltarZero){
   const atual=progress.revisoes[licaoId]||{etapa:0};
-  const etapa=Math.min(INTERVALOS.length-1,Math.max(0,atual.etapa||0));
+  const etapa=voltarZero?0:Math.min(INTERVALOS.length-1,Math.max(0,atual.etapa||0));
   const espera=dias||INTERVALOS[etapa];
-  progress.revisoes[licaoId]={etapa,due:Date.now()+espera*86400000,ultima:Date.now()};
+  progress.revisoes[licaoId]={etapa,due:Date.now()+espera*86400000,ultima:Date.now(),ultimoAvancoDia:atual.ultimoAvancoDia};
 }
 function revisoesDevidas(){
   const agora=Date.now();
@@ -13326,7 +13333,7 @@ if("serviceWorker" in navigator&&navigator.serviceWorker.controller){
   });
 }
 
-window.V2={rotas:{config:renderConfig,questoes:renderQuestoes,flashcards:renderFlashcards,redacao:renderRedacao,edital:renderEdital,anotacoes:renderAnotacoes,
+window.V2={agendarRevisao:agendarRevisao,motivoHTML:motivoHTML,rotas:{config:renderConfig,questoes:renderQuestoes,flashcards:renderFlashcards,redacao:renderRedacao,edital:renderEdital,anotacoes:renderAnotacoes,
   disciplinas:()=>go("#/concursos"),favoritos:renderAnotacoes,tutor:()=>go("#/desempenho"),ranking:()=>go("#/desempenho")}};
 })();
 </script>
