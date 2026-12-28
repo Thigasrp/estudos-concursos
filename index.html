@@ -9348,11 +9348,19 @@ const DESAFIO = {
         {titulo:"Erros clássicos de aluno (não seja esse aluno)",paragrafos:[extra[1]]},
       ];
     }
-    licao.minutos=(licao.minutos||25)+10;
     const desafios=DESAFIO[licao.id];
     if(desafios){
       licao.questoes=[...licao.questoes,...desafios.map((q,i)=>({id:licao.id+"-desafio"+(i+1),enunciado:q[0],alternativas:q[1],correta:q[2],explicacao:q[3],banca:q[4]}))];
     }
+    /* Tempo honesto: leitura a 150 palavras por minuto + 2,5 min por questão,
+       arredondado para múltiplos de 5, com mínimo de 5 minutos. */
+    const textos=[licao.titulo,licao.resumo,licao.intro,licao.macete,licao.pegadinha]
+      .concat((licao.fechamento||[]))
+      .concat(licao.secoes.flatMap(sec=>[sec.titulo].concat(sec.paragrafos||[]).concat(sec.lista||[]).concat(sec.simples?[sec.simples]:[]).concat(sec.contraexemplo?[sec.contraexemplo]:[])))
+      .concat(licao.exemplo?[licao.exemplo.titulo].concat(licao.exemplo.passos||[]).concat([licao.exemplo.resposta||""]):[])
+      .concat((licao.exemplos||[]).flatMap(ex=>[ex.titulo].concat(ex.passos||[]).concat([ex.resposta||"",ex.porque||""])));
+    const palavras=textos.join(" ").split(/\s+/).filter(Boolean).length;
+    licao.minutos=Math.max(5,Math.round((palavras/150+2.5*licao.questoes.length)/5)*5);
   });
 })();
 
