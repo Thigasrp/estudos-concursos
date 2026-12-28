@@ -15,3 +15,9 @@ Raio 6–8px, botões 36–44px, ícones de linha 16–20px, espaçamento em mú
 
 ## Estrutura
 Sidebar de 232px recolhível para 64px com grupos Estudos, Acompanhamento e Sistema, perfil na parte inferior e contador de pedidos pendentes em Administração. Cabeçalho de 60px com página atual, busca global, sincronização, tema e menu do usuário. Visão geral funcional: continuar estudando, resumo, plano de hoje, meus concursos e revisões pendentes, sempre com dados reais. Lição com leitura de até 780px, fonte ajustável, modo foco e áudio organizado. Mobile com navegação inferior e áreas seguras. PWA instalável.
+
+## Lição (dez/2026)
+- Blocos com função própria: linguagem simples (azul claro), contraexemplo e pegadinha (âmbar claro), macete (verde claro), checagem rápida (borda tracejada, resposta escondida), exemplo (passos numerados e resposta em faixa).
+- Correção em lista, uma linha por alternativa, com a certa destacada.
+- Cartão-resposta: elemento de identidade do site. Uma linha por questão, bolhas de A a E (ou C/E), verde para acerto, vermelho para erro e contorno verde no gabarito. Cada linha leva à questão. Na lateral em telas largas; recolhível acima dos exercícios no celular.
+- Tabela no celular: cada célula recebe `data-rotulo` com o nome da coluna.
