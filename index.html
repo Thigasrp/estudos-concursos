@@ -8057,7 +8057,7 @@ function mk(o){
   return {
     id:o.id, materia:"especificos", concursos:o.concursos, titulo:o.titulo, resumo:o.resumo,
     minutos:o.minutos||25, edital:o.edital, intro:o.intro,
-    secoes:o.secoes.map(s=>({titulo:s[0],paragrafos:[s[1]],lista:s[2]||undefined})),
+    secoes:o.secoes.map(s=>({titulo:s[0],paragrafos:Array.isArray(s[1])?s[1]:[s[1]],lista:s[2]||undefined})),
     exemplo:{titulo:o.exemploTitulo||"Exemplo resolvido no estilo da banca",passos:o.exemplo,resposta:o.resposta},
     macete:o.macete, pegadinha:o.pegadinha, fechamento:o.fechamento,
     questoes:o.questoes.map((q,i)=>({id:o.id+"-q"+(i+1),enunciado:q[0],alternativas:q[1],correta:q[2],explicacao:q[3],banca:q[4]})),
