@@ -8057,10 +8057,11 @@ function mk(o){
   return {
     id:o.id, materia:"especificos", concursos:o.concursos, titulo:o.titulo, resumo:o.resumo,
     minutos:o.minutos||25, edital:o.edital, intro:o.intro,
-    secoes:o.secoes.map(s=>({titulo:s[0],paragrafos:Array.isArray(s[1])?s[1]:[s[1]],lista:s[2]||undefined})),
-    exemplo:{titulo:o.exemploTitulo||"Exemplo resolvido no estilo da banca",passos:o.exemplo,resposta:o.resposta},
+    secoes:o.secoes.map(s=>Array.isArray(s)?Object.assign({titulo:s[0],paragrafos:Array.isArray(s[1])?s[1]:[s[1]],lista:s[2]||undefined},s[3]||{}):s),
+    exemplo:o.exemplo||(o.exemplos&&o.exemplos[0])||{titulo:o.exemploTitulo||"Exemplo resolvido no estilo da banca",passos:o.exemplo,resposta:o.resposta},
+    exemplos:o.exemplos, fontes:o.fontes,
     macete:o.macete, pegadinha:o.pegadinha, fechamento:o.fechamento,
-    questoes:o.questoes.map((q,i)=>({id:o.id+"-q"+(i+1),enunciado:q[0],alternativas:q[1],correta:q[2],explicacao:q[3],banca:q[4]})),
+    questoes:o.questoes.map((q,i)=>Array.isArray(q)?{id:o.id+"-q"+(i+1),enunciado:q[0],alternativas:q[1],correta:q[2],explicacao:q[3],banca:q[4]}:q),
   };
 }
 const NOVAS_LICOES = [
@@ -10583,17 +10584,39 @@ function renderSpeechbar(){
   }));
 }
 
+function exemplosDaLicao(lesson){
+  if(lesson.exemplos&&lesson.exemplos.length)return lesson.exemplos;
+  return lesson.exemplo?[lesson.exemplo]:[];
+}
+function nivelQuestaoLabel(q){
+  return q&&q.nivel?({1:"Nível 1 · Aquecimento",2:"Nível 2 · Prova",3:"Nível 3 · Desafio"}[q.nivel]||""):"";
+}
+function textoQuestaoHTML(q){
+  if(!q||!q.texto)return "";
+  return '<div class="callout" style="margin:0 0 14px"><p class="eyebrow">Texto para ler antes de responder</p><p style="white-space:pre-line;margin-bottom:0">'+esc(q.texto)+'</p></div>';
+}
 function lessonSpeechChunks(lesson){
   const chunks=[{label:"Introdução",targetId:"speech-intro",text:lesson.titulo+". "+lesson.intro}];
-  lesson.secoes.forEach((s,i)=>chunks.push({label:s.titulo,targetId:"speech-sec-"+i,text:s.titulo+". "+s.paragrafos.join(" ")+(s.lista?" Pontos principais: "+s.lista.join(". "):"")}));
-  chunks.push({label:"Exemplo resolvido",targetId:"speech-exemplo",text:"Exemplo resolvido. "+lesson.exemplo.titulo+". "+lesson.exemplo.passos.join(" ")+" Resposta: "+lesson.exemplo.resposta});
+  lesson.secoes.forEach((s,i)=>{
+    let texto=s.titulo+". "+(s.paragrafos||[]).join(" ");
+    if(s.simples)texto+=" Em linguagem simples: "+s.simples;
+    if(s.contraexemplo)texto+=" Contraexemplo: "+s.contraexemplo;
+    if(s.tabela)texto+=" Tabela: "+s.tabela.colunas.join(", ")+". "+s.tabela.linhas.map(l=>l.join(", ")).join(". ")+".";
+    if(s.lista)texto+=" Pontos principais: "+s.lista.join(". ");
+    if(s.checagem)texto+=" Checagem rápida. "+s.checagem.pergunta+" Resposta: "+s.checagem.resposta;
+    chunks.push({label:s.titulo,targetId:"speech-sec-"+i,text:texto});
+  });
+  exemplosDaLicao(lesson).forEach((ex,i)=>{
+    chunks.push({label:ex.titulo||"Exemplo resolvido",targetId:i===0?"speech-exemplo":"speech-exemplo-"+(i+1),
+      text:"Exemplo resolvido. "+(ex.titulo||"")+". "+(ex.passos||[]).join(" ")+" Resposta: "+(ex.resposta||"")+(ex.porque?" Por que esse caminho funciona: "+ex.porque:"")});
+  });
   chunks.push({label:"Macete",targetId:"speech-macete",text:"Macete. "+lesson.macete});
   chunks.push({label:"Pegadinha da banca",targetId:"speech-pegadinha",text:"Pegadinha da banca. "+lesson.pegadinha});
   chunks.push({label:"Fechamento",targetId:"speech-fechamento",text:"Para fechar a lição. "+lesson.fechamento.join(" ")});
   return chunks;
 }
 function questionSpeech(q,number){
-  return [{label:"Questão "+number,text:"Questão "+number+". "+q.enunciado+" Alternativas: "+q.alternativas.map((a,i)=>"Letra "+LETRAS[i]+". "+a).join(" ")}];
+  return [{label:"Questão "+number,text:"Questão "+number+". "+(q.texto?"Texto: "+q.texto+" ":"")+q.enunciado+" Alternativas: "+q.alternativas.map((a,i)=>"Letra "+LETRAS[i]+". "+a).join(" ")}];
 }
 
 /* ---------- navegação e estrutura ---------- */
@@ -11098,6 +11121,27 @@ function renderConcurso(id){
 }
 
 /* ---------- lição e exercícios ---------- */
+function secaoLicaoHTML(sec,i){
+  let html='<section id="speech-sec-'+i+'"><h2 style="font-size:1.45rem;margin-top:28px">'+esc(sec.titulo)+'</h2>';
+  html+=(sec.paragrafos||[]).map(par=>'<p>'+esc(par)+'</p>').join("");
+  if(sec.simples)html+='<div class="callout"><h3>Em linguagem simples</h3><p style="margin-bottom:0">'+esc(sec.simples)+'</p></div>';
+  if(sec.contraexemplo)html+='<div class="callout pegadinha"><h3>Contraexemplo: quando não vale</h3><p style="margin-bottom:0">'+esc(sec.contraexemplo)+'</p></div>';
+  if(sec.tabela&&sec.tabela.colunas&&sec.tabela.linhas){
+    html+='<div style="overflow-x:auto;margin:16px 0"><table><thead><tr>'+sec.tabela.colunas.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'
+      +sec.tabela.linhas.map(l=>'<tr>'+l.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+  }
+  if(sec.lista)html+='<ul>'+sec.lista.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul>';
+  if(sec.checagem)html+='<details class="callout" style="margin:16px 0"><summary style="cursor:pointer;font-weight:700">Checagem rápida: '+esc(sec.checagem.pergunta)+'</summary><p style="margin-bottom:0">'+esc(sec.checagem.resposta)+'</p></details>';
+  return html+'</section>';
+}
+function fontesLicaoHTML(lesson){
+  const fontes=(lesson.fontes||[]).filter(f=>f&&f.titulo&&/^https:\/\//.test(f.url||""));
+  if(!fontes.length)return "";
+  return '<section class="card" style="margin-top:20px"><h3>Fontes consultadas</h3><ul>'
+    +fontes.map(f=>'<li><a href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">'+esc(f.titulo)+'</a>'
+      +(f.conferidoEm?' <span class="small muted">(conferido em '+esc(f.conferidoEm)+')</span>':"")+'</li>').join("")
+    +'</ul></section>';
+}
 function renderLesson(id){
   const lesson=lessonById(id)||LICOES[0];
   progress.lastLesson=lesson.id;
@@ -11116,11 +11160,12 @@ function renderLesson(id){
        '<p>'+lesson.concursos.map(cid=>'<span class="pill">'+esc(concursoById(cid).nome)+'</span>').join(" ")+' '+(done?'<span class="pill good">'+icon("check")+' Concluída</span>':"")+'</p>'+'<div class="listen-row"><button class="listen-btn" type="button" data-listen-lesson><span class="play-dot" aria-hidden="true">'+icon("play")+'</span>Ouvir a lição</button><button class="btn voice-btn" type="button" data-voice-settings aria-label="Escolher a melhor voz, a velocidade e o tom da leitura">'+icon("sliders")+' Voz</button><button class="btn" type="button" data-font-dec aria-label="Diminuir fonte">A−</button><button class="btn" type="button" data-font-inc aria-label="Aumentar fonte">A+</button><button class="btn" type="button" data-focus aria-pressed="false">Modo foco</button><span class="listen-hint">Voz em uso: <span class="voice-current" data-voice-current>'+esc(currentVoiceLabel())+'</span> · cerca de '+lesson.minutos+' min · controles na barrinha inferior</span></div>'+
       '<section id="speech-intro"><h2 style="font-size:1.35rem">Para começar</h2><p>'+esc(lesson.intro)+'</p><p class="small muted"><strong>Referência do edital:</strong> '+esc(lesson.edital)+'</p></section>'+
       (lesson.professorAbertura?'<section class="callout professor"><h3>Aula do professor: como esta matéria cai</h3><p>'+esc(lesson.professorAbertura)+'</p></section>':"")+
-      lesson.secoes.map((s,i)=>'<section id="speech-sec-'+i+'"><h2 style="font-size:1.45rem;margin-top:28px">'+esc(s.titulo)+'</h2>'+s.paragrafos.map(p=>'<p>'+esc(p)+'</p>').join("")+(s.lista?'<ul>'+s.lista.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul>':"")+'</section>').join("")+
-      '<section id="speech-exemplo" class="callout example"><h3>'+esc(lesson.exemplo.titulo)+'</h3><ol>'+lesson.exemplo.passos.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ol><p><strong>Resposta:</strong> '+esc(lesson.exemplo.resposta)+'</p></section>'+
+      lesson.secoes.map((s,i)=>secaoLicaoHTML(s,i)).join("")+
+      exemplosDaLicao(lesson).map((ex,i)=>'<section id="'+(i===0?"speech-exemplo":"speech-exemplo-"+(i+1))+'" class="callout example"><h3>'+esc(ex.titulo||"Exemplo resolvido")+'</h3><ol>'+(ex.passos||[]).map(p=>'<li>'+esc(p)+'</li>').join("")+'</ol><p><strong>Resposta:</strong> '+esc(ex.resposta||"")+'</p>'+(ex.porque?'<p style="margin-bottom:0"><strong>Por que esse caminho funciona:</strong> '+esc(ex.porque)+'</p>':"")+'</section>').join("")+
       '<section id="speech-macete" class="callout macete"><h3>Macete para guardar</h3><p>'+esc(lesson.macete)+'</p></section>'+
       '<section id="speech-pegadinha" class="callout pegadinha"><h3>Pegadinha da banca</h3><p>'+esc(lesson.pegadinha)+'</p></section>'+
       '<section id="speech-fechamento"><h2 style="font-size:1.45rem;margin-top:28px">Resumo final e revisão rápida</h2><p class="muted">Leia este resumo em voz alta e tente explicar cada item sem olhar. O que você não conseguir explicar é o que precisa reler.</p><ul>'+lesson.fechamento.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul></section>'+
+      fontesLicaoHTML(lesson)+
       tutorReforcoHTML("licao",perfilAluno(progress.lastConcurso),{lesson})+
       tutorHTML("licao","Perguntar ao tutor","Tire dúvida desta lição na hora, com o conteúdo dela enviado junto. O tutor explica como professor, mas confira sempre a lição e a fonte oficial.")+
       '<div class="section-head"><div><h2>Exercícios</h2><p>Responda uma por uma, incluindo as questões-desafio no nível da banca. A correção aparece na hora, com explicação das alternativas.</p></div><span class="pill" id="lessonScore">'+correct+'/'+answered+' acertos</span></div>'+
@@ -11164,7 +11209,7 @@ function textoBaseHTML(lesson){
 function questionHTML(lesson,q,index){
   const attempt=progress.attempts[q.id];
   const answered=!!attempt;
-  return '<article class="question" id="question-'+q.id+'">'+textoBaseHTML(lesson)+'<div class="q-head"><div><p class="eyebrow">Questão '+(index+1)+' de '+lesson.questoes.length+'</p><h3 style="white-space:pre-line">'+esc(q.enunciado)+'</h3><p class="small muted">'+esc(q.banca)+'</p></div>'+
+  return '<article class="question" id="question-'+q.id+'">'+textoBaseHTML(lesson)+textoQuestaoHTML(q)+'<div class="q-head"><div><p class="eyebrow">Questão '+(index+1)+' de '+lesson.questoes.length+(nivelQuestaoLabel(q)?' · '+esc(nivelQuestaoLabel(q)):"")+'</p><h3 style="white-space:pre-line">'+esc(q.enunciado)+'</h3><p class="small muted">'+esc(q.banca)+'</p></div>'+
     '<button class="btn small ghost listen-mini" type="button" data-listen-question="'+q.id+'" aria-label="Ouvir questão '+(index+1)+' e alternativas">'+icon("volume")+' Ouvir</button></div>'+
     '<div class="alternatives" role="group" aria-label="Alternativas da questão '+(index+1)+'">'+q.alternativas.map((alt,i)=>{
       let cls="alt";
@@ -11320,7 +11365,7 @@ function renderReview(){
   const errors=Object.entries(progress.attempts||{}).filter(([,a])=>!a.correct).map(([qid,a])=>({qid,a,banco:questionById(qid)})).filter(x=>x.banco).sort((x,y)=>y.a.at-x.a.at);
   pageShell("revisao",'<p class="eyebrow">Revisão de erros</p><h1>Revisão de erros</h1><p class="lead">Refaça as questões erradas depois de reler ou ouvir a explicação. Quando acertar na nova tentativa, ela sai desta lista.</p>'+
     (errors.length?'<section class="grid" style="margin-top:20px">'+errors.map(({qid,a,banco})=>'<article class="card"><p class="small" style="font-weight:900;color:'+materiaColor(banco.licao.materia)+'">'+esc(MATERIAS[banco.licao.materia].nome)+' · '+esc(banco.licao.titulo)+'</p>'+
-      '<h3 style="white-space:pre-line">'+esc(banco.questao.enunciado)+'</h3><p><span class="pill bad">Você marcou '+esc(banco.questao.alternativas[a.selected])+'</span> <span class="pill good">Gabarito '+esc(banco.questao.alternativas[banco.questao.correta])+'</span></p>'+
+      textoQuestaoHTML(banco.questao)+(nivelQuestaoLabel(banco.questao)?'<p class="eyebrow">'+esc(nivelQuestaoLabel(banco.questao))+'</p>':"")+'<h3 style="white-space:pre-line">'+esc(banco.questao.enunciado)+'</h3><p><span class="pill bad">Você marcou '+esc(banco.questao.alternativas[a.selected])+'</span> <span class="pill good">Gabarito '+esc(banco.questao.alternativas[banco.questao.correta])+'</span></p>'+
       '<p class="muted">'+esc(banco.questao.explicacao)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-review-lesson="'+banco.licao.id+'" data-review-question="'+qid+'">Refazer na lição</button>'+
       '<button class="btn" type="button" data-review-listen="'+qid+'">'+icon("volume")+' Ouvir explicação</button></div></article>').join("")+'</section>'
     :'<section class="card" style="margin-top:20px"><h2>Nenhum erro pendente</h2><p class="muted">Você ainda não errou exercícios ou já refez todos acertando. Continue avançando nas lições e faça um simulado para encontrar novos pontos de revisão.</p><button class="btn primary" type="button" data-go-concursos>Continuar estudando</button></section>'));
@@ -11330,7 +11375,7 @@ function renderReview(){
   }));
   $$("[data-review-listen]").forEach(b=>b.addEventListener("click",()=>{
     const banco=questionById(b.dataset.reviewListen);
-    speakChunks([{label:"Explicação do erro",text:"Questão. "+banco.questao.enunciado+" Gabarito: "+banco.questao.alternativas[banco.questao.correta]+". "+banco.questao.explicacao}],0);
+    speakChunks([{label:"Explicação do erro",text:"Questão. "+(banco.questao.texto?"Texto: "+banco.questao.texto+" ":"")+banco.questao.enunciado+" Gabarito: "+banco.questao.alternativas[banco.questao.correta]+". "+banco.questao.explicacao}],0);
   }));
   const goC=$("[data-go-concursos]");if(goC)goC.addEventListener("click",()=>go("#/concursos"));
 }
@@ -12051,11 +12096,21 @@ function lessonTutorContext(lesson){
     ctx+="Macete: "+lesson.macete+"\nPegadinha: "+lesson.pegadinha+"\n";
     if(tutorQuestionFocus){
       const q=lesson.questoes.find(x=>x.id===tutorQuestionFocus);
-      if(q)ctx+="O aluno está olhando esta questão: "+q.enunciado+" Alternativas: "+q.alternativas.map((a,i)=>LETRAS[i]+") "+a).join(" ")+
+      if(q)ctx+="O aluno está olhando esta questão: "+(q.texto?"Texto: "+q.texto+" ":"")+(nivelQuestaoLabel(q)?"("+nivelQuestaoLabel(q)+") ":"")+q.enunciado+" Alternativas: "+q.alternativas.map((a,i)=>LETRAS[i]+") "+a).join(" ")+
         (progress.attempts[q.id]?" Gabarito: letra "+LETRAS[q.correta]+". Explicação da lição: "+q.explicacao:" O aluno ainda não respondeu: dê dica e conduza o raciocínio, sem entregar a letra do gabarito.")+"\n";
     }
     ctx+="Conteúdo da lição:\n";
-    lesson.secoes.forEach(s=>{ctx+=s.titulo+": "+s.paragrafos.join(" ")+"\n";});
+    lesson.secoes.forEach(s=>{
+      ctx+=s.titulo+": "+(s.paragrafos||[]).join(" ");
+      if(s.simples)ctx+=" Em linguagem simples: "+s.simples;
+      if(s.contraexemplo)ctx+=" Contraexemplo: "+s.contraexemplo;
+      if(s.tabela)ctx+=" Tabela: "+s.tabela.colunas.join(", ")+" | "+s.tabela.linhas.map(l=>l.join(", ")).join(" | ");
+      if(s.lista)ctx+=" Pontos: "+s.lista.join("; ");
+      if(s.checagem)ctx+=" Checagem: "+s.checagem.pergunta+" Resposta: "+s.checagem.resposta;
+      ctx+="\n";
+    });
+    exemplosDaLicao(lesson).forEach(ex=>{ctx+="Exemplo: "+(ex.titulo||"")+" "+(ex.passos||[]).join(" ")+" Resposta: "+(ex.resposta||"")+(ex.porque?" Por que funciona: "+ex.porque:"")+"\n";});
+    if(lesson.fontes&&lesson.fontes.length)ctx+="Fontes da lição: "+lesson.fontes.map(f=>f.titulo+" ("+f.url+")").join("; ")+"\n";
     return ctx;
   };
 }
@@ -12611,7 +12666,7 @@ function renderSimuladoProva(){
     '<div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><p class="eyebrow">'+esc(cfg.titulo)+'</p><h1 style="font-size:2rem;margin:0">Questão '+(simulado.current+1)+' de '+simulado.items.length+'</h1><p class="muted" style="margin:4px 0">'+esc(item.bloco)+' · '+esc(item.banco.licao.titulo)+'</p></div>'+
     '<div class="card" style="padding:12px 18px;text-align:center"><div class="timer" id="simTimer">'+formatTime(simulado.remaining)+'</div><span class="small muted">'+answered+' respondidas</span></div></div>'+
     '<div class="progress" style="margin:16px 0"><span style="width:'+pct(answered,simulado.items.length)+'%"></span></div>'+
-     '<article class="question">'+textoBaseHTML(item.banco.licao)+'<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h2 style="font-size:1.35rem;white-space:pre-line;margin-top:0">'+esc(item.enunciado)+'</h2><button class="btn small" id="listenSimQuestion" type="button">'+icon("volume")+' Ouvir</button></div>'+
+     '<article class="question">'+textoBaseHTML(item.banco.licao)+textoQuestaoHTML(item.banco.questao)+(nivelQuestaoLabel(item.banco.questao)?'<p class="eyebrow">'+esc(nivelQuestaoLabel(item.banco.questao))+'</p>':"")+'<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h2 style="font-size:1.35rem;white-space:pre-line;margin-top:0">'+esc(item.enunciado)+'</h2><button class="btn small" id="listenSimQuestion" type="button">'+icon("volume")+' Ouvir</button></div>'+
     '<div class="alternatives">'+item.alternativas.map((alt,i)=>'<button type="button" class="alt '+(simulado.answers[simulado.current]===i?"correct":"")+'" data-sim-answer="'+i+'" aria-pressed="'+(simulado.answers[simulado.current]===i)+'"><span class="letter">'+(item.alternativas.length===2?(i===0?"C":"E"):LETRAS[i])+'</span><span>'+esc(alt)+'</span></button>').join("")+'</div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="simPrev" type="button" '+(simulado.current===0?"disabled":"")+'>← Anterior</button>'+
     '<button class="btn" id="simBlank" type="button">Deixar em branco</button>'+
@@ -12624,10 +12679,10 @@ function renderSimuladoProva(){
   const prev=$("#simPrev");if(prev)prev.addEventListener("click",()=>{simulado.current--;renderSimuladoProva();});
   const next=$("#simNext");if(next)next.addEventListener("click",()=>{simulado.current++;renderSimuladoProva();});
   $("#simBlank").addEventListener("click",()=>{simulado.answers[simulado.current]=null;renderSimuladoProva();});
-  $("#listenSimQuestion").addEventListener("click",()=>speakChunks(questionSpeech({enunciado:item.enunciado,alternativas:item.alternativas},simulado.current+1),0));
+  $("#listenSimQuestion").addEventListener("click",()=>speakChunks(questionSpeech({enunciado:item.enunciado,alternativas:item.alternativas,texto:item.banco.questao.texto},simulado.current+1),0));
   bindTutor("simulado",()=>{
     const it=simulado.items[simulado.current];
-    return "Simulado em andamento ("+concursoById(simulado.concurso).nome+"), questão "+(simulado.current+1)+" de "+simulado.items.length+", tema: "+it.banco.licao.titulo+". Enunciado: "+it.enunciado+" Alternativas: "+it.alternativas.map((a,i)=>LETRAS[i]+") "+a).join(" ")+" REGRA: o aluno está em prova cronometrada. Dê apenas dica, conceito e caminho de eliminação. NÃO diga a letra correta nem confirme se uma alternativa está certa.";
+    return "Simulado em andamento ("+concursoById(simulado.concurso).nome+"), questão "+(simulado.current+1)+" de "+simulado.items.length+", tema: "+it.banco.licao.titulo+". "+(it.banco.questao.texto?"Texto: "+it.banco.questao.texto+" ":"")+"Enunciado: "+it.enunciado+" Alternativas: "+it.alternativas.map((a,i)=>LETRAS[i]+") "+a).join(" ")+" REGRA: o aluno está em prova cronometrada. Dê apenas dica, conceito e caminho de eliminação. NÃO diga a letra correta nem confirme se uma alternativa está certa.";
   });
   const finish=$("#simFinish");if(finish)finish.addEventListener("click",()=>{
     const blank=simulado.answers.filter(a=>a===null).length;
@@ -12669,7 +12724,7 @@ function renderSimuladoResult(){
       const resp=simulado.answers[i],ok=resp===item.correta,blank=resp===null;
       const label=idx=>item.alternativas.length===2?(idx===0?"Certo":"Errado"):"letra "+LETRAS[idx];
       return '<article class="card"><p class="small" style="font-weight:900;color:'+materiaColor(item.banco.licao.materia)+'">Questão '+(i+1)+' · '+esc(item.bloco)+' · '+esc(item.banco.licao.titulo)+'</p>'+
-      '<h3 style="white-space:pre-line">'+esc(item.enunciado)+'</h3><p>'+(blank?'<span class="pill warn">Em branco</span>':ok?'<span class="pill good">Você acertou</span>':'<span class="pill bad">Você marcou '+esc(label(resp))+'</span>')+' <span class="pill good">Gabarito: '+esc(label(item.correta))+'</span></p>'+
+      textoQuestaoHTML(item.banco.questao)+'<h3 style="white-space:pre-line">'+esc(item.enunciado)+'</h3><p>'+(blank?'<span class="pill warn">Em branco</span>':ok?'<span class="pill good">Você acertou</span>':'<span class="pill bad">Você marcou '+esc(label(resp))+'</span>')+' <span class="pill good">Gabarito: '+esc(label(item.correta))+'</span></p>'+
       '<p class="muted">'+esc(item.explicacao||item.banco.questao.explicacao)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" data-sim-listen-exp="'+i+'">'+icon("volume")+' Ouvir explicação</button><button class="btn small" type="button" data-open-lesson="'+item.banco.licao.id+'">Abrir lição</button></div></article>';
     }).join("")+'</section>');
   bindConcursoButtons();
@@ -13070,7 +13125,7 @@ function renderQuestoes(){
 }
 function questaoHTML(licao,q,i){
   const a=progress.attempts[q.id];const fav=!!progress.favoritos[q.id];
-  return '<article class="question" id="bq-'+q.id+'"><div class="q-head"><div><p class="eyebrow">'+esc2(MATERIAS[licao.materia].nome)+' · '+esc2(licao.titulo)+'</p>'+
+  return '<article class="question" id="bq-'+q.id+'">'+textoQuestaoHTML(q)+'<div class="q-head"><div><p class="eyebrow">'+esc2(MATERIAS[licao.materia].nome)+' · '+esc2(licao.titulo)+(nivelQuestaoLabel(q)?' · '+esc2(nivelQuestaoLabel(q)):"")+'</p>'+
   '<h3 style="white-space:pre-line">'+esc2(q.enunciado)+'</h3><p class="small muted">'+esc2(q.banca)+' · questão autoral</p></div>'+
   '<button class="btn small '+(fav?"primary":"")+'" type="button" data-fav-q="'+q.id+'" aria-pressed="'+fav+'">'+(fav?"Favorita":"Favoritar")+'</button></div>'+
   '<div class="alternatives">'+q.alternativas.map((alt,idx)=>{
