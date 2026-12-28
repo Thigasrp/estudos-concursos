@@ -11138,7 +11138,7 @@ function renderLesson(id){
   bindTutor("licao",lessonTutorContext(lesson));
   bindTutorReforco("licao",()=>({perfil:perfilAluno(progress.lastConcurso),lesson}));
   $("#toggleComplete").addEventListener("click",()=>{
-    if(progress.completed[lesson.id])delete progress.completed[lesson.id];else progress.completed[lesson.id]={at:Date.now()};
+    if(progress.completed[lesson.id])delete progress.completed[lesson.id];else{progress.completed[lesson.id]={at:Date.now()};if(!progress.revisoes[lesson.id]&&window.V2&&V2.agendarRevisao)V2.agendarRevisao(lesson.id,1);}
     saveProgress();toast(progress.completed[lesson.id]?"Lição marcada como concluída.":"Conclusão desmarcada.");renderLesson(lesson.id);
   });
   if(location.hash.includes("?q=")){
@@ -11173,8 +11173,14 @@ function bindQuestions(lesson){
     progress.totalAnswers=(progress.totalAnswers||0)+1;
     if(!progress.attempts[qid].correct&&window.V2&&V2.agendarRevisao)V2.agendarRevisao(lesson.id,1,true);
     if(lesson.questoes.every(x=>progress.attempts[x.id])&&!progress.completed[lesson.id]){
-      progress.completed[lesson.id]={at:Date.now(),auto:true};
-      toast("Você respondeu todos os exercícios. Lição marcada como concluída.");
+      const acertos=lesson.questoes.filter(x=>progress.attempts[x.id]&&progress.attempts[x.id].correct).length;
+      if(acertos>=Math.ceil(lesson.questoes.length*0.7)){
+        progress.completed[lesson.id]={at:Date.now(),auto:true};
+        if(!progress.revisoes[lesson.id]&&window.V2&&V2.agendarRevisao)V2.agendarRevisao(lesson.id,1);
+        toast("Você acertou "+acertos+" de "+lesson.questoes.length+". Lição marcada como concluída.");
+      }else{
+        toast("Você acertou "+acertos+" de "+lesson.questoes.length+". Refaça as que errou para concluir.");
+      }
     }
     saveProgress();renderLesson(lesson.id);
     setTimeout(()=>{const el=document.getElementById("question-"+qid);if(el)el.scrollIntoView({block:"center"});},30);
