@@ -1123,7 +1123,7 @@ h1,h2,h3,.lesson-body h1,.lesson-body h2,.auth-intro h1{font-family:"Inter","IBM
 .sumario li,.lesson-body .sumario li{margin:0;font-size:14px;line-height:1.4}
 .sumario a{display:block;padding:7px 0;color:var(--ink);font-weight:400;text-decoration:none}
 .sumario a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
-.lesson-aside{display:grid;gap:14px;max-height:calc(100vh - var(--top-h) - 36px);overflow-y:auto}
+.lesson-aside{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-height:calc(100vh - var(--top-h) - 36px);overflow-y:auto}
 .lesson-aside .card{padding:16px 18px}
 .lesson-aside h3{margin:0 0 6px;font-size:15px}
 .lesson-aside p{margin:0 0 10px}
@@ -1161,6 +1161,12 @@ html[data-theme="dark"] .alt.correct .letter{color:#0c1a10}
 .exp-lista .certa .exp-letra{color:var(--good)}
 
 .listen-btn .play-dot .icon{fill:#fff;stroke:#fff}
+.lesson-body,.question,.callout{overflow-wrap:anywhere}
+.listen-btn,.filters button.active{background:var(--brand-strong);border-color:var(--brand-strong)}
+:root,html[data-theme="light"]{--pt:#1A7563;--mat:#B45309;--info:#047857;--esp:#C2410C;--good:#136F36}
+html[data-theme="dark"]{--pt:#4FC3AE;--mat:#F0A550;--info:#4ADE80;--esp:#FB923C;--good:#22C55E}
+html[data-theme="dark"] .cartao a.erro .bolha.marcada{color:#1d0a0a}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]){--pt:#4FC3AE;--mat:#F0A550;--info:#4ADE80;--esp:#FB923C;--good:#22C55E}html:not([data-theme="light"]) .cartao a.erro .bolha.marcada{color:#1d0a0a}}
 #lessonScore{white-space:nowrap;flex:none}
 .lesson-body #exercicios p{font-size:15px;line-height:1.55;margin:4px 0 0}
 .lesson-aside .sumario a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 0}
@@ -1361,45 +1367,174 @@ const PORTUGUES = [
     intro: "Interpretação não é opinião. Na prova, a resposta certa é sempre aquela que o texto sustenta — mesmo que você discorde do autor. A banca monta as alternativas erradas com três truques que se repetem: dizer algo que o texto não disse, exagerar o que ele disse (trocar 'pode' por 'sempre') e inverter o sentido. Se você aprender a enxergar esses três truques, acerta a maioria das questões de interpretação das quatro bancas.",
     secoes: [
       {
+        tipo: "conceito",
         titulo: "1. O método em 4 passos (use em toda questão)",
         paragrafos: [
-          "Passo 1: leia o enunciado antes do texto. Assim você já sabe o que procurar e lê com objetivo, em vez de ler 'no automático'. Passo 2: leia o texto marcando mentalmente quem faz o quê, e qual é a ideia de cada parágrafo em poucas palavras. Passo 3: responda com suas palavras antes de olhar as alternativas — quem olha as alternativas primeiro acaba sendo convencido pela alternativa bem escrita e errada. Passo 4: elimine. Em vez de procurar a certa, risque as erradas: a que extrapola, a que inverte, a que traz informação de fora do texto.",
+          "Passo 1: leia o enunciado antes do texto. Assim você já sabe o que procurar.",
+          "Passo 2: leia o texto e resuma cada parágrafo em poucas palavras. Pergunte quem faz o quê e para que aquele parágrafo está ali.",
+          "Passo 3: responda com suas palavras antes de olhar as alternativas. Quem lê as alternativas primeiro acaba convencido pela errada bem escrita.",
+          "Passo 4: elimine. Para cada alternativa, procure no texto a linha que a sustenta. Se não existe linha, risque."
         ],
+        simples: "Interpretar não é ter uma opinião sobre o texto. É achar onde ele diz aquilo.",
+        contraexemplo: "Reler o texto inteiro várias vezes não é método: gasta tempo e não responde nada. Releia só o trecho que a pergunta pede.",
+        checagem: {
+          pergunta: "O enunciado diz 'segundo o texto'. Posso marcar algo que eu sei que é verdade, mas que o texto não disse?",
+          resposta: "Não. 'Segundo o texto' limita a resposta ao que está escrito. Verdade de fora do texto é armadilha."
+        },
         lista: [
-          "Ideia central = o que o texto inteiro defende, não um detalhe de um parágrafo.",
-          "Detalhe = informação pontual ('segundo o texto, quantos...'). A resposta está literalmente no texto.",
-          "Inferência = conclusão que dá para tirar do texto sem inventar nada novo. Se precisa de conhecimento de fora, não é inferência, é chute.",
-        ],
+          "Ideia central: o que o texto inteiro defende.",
+          "Detalhe: informação pontual, que está escrita numa linha.",
+          "Inferência: conclusão que o texto autoriza, sem dado novo inventado."
+        ]
       },
       {
-        titulo: "2. Denotação, conotação e figuras de linguagem",
+        tipo: "conceito",
+        titulo: "2. Os três jeitos de a alternativa errar",
         paragrafos: [
-          "Denotação é o sentido literal, do dicionário: 'o coração bombeia sangue'. Conotação é o sentido figurado, criado pelo contexto: 'ela tem um coração de pedra' (é insensível, não tem pedra no peito). As bancas perguntam muito isso porque é rápido de corrigir. Figuras que mais caem: metáfora (comparação sem 'como': 'o trabalho é uma prisão'), comparação (com 'como': 'trabalha como uma máquina'), ironia (dizer o contrário do que se quer: 'que ótimo, mais uma fila!'), eufemismo (suavizar: 'ele partiu' em vez de 'morreu'), hipérbole (exagero: 'esperei mil anos'), personificação/prosopopeia (dar vida a coisa: 'o vento sussurrava') e antítese (opostos juntos: 'entre o riso e o choro').",
+          "Quase toda alternativa errada de interpretação cai em um destes três tipos. Dar nome ao erro ajuda a eliminar sem ficar em dúvida.",
+          "Extrapolar é ir além do texto: acrescentar causa, intenção ou generalização que ele não trouxe. Reduzir é pegar um detalhe verdadeiro e apresentá-lo como se fosse a ideia central. Contradizer é afirmar o contrário do que está escrito, muitas vezes trocando uma palavra só."
         ],
+        simples: "Extrapolou: falou demais. Reduziu: falou de menos. Contradisse: falou o contrário.",
+        contraexemplo: "Uma alternativa pode trazer informação verdadeira do texto e mesmo assim estar errada. Se a pergunta é sobre a ideia central, um detalhe verdadeiro continua sendo resposta errada, por redução.",
+        checagem: {
+          pergunta: "Texto: 'O novo sistema reduziu as filas.' Alternativa: 'O novo sistema acabou com as filas.' Qual é o erro?",
+          resposta: "Extrapolação por exagero. Reduzir não é acabar. A palavra trocada mudou o tamanho da afirmação."
+        },
+        tabela: {
+          colunas: [
+            "Erro",
+            "O que faz",
+            "Exemplo com 'O sistema reduziu as filas'"
+          ],
+          linhas: [
+            [
+              "Extrapolar",
+              "acrescenta o que não foi dito",
+              "O sistema deixou os usuários satisfeitos."
+            ],
+            [
+              "Reduzir",
+              "troca o todo por um detalhe",
+              "O texto trata apenas de um sistema."
+            ],
+            [
+              "Contradizer",
+              "afirma o oposto",
+              "O sistema aumentou as filas."
+            ]
+          ]
+        }
       },
       {
-        titulo: "3. Fato, opinião e tipos de texto",
+        tipo: "conceito",
+        titulo: "3. Pressuposto e subentendido",
         paragrafos: [
-          "Fato é o que pode ser comprovado: 'a prova será em março'. Opinião é juízo de valor, geralmente com adjetivos e verbos como 'acho', 'deveria', 'infelizmente': 'a prova deveria ser mais fácil'. A Vunesp e a Quadrix adoram perguntar se um trecho é fato ou opinião. Quanto aos tipos: narrar é contar uma história (personagens, tempo, espaço); descrever é detalhar como algo é; dissertar/argumentar é defender um ponto de vista com argumentos. Textos digitais e multimodais (e-mail, post, gráfico, tabela, charge) também caem, principalmente no Coren: leia o gráfico pelo título, pelos eixos e pela fonte antes de olhar os números.",
+          "Pressuposto é a informação que a própria frase carrega, marcada por uma palavra. Em 'João parou de fumar', a palavra 'parou' garante que João fumava antes. Não dá para aceitar a frase e negar o pressuposto.",
+          "Subentendido depende da situação e pode ser negado por quem falou. Se alguém diz 'Está quente aqui' perto da janela, talvez queira que você a abra. Mas pode responder: 'só comentei'.",
+          "Marcas comuns de pressuposto: parar de, deixar de, voltar a, continuar, ainda, já, também, novamente, mais."
         ],
+        simples: "Pressuposto está preso numa palavra da frase. Subentendido está na situação e na cabeça de quem ouve.",
+        contraexemplo: "'João não fuma' não pressupõe que ele já fumou. Sem 'parou' ou 'deixou de', essa conclusão seria invenção sua.",
+        checagem: {
+          pergunta: "O que está pressuposto em 'O portal continua fora do ar'?",
+          resposta: "Que ele já estava fora do ar antes. A palavra 'continua' garante isso."
+        }
       },
+      {
+        tipo: "conceito",
+        titulo: "4. Conectivos: a palavra que muda o sentido",
+        paragrafos: [
+          "Conectivo liga ideias e mostra a relação entre elas. Trocar um conectivo por outro da mesma família mantém o sentido; trocar de família muda o que a frase diz.",
+          "Repare na diferença entre adversidade e concessão. Em 'Estudou pouco, mas passou', o 'mas' destaca o que vem depois. Em 'Embora tenha estudado pouco, passou', o 'embora' introduz o obstáculo que não impediu o resultado."
+        ],
+        simples: "Pergunte qual é a relação: soma, oposição, causa, condição, conclusão? Depois procure um conectivo da mesma família.",
+        contraexemplo: "'Mas' e 'embora' indicam contraste, porém não se trocam sem mexer na frase: 'embora' pede verbo no subjuntivo ('embora tenha chovido'), e 'mas' não.",
+        checagem: {
+          pergunta: "Em 'Como choveu, a obra parou', o 'como' indica comparação?",
+          resposta: "Não. Indica causa: 'porque choveu, a obra parou'. A mesma palavra muda de sentido conforme a frase."
+        },
+        tabela: {
+          colunas: [
+            "Relação",
+            "Conectivos",
+            "Exemplo"
+          ],
+          linhas: [
+            [
+              "Oposição",
+              "mas, porém, contudo, no entanto",
+              "Estudou, porém não fez a prova."
+            ],
+            [
+              "Concessão",
+              "embora, ainda que, mesmo que",
+              "Embora chovesse, saiu."
+            ],
+            [
+              "Causa",
+              "porque, já que, visto que",
+              "Faltou porque adoeceu."
+            ],
+            [
+              "Conclusão",
+              "portanto, logo, por isso",
+              "Errou o prazo; logo, perdeu a vaga."
+            ],
+            [
+              "Condição",
+              "se, caso, desde que",
+              "Caso falte, avise."
+            ]
+          ]
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Denotação, conotação e figuras de linguagem",
+        paragrafos: [
+          "Denotação é o sentido literal: 'o coração bombeia sangue'. Conotação é o sentido figurado, criado pelo contexto: 'ela tem um coração de pedra'.",
+          "Para decidir, imagine a frase ao pé da letra. Se a cena ficar absurda, o sentido é figurado."
+        ],
+        simples: "Literal é o que a palavra é. Figurado é o que ela quer dizer naquela frase.",
+        contraexemplo: "Em 'quebrei a perna na escada', não há figura: a perna quebrou mesmo. Já em 'esse edital quebrou minhas pernas', o sentido é figurado. Quem decide é o contexto, não a palavra.",
+        checagem: {
+          pergunta: "'Trabalha como uma máquina' é metáfora ou comparação?",
+          resposta: "Comparação, porque o 'como' está escrito. Sem ele ('é uma máquina no trabalho'), seria metáfora."
+        },
+        lista: [
+          "Metáfora: aproxima sem 'como'. 'O trabalho é uma prisão.'",
+          "Ironia: diz o contrário do que pensa. 'Que ótimo, mais uma fila!'",
+          "Eufemismo: suaviza. 'Ele partiu', no lugar de 'morreu'.",
+          "Hipérbole: exagera. 'Esperei mil anos.'",
+          "Personificação: dá ação humana a coisa. 'O vento sussurrava.'",
+          "Antítese: aproxima opostos. 'Entre o riso e o choro.'"
+        ]
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Fato, opinião e tipos de texto",
+        paragrafos: [
+          "Fato pode ser verificado: 'a prova será em março'. Opinião é julgamento: 'a prova deveria ser mais fácil'. Palavras como 'infelizmente', 'deveria', 'melhor' e 'absurdo' costumam denunciar opinião.",
+          "Narrar é contar o que aconteceu, com personagens e tempo. Descrever é mostrar como algo é. Argumentar é defender uma ideia com razões. Um mesmo texto pode misturar os três; a banca pergunta qual predomina.",
+          "Em gráfico, tabela ou charge, leia primeiro título, eixos, legenda e fonte. Só depois olhe os números ou o desenho."
+        ],
+        simples: "Dá para conferir? É fato. Depende de quem julga? É opinião.",
+        contraexemplo: "Um número não transforma a frase inteira em fato. 'Apenas 40% compareceram, um vexame' tem um fato (40%) e uma opinião ('um vexame').",
+        checagem: {
+          pergunta: "'O edital foi publicado na segunda-feira' é fato ou opinião?",
+          resposta: "Fato. Basta consultar a data da publicação."
+        }
+      }
     ],
-    exemplo: {
-      titulo: "Exemplo resolvido no estilo Vunesp",
-      passos: [
-        "Texto: 'O atendimento por aplicativo reduziu as filas nas agências, mas muitos idosos ainda preferem o balcão, onde conseguem explicar o problema com calma.'",
-        "Pergunta: segundo o texto, o aplicativo... (A) eliminou as filas. (B) reduziu as filas, mas não atende a preferência de todos. (C) é rejeitado pelos idosos. (D) piorou o atendimento. (E) substituiu o balcão.",
-        "Elimine: (A) exagera — 'reduziu' não é 'eliminou'. (C) exagera — 'preferem o balcão' não é 'rejeitam'. (D) inverte — o texto não diz que piorou. (E) extrapola — o balcão continua existindo.",
-        "Sobra a (B), que repete exatamente as duas ideias do texto, sem acrescentar nada.",
-      ],
-      resposta: "Alternativa B. Repare: a certa é a mais 'sem graça', porque só repete o texto. Alternativa bonita e forte demais geralmente é armadilha.",
-    },
     macete: "Desconfie de palavras absolutas na alternativa: sempre, nunca, todos, nenhum, totalmente, apenas, somente. O texto raramente é tão absoluto assim — e a banca sabe disso.",
     pegadinha: "FCC e FGV colocam alternativa verdadeira no mundo real, mas que o texto não afirmou. Verdadeiro não é o mesmo que 'está no texto'. Se não dá para apontar a linha que sustenta, elimine.",
     fechamento: [
-      "Leia o enunciado primeiro, responda com suas palavras, depois elimine alternativas.",
-      "Errada típica: extrapola, exagera ou inverte o texto.",
-      "Denotação = literal; conotação = figurado. Fato se comprova; opinião julga.",
+      "Leia o enunciado primeiro, responda com suas palavras e só então elimine.",
+      "Três erros: extrapolar (demais), reduzir (detalhe no lugar do todo) e contradizer (o oposto).",
+      "Pressuposto fica preso numa palavra: parou de, voltou a, continua, ainda. Subentendido pode ser negado.",
+      "Conectivo da mesma família mantém o sentido: mas/porém; embora/ainda que; porque/já que.",
+      "Denotação é literal; conotação é figurada. O contexto decide.",
+      "Fato se confere; opinião julga. A mesma frase pode ter os dois."
     ],
     questoes: [
       {
@@ -1410,11 +1545,11 @@ const PORTUGUES = [
           "passou a atrair, com o tempo, estudantes que trabalham em dias úteis.",
           "só interessa a estudantes que não trabalham e têm os sábados totalmente livres para estudar.",
           "eliminou a necessidade de abrir durante a semana.",
-          "foi decidida pelos próprios estudantes do bairro em votação realizada na biblioteca.",
+          "foi decidida pelos próprios estudantes do bairro em votação realizada na biblioteca."
         ],
         correta: 1,
         explicacao: "A) Exagera e inverte o texto, pois o movimento pequeno no começo não é fracasso e depois cresceu. B) Certa: repete as duas ideias do texto, a ocupação aos poucos e os estudantes que trabalham na semana. C) Inverte o texto, pois quem passou a frequentar foi justamente quem trabalha durante a semana. D) O texto não fala em fechar a biblioteca nos outros dias nem em dispensar a abertura semanal. E) O texto não diz quem decidiu a abertura aos sábados, muito menos que houve votação.",
-        banca: "Estilo Vunesp: interpretação literal, erradas por exagero e inversão.",
+        banca: "Estilo Vunesp: interpretação literal, erradas por exagero e inversão."
       },
       {
         id: "pt-int-q2",
@@ -1424,11 +1559,11 @@ const PORTUGUES = [
           "conotação, pois o sentido é figurado: foi uma decepção inesperada.",
           "eufemismo, pois suaviza uma notícia boa.",
           "ironia, pois diz o contrário do que quer dizer.",
-          "hipérbole, pois exagera uma quantidade.",
+          "hipérbole, pois exagera uma quantidade."
         ],
         correta: 1,
         explicacao: "A) Errada: ninguém jogou água de verdade; não é literal. B) Certa: 'balde de água fria' é sentido figurado de decepção brusca. C) Errada: eufemismo suaviza algo ruim ('partiu' por 'morreu'); aqui não há suavização. D) Errada: ironia seria dizer 'que ótimo' querendo dizer o contrário. E) Errada: hipérbole é exagero de quantidade ('mil anos esperando').",
-        banca: "Estilo FCC/Vunesp: sentido próprio e figurado.",
+        banca: "Estilo FCC/Vunesp: sentido próprio e figurado."
       },
       {
         id: "pt-int-q3",
@@ -1438,11 +1573,11 @@ const PORTUGUES = [
           "O edital foi publicado no site da banca.",
           "Infelizmente, o prazo de inscrição é curto demais para quem trabalha.",
           "As inscrições terminam no dia 4 de fevereiro.",
-          "O cargo exige ensino médio completo.",
+          "O cargo exige ensino médio completo."
         ],
         correta: 2,
         explicacao: "A) Fato: número de questões e duração se comprovam no edital. B) Fato: verificável. C) Opinião: 'infelizmente' e 'curto demais' são juízo de valor de quem fala. D) Fato: data oficial. E) Fato: requisito do edital.",
-        banca: "Estilo Quadrix: fato × opinião em textos variados.",
+        banca: "Estilo Quadrix: fato × opinião em textos variados."
       },
       {
         id: "pt-int-q4",
@@ -1452,13 +1587,166 @@ const PORTUGUES = [
           "a constância com revisão espaçada rende mais que o estudo concentrado de última hora.",
           "o cérebro só fixa conteúdo estudado todos os dias.",
           "quem trabalha não consegue estudar todos os dias.",
-          "revisar é mais importante do que aprender conteúdo novo.",
+          "revisar é mais importante do que aprender conteúdo novo."
         ],
         correta: 1,
         explicacao: "A) Errada: 'costuma render mais' não vira proibição. B) Certa: resume a comparação e o motivo (fixação por intervalos). C) Errada: exagera com 'só'. D) Errada: o texto não fala de quem trabalha. E) Errada: o texto não compara revisão com conteúdo novo.",
-        banca: "Estilo FGV/FCC: ideia central sem extrapolação.",
+        banca: "Estilo FGV/FCC: ideia central sem extrapolação."
       },
+      {
+        id: "pt-interpretacao-n1",
+        nivel: 1,
+        texto: "Quando a prefeitura instalou um painel eletrônico na unidade de saúde do bairro, a promessa era simples: acabar com a confusão da sala de espera. Cada paciente retira a senha, senta e aguarda o número aparecer na tela.\n\nA confusão, de fato, diminuiu. Ninguém mais discute quem chegou primeiro, e os funcionários deixaram de organizar a fila no grito. O tempo de espera, porém, continuou praticamente o mesmo, porque o número de médicos não mudou.\n\nDona Célia, que frequenta a unidade há doze anos, resume a situação: 'Agora eu espero sentada e sei quantos faltam. Já é alguma coisa.' Para ela, saber o que vem pela frente torna a espera menos cansativa, ainda que não a torne mais curta.\n\nO caso mostra que organizar a espera e reduzi-la são problemas diferentes. O primeiro se resolve com um painel; o segundo exige gente para atender. Confundir os dois leva o gestor a comemorar uma solução que ainda não chegou.",
+        enunciado: "A ideia central do texto é que:",
+        alternativas: [
+          "painéis eletrônicos não trazem benefício às unidades de saúde.",
+          "organizar a espera não é o mesmo que diminuí-la.",
+          "a contratação de médicos foi adiada por falta de dinheiro.",
+          "dona Célia frequenta a mesma unidade há doze anos.",
+          "a tecnologia resolve sozinha os problemas do atendimento."
+        ],
+        correta: 1,
+        explicacao: "A) contradiz o texto, que reconhece que a confusão diminuiu. B) Certa: o último parágrafo afirma exatamente que são problemas diferentes. C) extrapola: o texto diz que o número de médicos não mudou, mas não explica o motivo. D) reduz: é um detalhe verdadeiro, não a ideia defendida pelo texto. E) contradiz o texto, para o qual reduzir a espera exige gente para atender.",
+        banca: "Estilo Vunesp: ideia central."
+      },
+      {
+        id: "pt-interpretacao-n2",
+        nivel: 1,
+        texto: "Quando a prefeitura instalou um painel eletrônico na unidade de saúde do bairro, a promessa era simples: acabar com a confusão da sala de espera. Cada paciente retira a senha, senta e aguarda o número aparecer na tela.\n\nA confusão, de fato, diminuiu. Ninguém mais discute quem chegou primeiro, e os funcionários deixaram de organizar a fila no grito. O tempo de espera, porém, continuou praticamente o mesmo, porque o número de médicos não mudou.\n\nDona Célia, que frequenta a unidade há doze anos, resume a situação: 'Agora eu espero sentada e sei quantos faltam. Já é alguma coisa.' Para ela, saber o que vem pela frente torna a espera menos cansativa, ainda que não a torne mais curta.\n\nO caso mostra que organizar a espera e reduzi-la são problemas diferentes. O primeiro se resolve com um painel; o segundo exige gente para atender. Confundir os dois leva o gestor a comemorar uma solução que ainda não chegou.",
+        enunciado: "Segundo o texto, o tempo de espera não diminuiu porque:",
+        alternativas: [
+          "os pacientes continuaram discutindo a ordem de chegada.",
+          "o painel eletrônico apresentava falhas frequentes.",
+          "os funcionários deixaram de trabalhar na recepção.",
+          "a quantidade de médicos permaneceu igual.",
+          "a procura pela unidade aumentou naquele período."
+        ],
+        correta: 3,
+        explicacao: "A) contradiz: ninguém mais discute quem chegou primeiro. B) extrapola: nenhuma falha do painel é mencionada. C) distorce: eles deixaram de organizar a fila no grito, não de trabalhar. D) Certa: a causa está escrita no segundo parágrafo: o número de médicos não mudou. E) extrapola: o texto não fala em aumento da procura.",
+        banca: "Estilo Vunesp: informação explícita."
+      },
+      {
+        id: "pt-interpretacao-n3",
+        nivel: 2,
+        texto: "Quando a prefeitura instalou um painel eletrônico na unidade de saúde do bairro, a promessa era simples: acabar com a confusão da sala de espera. Cada paciente retira a senha, senta e aguarda o número aparecer na tela.\n\nA confusão, de fato, diminuiu. Ninguém mais discute quem chegou primeiro, e os funcionários deixaram de organizar a fila no grito. O tempo de espera, porém, continuou praticamente o mesmo, porque o número de médicos não mudou.\n\nDona Célia, que frequenta a unidade há doze anos, resume a situação: 'Agora eu espero sentada e sei quantos faltam. Já é alguma coisa.' Para ela, saber o que vem pela frente torna a espera menos cansativa, ainda que não a torne mais curta.\n\nO caso mostra que organizar a espera e reduzi-la são problemas diferentes. O primeiro se resolve com um painel; o segundo exige gente para atender. Confundir os dois leva o gestor a comemorar uma solução que ainda não chegou.",
+        enunciado: "Em 'ainda que não a torne mais curta', a expressão 'ainda que' pode ser substituída, sem mudança de sentido, por:",
+        alternativas: [
+          "embora",
+          "porque",
+          "desde que",
+          "à medida que",
+          "portanto"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: as duas introduzem concessão e pedem o subjuntivo: 'embora não a torne mais curta'. B) indica causa ou explicação, e a frase traz um contraste. C) indicaria condição, como em 'desde que chegue cedo'. D) indicaria proporção entre dois fatos que avançam juntos. E) indicaria conclusão, e o trecho faz uma ressalva.",
+        banca: "Estilo FCC: valor do conectivo."
+      },
+      {
+        id: "pt-interpretacao-n4",
+        nivel: 2,
+        texto: "Quando a prefeitura instalou um painel eletrônico na unidade de saúde do bairro, a promessa era simples: acabar com a confusão da sala de espera. Cada paciente retira a senha, senta e aguarda o número aparecer na tela.\n\nA confusão, de fato, diminuiu. Ninguém mais discute quem chegou primeiro, e os funcionários deixaram de organizar a fila no grito. O tempo de espera, porém, continuou praticamente o mesmo, porque o número de médicos não mudou.\n\nDona Célia, que frequenta a unidade há doze anos, resume a situação: 'Agora eu espero sentada e sei quantos faltam. Já é alguma coisa.' Para ela, saber o que vem pela frente torna a espera menos cansativa, ainda que não a torne mais curta.\n\nO caso mostra que organizar a espera e reduzi-la são problemas diferentes. O primeiro se resolve com um painel; o segundo exige gente para atender. Confundir os dois leva o gestor a comemorar uma solução que ainda não chegou.",
+        enunciado: "No trecho 'o segundo exige gente para atender', a expressão 'o segundo' retoma:",
+        alternativas: [
+          "organizar a espera.",
+          "instalar o painel.",
+          "reduzir a espera.",
+          "resumir a situação.",
+          "comemorar a solução."
+        ],
+        correta: 2,
+        explicacao: "A) esse é o primeiro problema citado, resolvido com um painel. B) o painel é a solução do primeiro problema, não um dos dois problemas. C) Certa: a frase anterior cita dois problemas, organizar a espera e reduzi-la; o segundo é reduzi-la. D) quem resume a situação é dona Célia, em outro parágrafo. E) a comemoração só aparece na frase seguinte.",
+        banca: "Estilo FGV: retomada de termos."
+      },
+      {
+        id: "pt-interpretacao-n5",
+        nivel: 3,
+        texto: "Quando a prefeitura instalou um painel eletrônico na unidade de saúde do bairro, a promessa era simples: acabar com a confusão da sala de espera. Cada paciente retira a senha, senta e aguarda o número aparecer na tela.\n\nA confusão, de fato, diminuiu. Ninguém mais discute quem chegou primeiro, e os funcionários deixaram de organizar a fila no grito. O tempo de espera, porém, continuou praticamente o mesmo, porque o número de médicos não mudou.\n\nDona Célia, que frequenta a unidade há doze anos, resume a situação: 'Agora eu espero sentada e sei quantos faltam. Já é alguma coisa.' Para ela, saber o que vem pela frente torna a espera menos cansativa, ainda que não a torne mais curta.\n\nO caso mostra que organizar a espera e reduzi-la são problemas diferentes. O primeiro se resolve com um painel; o segundo exige gente para atender. Confundir os dois leva o gestor a comemorar uma solução que ainda não chegou.",
+        enunciado: "Do último parágrafo, é possível inferir que o gestor que comemora o painel:",
+        alternativas: [
+          "age de má-fé para esconder os dados da população.",
+          "deveria retirar o equipamento e voltar ao modelo antigo.",
+          "ignora que as discussões na sala diminuíram.",
+          "já providenciou a contratação de novos profissionais.",
+          "trata como resolvido um problema que continua."
+        ],
+        correta: 4,
+        explicacao: "A) extrapola: o texto fala em confundir dois problemas, não em enganar. B) extrapola e contraria o texto, que reconhece ganhos com o painel. C) inverte: é justamente essa melhora que ele comemora. D) contradiz: o número de médicos não mudou. E) Certa: ele comemora 'uma solução que ainda não chegou', pois a espera segue igual.",
+        banca: "Estilo FGV: inferência."
+      },
+      {
+        id: "pt-interpretacao-n6",
+        nivel: 3,
+        enunciado: "A frase 'A servidora voltou a atender pela manhã' pressupõe que ela:",
+        alternativas: [
+          "prefere trabalhar no período da manhã.",
+          "já tinha atendido nesse período antes.",
+          "nunca atendeu em outro horário do dia.",
+          "mudou de turno a pedido do público.",
+          "deixou de atender à tarde na repartição."
+        ],
+        correta: 1,
+        explicacao: "A) a frase não informa preferência; seria suposição sua. B) Certa: 'voltou a' só faz sentido se a ação já havia ocorrido. C) a frase não exclui outros horários. D) o motivo da mudança não aparece. E) ela pode atender nos dois períodos; a frase não garante isso.",
+        banca: "Estilo FCC: pressuposto."
+      },
+      {
+        id: "pt-interpretacao-n7",
+        nivel: 3,
+        enunciado: "Se é verdade que 'nem todos os inscritos compareceram à prova', conclui-se necessariamente que:",
+        alternativas: [
+          "nenhum dos inscritos compareceu à prova.",
+          "a maioria dos inscritos faltou à prova.",
+          "os ausentes desistiram do concurso.",
+          "ao menos um dos inscritos faltou à prova.",
+          "os presentes foram aprovados na prova."
+        ],
+        correta: 3,
+        explicacao: "A) exagera: 'nem todos' não é o mesmo que 'nenhum'. B) não dá para saber; pode ter faltado uma pessoa só. C) o motivo da falta não é informado. D) Certa: negar 'todos compareceram' garante que pelo menos um não compareceu. E) comparecer não significa ser aprovado.",
+        banca: "Estilo FGV: conclusão necessária."
+      }
     ],
+    exemplos: [
+      {
+        titulo: "Exemplo resolvido no estilo Vunesp",
+        passos: [
+          "Texto: 'O atendimento por aplicativo reduziu as filas nas agências, mas muitos idosos ainda preferem o balcão, onde conseguem explicar o problema com calma.'",
+          "Pergunta: segundo o texto, o aplicativo... (A) eliminou as filas. (B) reduziu as filas, mas não atende a preferência de todos. (C) é rejeitado pelos idosos. (D) piorou o atendimento. (E) substituiu o balcão.",
+          "Elimine: (A) exagera — 'reduziu' não é 'eliminou'. (C) exagera — 'preferem o balcão' não é 'rejeitam'. (D) inverte — o texto não diz que piorou. (E) extrapola — o balcão continua existindo.",
+          "Sobra a (B), que repete exatamente as duas ideias do texto, sem acrescentar nada."
+        ],
+        resposta: "Alternativa B. Repare: a certa é a mais 'sem graça', porque só repete o texto. Alternativa bonita e forte demais geralmente é armadilha.",
+        porque: "Cada alternativa foi comparada com uma linha do texto. As quatro erradas trocaram uma ideia; só a B se apoia inteira no que está escrito."
+      },
+      {
+        titulo: "Exemplo com pegadinha: dê nome ao erro",
+        passos: [
+          "Texto: 'Desde que o protocolo passou a ser digital, os pedidos são respondidos mais depressa, embora parte dos usuários ainda precise de ajuda para enviá-los.'",
+          "Alternativa 1: 'O protocolo digital tornou as respostas mais lentas.' O texto diz 'mais depressa'. É contradição.",
+          "Alternativa 2: 'O texto trata dos usuários que precisam de ajuda.' Isso aparece, mas é ressalva. É redução.",
+          "Alternativa 3: 'O protocolo em papel deve ser extinto.' O texto não propõe isso. É extrapolação.",
+          "Alternativa 4: 'O protocolo digital agilizou as respostas, mas ainda há quem dependa de apoio.' Cobre as duas ideias, sem acrescentar nada."
+        ],
+        resposta: "Alternativa 4.",
+        porque: "A certa precisa dar conta das duas partes da frase: o ganho de velocidade e a ressalva aberta por 'embora'."
+      },
+      {
+        titulo: "Exemplo no nível da prova: o que a frase garante",
+        passos: [
+          "Frase: 'O órgão deixou de exigir cópia autenticada.' Pergunta: o que está pressuposto?",
+          "Procure a marca: 'deixou de'. Ela só faz sentido se a exigência existia.",
+          "Teste: posso dizer 'O órgão deixou de exigir, mas nunca exigiu'? Não, a frase se contradiz. Então é pressuposto.",
+          "Agora teste outra conclusão: 'O órgão quer agradar o público.' Posso negar isso sem contradizer a frase? Sim. Então não é pressuposto."
+        ],
+        resposta: "Está pressuposto que o órgão exigia cópia autenticada antes.",
+        porque: "O teste da negação separa o que a frase garante do que você só imagina."
+      }
+    ],
+    fontes: [
+      {
+        titulo: "UFS, revista Interdisciplinar: 'Os implícitos no ensino da leitura: pressupostos e subentendidos' (José Marcos de França, 2012)",
+        url: "https://periodicos.ufs.br/interdisciplinar/article/download/1007/868/2723",
+        conferidoEm: "2026-12-28"
+      }
+    ]
   },
   {
     id: "pt-ortografia-acentuacao",
@@ -2494,44 +2782,144 @@ const PORTUGUES = [
     intro: "Quase todo erro de concordância em prova nasce do mesmo truque: a banca coloca uma palavra no plural (ou no singular) bem pertinho do verbo para você concordar com ela, quando o sujeito de verdade está longe. O antídoto é sempre o mesmo: pergunte 'quem é que faz isso?' e ache o núcleo do sujeito antes de olhar o verbo.",
     secoes: [
       {
+        tipo: "conceito",
         titulo: "1. O método: ache o núcleo do sujeito",
         paragrafos: [
-          "Na frase 'A lista de aprovados foi divulgada', quem foi divulgada? 'A lista' (singular) — 'de aprovados' é só complemento. O verbo fica no singular mesmo com 'aprovados' colado nele. Inverso: 'Os candidatos daquela sala foram aprovados' — núcleo 'candidatos', plural. Sujeito composto antes do verbo vai para o plural: 'Português e matemática caem na prova'. Sujeito composto depois do verbo pode concordar com o mais próximo ou ir ao plural: 'Caiu português e matemática' / 'Caíram português e matemática' — as duas aceitas.",
+          "Pergunte ao verbo 'quem?' ou 'o quê?'. A resposta é o sujeito; a palavra principal dele é o núcleo. O verbo concorda com o núcleo.",
+          "Em 'A lista de aprovados foi divulgada', o que foi divulgado? A lista. O verbo fica no singular, mesmo com 'aprovados' ao lado.",
+          "Sujeito composto antes do verbo leva ao plural: 'Português e matemática caem na prova'. Depois do verbo, há duas opções: 'Caíram português e matemática' ou 'Caiu português e matemática', concordando com o mais próximo."
         ],
+        simples: "O verbo obedece ao chefe do sujeito, não ao vizinho.",
+        contraexemplo: "Em 'Chegaram à recepção os documentos', o vizinho do verbo é 'recepção', mas o sujeito é 'os documentos'. Colocar na ordem direta resolve: 'Os documentos chegaram à recepção'.",
+        checagem: {
+          pergunta: "Complete: 'A relação dos documentos exigidos ___ no edital.' (está ou estão?)",
+          resposta: "Está. O núcleo é 'relação', no singular."
+        }
       },
       {
-        titulo: "2. Os casos especiais que a banca repete",
+        tipo: "conceito",
+        titulo: "2. Haver, existir e fazer: quem fica sempre no singular",
         paragrafos: [
-          "'A maioria dos candidatos', 'grande parte dos alunos': o verbo pode concordar com 'maioria/parte' (singular) ou com o complemento (plural) — as duas formas são aceitas, então questão séria não cobra isso como erro. Porcentagem: concorda com o número ou com o especificador: '30% dos candidatos passaram' / '30% da turma passou'. 'Haver' no sentido de existir é impessoal, sempre singular: 'havia muitos candidatos', 'houve problemas' (errado: 'haviam/houveram' nesse sentido). Já 'existir' concorda: 'existiam muitos candidatos'. 'Fazer' indicando tempo também é impessoal: 'faz dois anos que estudo'.",
+          "'Haver' com sentido de existir não tem sujeito. Por isso fica na 3ª pessoa do singular: 'Havia muitos candidatos', 'Houve problemas'.",
+          "'Fazer' indicando tempo segue a mesma regra: 'Faz dois anos que estudo'.",
+          "Numa locução, o auxiliar também fica no singular: 'Deve haver vagas', 'Vai fazer cinco anos'.",
+          "'Existir' tem sujeito e concorda normalmente: 'Existiam muitos candidatos', 'Devem existir vagas'."
         ],
+        simples: "Haver (existir) e fazer (tempo) travam no singular, e travam também o verbo que vem junto. Existir flexiona.",
+        contraexemplo: "'Os candidatos haviam chegado cedo' está certo. Aqui 'haver' é auxiliar, não significa existir, e concorda com 'os candidatos'.",
+        checagem: {
+          pergunta: "Passe para 'existir': 'Pode haver dúvidas.'",
+          resposta: "'Podem existir dúvidas.' Com 'existir', 'dúvidas' é sujeito e puxa o auxiliar para o plural."
+        },
+        tabela: {
+          colunas: [
+            "Verbo",
+            "Forma correta",
+            "Forma errada"
+          ],
+          linhas: [
+            [
+              "haver (existir)",
+              "Houve reclamações.",
+              "Houveram reclamações."
+            ],
+            [
+              "fazer (tempo)",
+              "Faz dez dias.",
+              "Fazem dez dias."
+            ],
+            [
+              "auxiliar + haver",
+              "Deve haver vagas.",
+              "Devem haver vagas."
+            ],
+            [
+              "existir",
+              "Devem existir vagas.",
+              "Deve existir vagas."
+            ]
+          ]
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "3. O 'se': vendem-se casas, precisa-se de vendedores",
+        paragrafos: [
+          "Quando o verbo pede complemento sem preposição, o 'se' forma voz passiva, e o que parece objeto é o sujeito: 'Vendem-se casas' equivale a 'Casas são vendidas'. O verbo concorda.",
+          "Quando o verbo pede preposição, o 'se' indica sujeito indeterminado, e o verbo fica no singular: 'Precisa-se de vendedores', 'Trata-se de casos raros'."
+        ],
+        simples: "Dá para virar 'são vendidas'? Concorde. Tem preposição (de, a, em) depois do verbo? Singular.",
+        contraexemplo: "'Precisam-se de vendedores' está errado. Ninguém diz 'de vendedores são precisados': a preposição mostra que não há sujeito ali.",
+        checagem: {
+          pergunta: "Complete: '___-se os prazos do recurso.' (Alterou ou alteraram?)",
+          resposta: "Alteraram-se. 'Os prazos foram alterados': 'os prazos' é o sujeito."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "4. Expressões de quantidade",
+        paragrafos: [
+          "'A maioria dos candidatos', 'grande parte dos alunos': o verbo vai ao singular ou ao plural. 'A maioria chegou' e 'a maioria dos candidatos chegaram' são aceitas.",
+          "'Mais de um' leva ao singular: 'Mais de um candidato faltou'. 'Mais de dois' e 'cerca de vinte' levam ao plural: 'Cerca de vinte pessoas aguardavam'.",
+          "Porcentagem seguida de 'de + nome' costuma concordar com o nome: '30% da turma passou', '30% dos candidatos passaram'.",
+          "'Um dos que' aceita os dois números, com preferência pelo plural: 'Ele foi um dos que passaram'."
+        ],
+        simples: "Olhe o número que aparece na expressão: 'mais de um' tem 'um', fica no singular; 'cerca de vinte' tem 'vinte', vai ao plural.",
+        contraexemplo: "'Mais de um' significa pelo menos dois, e mesmo assim o verbo fica no singular. Aqui manda a forma da expressão, não a quantidade.",
+        checagem: {
+          pergunta: "Complete: 'Mais de um servidor ___ o curso.' (concluiu ou concluíram?)",
+          resposta: "Concluiu. 'Mais de um' pede singular."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Que, quem e o verbo ser",
+        paragrafos: [
+          "Com 'que', o verbo concorda com a palavra anterior: 'Fui eu que fiz', 'Fomos nós que fizemos'.",
+          "Com 'quem', o verbo pode ficar na 3ª pessoa do singular ou concordar com a palavra anterior: 'Fui eu quem fez' ou 'Fui eu quem fiz'.",
+          "Em horas, datas e distâncias, 'ser' concorda com o número: 'É uma hora', 'São duas horas', 'São dez quilômetros'.",
+          "Em quantia ou medida seguida de 'pouco', 'muito', 'suficiente', 'ser' fica no singular: 'Dez reais é pouco'."
+        ],
+        simples: "Com 'que', o verbo olha para trás. Com hora, o verbo olha para o número.",
+        contraexemplo: "'É meio-dia e meia' fica no singular: 'meio-dia' é singular, ainda que indique doze horas.",
+        checagem: {
+          pergunta: "Corrija: 'Já é três horas da tarde.'",
+          resposta: "'Já são três horas da tarde.' O verbo 'ser' concorda com 'três'."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Concordância nominal: as palavras que mais caem",
+        paragrafos: [
+          "O adjetivo acompanha o substantivo em gênero e número. Depois de dois substantivos, pode concordar com os dois ou com o mais próximo: 'língua e literatura brasileiras' ou 'língua e literatura brasileira'. Se os gêneros forem diferentes, o plural é masculino: 'casa e terreno amplos'.",
+          "'Bastante' varia quando acompanha substantivo e equivale a 'muitos': 'bastantes erros'. Não varia quando equivale a 'muito' como advérbio: 'bastante cansadas'.",
+          "'Meio' com sentido de 'um pouco' não varia: 'meio cansada'. Com sentido de metade, varia: 'meia hora'. 'Menos' nunca varia.",
+          "'É proibido', 'é necessário' e 'é bom' ficam invariáveis se o nome vem sem artigo: 'É proibido entrada'. Com artigo, concordam: 'É proibida a entrada'."
+        ],
+        simples: "Troque 'bastante' por 'muito': se virar 'muitos' ou 'muitas', use 'bastantes'.",
+        contraexemplo: "'Seguem em anexo as cópias' está certo, porque 'em anexo' não varia. Já sem o 'em', a palavra concorda: 'Seguem anexas as cópias'.",
+        checagem: {
+          pergunta: "Complete: 'As servidoras estavam ___ nervosas.' (meio ou meias?)",
+          resposta: "Meio. Equivale a 'um pouco' e modifica o adjetivo."
+        },
         lista: [
-          "Um dos que: 'ele foi um dos que passaram' (plural, o mais usado) — também se aceita singular em alguns casos; a banca costuma preferir o plural.",
-          "Pronome de tratamento: 'Vossa Senhoria deve comparecer' — verbo na 3ª pessoa, mesmo falando com a pessoa.",
-          "Sujeito 'a gente': verbo na 3ª do singular — 'a gente estuda'. 'Nós' pede plural: 'nós estudamos'.",
-        ],
-      },
-      {
-        titulo: "3. Concordância nominal e particípio",
-        paragrafos: [
-          "Adjetivo concorda com o substantivo em gênero e número: 'provas difíceis'. Com dois substantivos, o adjetivo depois deles pode ir ao plural masculino ou concordar com o mais próximo: 'língua e literatura brasileira/brasileiras'. Particípio na passiva concorda com o sujeito: 'as questões foram corrigidas'. Cuidado com 'é proibido/é necessário/é bom': sem artigo, fica invariável ('é proibido entrada'); com artigo, concorda ('é proibida a entrada'). E 'obrigado/obrigada' concorda com quem fala; 'mesmo/mesma' concorda com a pessoa ('ela mesma fez'); 'anexo' concorda ('seguem anexas as cópias'), mas 'em anexo' é invariável.",
-        ],
-      },
+          "Obrigado/obrigada: concorda com quem agradece.",
+          "Mesmo/mesma: 'ela mesma conferiu'.",
+          "Anexo/anexa concorda; em anexo não varia.",
+          "Particípio na passiva concorda com o sujeito: 'as questões foram corrigidas'."
+        ]
+      }
     ],
-    exemplo: {
-      titulo: "Exemplo resolvido passo a passo",
-      passos: [
-        "Frase: 'A divulgação dos gabaritos das provas ___ feita amanhã.' (será/serão)",
-        "Pergunte: o que será feito? 'A divulgação' — núcleo singular. 'Dos gabaritos das provas' é complemento, só para distrair.",
-        "Verbo no singular: 'será feita'. E o particípio concorda com 'divulgação' (feminino): 'feita'.",
-      ],
-      resposta: "'A divulgação dos gabaritos das provas será feita amanhã.'",
-    },
     macete: "Antes de conjugar, pergunte 'quem/o quê?' e circule o núcleo. A palavra colada no verbo é a isca, não o sujeito.",
     pegadinha: "'Haviam muitos candidatos' é o erro que a banca mais planta. Haver = existir → sempre singular: havia, houve, haverá. Quem concorda é 'existir'.",
     fechamento: [
-      "Verbo concorda com o núcleo do sujeito, não com a palavra vizinha.",
-      "Haver (existir) e fazer (tempo): impessoais, sempre singular.",
-      "É proibido entrada × é proibida a entrada; anexo concorda, em anexo não.",
+      "O verbo concorda com o núcleo do sujeito, não com a palavra vizinha.",
+      "Haver (existir) e fazer (tempo) ficam no singular, inclusive com auxiliar: deve haver.",
+      "Vendem-se casas (casas são vendidas); precisa-se de vendedores (há preposição).",
+      "Mais de um: singular. Cerca de vinte: plural. A maioria dos: os dois.",
+      "São duas horas; é uma hora. Fui eu que fiz.",
+      "Bastantes erros, mas bastante cansadas. Meio cansada, meia hora. Menos não varia.",
+      "É proibido entrada; é proibida a entrada."
     ],
     questoes: [
       {
@@ -2542,11 +2930,11 @@ const PORTUGUES = [
           "A lista de aprovados foram divulgadas ontem.",
           "Fazem dois anos que ele estuda para concursos.",
           "Existiam muitos candidatos na sala de prova.",
-          "Os alunos daquela turma revisou os erros ontem.",
+          "Os alunos daquela turma revisou os erros ontem."
         ],
         correta: 3,
         explicacao: "A) 'Haver' = existir é impessoal: 'havia'. B) Núcleo é 'lista' (singular): 'foi divulgada'. C) 'Fazer' indicando tempo é impessoal: 'faz dois anos'. D) Certa: 'existir' concorda com 'candidatos'. E) Núcleo 'alunos' no plural pede 'revisaram'.",
-        banca: "Estilo FCC/Vunesp: haver impessoal e núcleo do sujeito.",
+        banca: "Estilo FCC/Vunesp: haver impessoal e núcleo do sujeito."
       },
       {
         id: "pt-con-q2",
@@ -2556,11 +2944,11 @@ const PORTUGUES = [
           "foram / anexo",
           "foi / anexado",
           "foram / anexas",
-          "foi / anexa",
+          "foi / anexa"
         ],
         correta: 0,
         explicacao: "A) Certa: núcleo 'entrega' (singular feminino) → 'foi realizada'; 'anexas' concorda com 'cópias'. B) 'Foram' concordaria com 'documentos', que é complemento. C) 'Anexado' no masculino singular não concorda com 'cópias'. D) Mesmo erro do verbo no plural. E) 'Anexa' no singular não concorda com 'cópias'.",
-        banca: "Estilo Quadrix: concordância verbal e nominal juntas.",
+        banca: "Estilo Quadrix: concordância verbal e nominal juntas."
       },
       {
         id: "pt-con-q3",
@@ -2570,11 +2958,11 @@ const PORTUGUES = [
           "É proibida entrada de celulares na sala.",
           "É proibida a entrada de celulares na sala.",
           "São proibido a entrada de celulares na sala.",
-          "É proibidas a entrada de celulares na sala.",
+          "É proibidas a entrada de celulares na sala."
         ],
         correta: 2,
         explicacao: "A) Com artigo 'a', o particípio concorda: 'proibida'. B) Sem artigo, fica invariável: 'é proibido entrada'. C) Certa: 'é proibida a entrada'. D) Verbo e particípio não concordam. E) 'Entrada' é singular.",
-        banca: "Estilo FCC: 'é proibido' com e sem artigo.",
+        banca: "Estilo FCC: 'é proibido' com e sem artigo."
       },
       {
         id: "pt-con-q4",
@@ -2584,13 +2972,166 @@ const PORTUGUES = [
           "'matemática' é palavra feminina plural.",
           "o verbo sempre fica no plural depois de 'e'.",
           "o objeto direto está no plural.",
-          "trata-se de sujeito indeterminado.",
+          "trata-se de sujeito indeterminado."
         ],
         correta: 0,
         explicacao: "A) Certa: dois núcleos (português + matemática) antes do verbo → plural. B) 'Matemática' é singular. C) Nem sempre: depende do sujeito. D) Quem manda no verbo é o sujeito, não o objeto. E) O sujeito está determinado e expresso.",
-        banca: "Estilo Vunesp: sujeito composto.",
+        banca: "Estilo Vunesp: sujeito composto."
       },
+      {
+        id: "pt-concordancia-n1",
+        nivel: 1,
+        enunciado: "Complete: '___ dez minutos que o portal está fora do ar, e já ___ reclamações.'",
+        alternativas: [
+          "Fazem / há",
+          "Faz / hão",
+          "Faz / há",
+          "Fazem / hão",
+          "Fazem / existe"
+        ],
+        correta: 2,
+        explicacao: "A) 'fazer' indicando tempo fica no singular. B) 'haver' com sentido de existir não vai ao plural. C) Certa: tempo decorrido pede 'faz', e 'haver' no sentido de existir fica em 'há'. D) erra os dois verbos, que são impessoais. E) 'fazer' fica no singular, e 'existir' concordaria no plural: 'existem reclamações'.",
+        banca: "Estilo Vunesp: verbos impessoais."
+      },
+      {
+        id: "pt-concordancia-n2",
+        nivel: 1,
+        enunciado: "Assinale a frase correta quanto ao uso do 'se':",
+        alternativas: [
+          "Precisam-se de voluntários para a campanha.",
+          "Vende-se apartamentos na região central.",
+          "Tratam-se de casos raros na repartição.",
+          "Aluga-se salas para reuniões e cursos.",
+          "Publicaram-se os resultados do concurso."
+        ],
+        correta: 4,
+        explicacao: "A) há preposição 'de': o certo é 'precisa-se'. B) 'apartamentos são vendidos': o certo é 'vendem-se'. C) há preposição 'de': o certo é 'trata-se'. D) 'salas são alugadas': o certo é 'alugam-se'. E) Certa: 'os resultados foram publicados': o sujeito plural leva o verbo ao plural.",
+        banca: "Estilo FCC: 'se' apassivador e indeterminador."
+      },
+      {
+        id: "pt-concordancia-n3",
+        nivel: 2,
+        enunciado: "Em 'Deve haver muitas vagas neste edital', trocando 'haver' por 'existir', a forma correta é:",
+        alternativas: [
+          "Devem existir muitas vagas neste edital.",
+          "Deve existir muitas vagas neste edital.",
+          "Deve existirem muitas vagas neste edital.",
+          "Devem existirem muitas vagas neste edital.",
+          "Devem existe muitas vagas neste edital."
+        ],
+        correta: 0,
+        explicacao: "A) Certa: 'muitas vagas' passa a ser sujeito e leva o auxiliar ao plural. B) mantém o singular, que só vale para 'haver'. C) flexiona o verbo principal, quando quem flexiona é o auxiliar. D) flexiona os dois verbos; o principal fica no infinitivo. E) a locução pede infinitivo: 'existir'.",
+        banca: "Estilo FCC: haver e existir em locução."
+      },
+      {
+        id: "pt-concordancia-n4",
+        nivel: 2,
+        enunciado: "Assinale a frase em que a concordância verbal está correta:",
+        alternativas: [
+          "Cerca de vinte pessoas aguardava na recepção.",
+          "Mais de um candidato entregou a prova em branco.",
+          "Fui eu que fez a conferência dos documentos.",
+          "Já são uma hora no relógio do saguão.",
+          "Chegou ao setor os ofícios da secretaria."
+        ],
+        correta: 1,
+        explicacao: "A) o número 'vinte' leva ao plural: 'aguardavam'. B) Certa: 'mais de um' pede verbo no singular. C) com 'que', o verbo concorda com 'eu': 'fiz'. D) 'uma hora' é singular: 'já é uma hora'. E) o sujeito é 'os ofícios': 'chegaram'.",
+        banca: "Estilo Vunesp: casos especiais."
+      },
+      {
+        id: "pt-concordancia-n5",
+        nivel: 2,
+        enunciado: "Complete: 'Havia ___ erros no relatório, e a servidora ficou ___ irritada.'",
+        alternativas: [
+          "bastante / meia",
+          "bastantes / meia",
+          "bastante / meio",
+          "bastantes / meio",
+          "bastantes / meios"
+        ],
+        correta: 3,
+        explicacao: "A) 'bastante' acompanha substantivo e varia; 'meio', com sentido de 'um pouco', não. B) acerta a primeira, mas 'meio' modifica adjetivo e não varia. C) acerta a segunda, mas o certo é 'bastantes erros', como 'muitos erros'. D) Certa: 'muitos erros' vira 'bastantes erros', e 'um pouco irritada' vira 'meio irritada'. E) 'meio' não vai ao plural nem ao feminino antes de adjetivo.",
+        banca: "Estilo Quadrix: bastante e meio."
+      },
+      {
+        id: "pt-concordancia-n6",
+        nivel: 3,
+        texto: "Faltam dois dias para a prova. Já foi enviado aos candidatos os cartões de convocação, e não haverá mudanças de local. Cada um dos inscritos deve conferir seus dados na página do concurso.",
+        enunciado: "O trecho do aviso que contém erro de concordância é:",
+        alternativas: [
+          "Faltam dois dias para a prova.",
+          "Já foi enviado aos candidatos os cartões.",
+          "não haverá mudanças de local.",
+          "Cada um dos inscritos deve conferir.",
+          "conferir seus dados na página do concurso."
+        ],
+        correta: 1,
+        explicacao: "A) está correto: o sujeito é 'dois dias'. B) Certa: o sujeito é 'os cartões de convocação': 'já foram enviados'. C) está correto: 'haver' com sentido de existir fica no singular. D) está correto: 'cada um' pede singular. E) está correto: 'seus' concorda com 'dados'.",
+        banca: "Estilo FGV: erro em texto."
+      },
+      {
+        id: "pt-concordancia-n7",
+        nivel: 3,
+        enunciado: "Assinale a frase correta quanto à concordância nominal:",
+        alternativas: [
+          "É necessário a apresentação do documento.",
+          "É proibida entrada sem o crachá.",
+          "Seguem anexo as cópias do processo.",
+          "Hoje há menas pessoas na fila.",
+          "É necessária a presença do candidato."
+        ],
+        correta: 4,
+        explicacao: "A) com artigo, a expressão concorda: 'é necessária a apresentação'. B) sem artigo, fica invariável: 'é proibido entrada'. C) 'anexo' concorda com 'cópias': 'anexas'. D) 'menos' não varia; 'menas' não existe. E) Certa: o artigo 'a' antes de 'presença' pede a concordância no feminino.",
+        banca: "Estilo FCC: concordância nominal."
+      }
     ],
+    exemplos: [
+      {
+        titulo: "Exemplo resolvido passo a passo",
+        passos: [
+          "Frase: 'A divulgação dos gabaritos das provas ___ feita amanhã.' (será/serão)",
+          "Pergunte: o que será feito? 'A divulgação' — núcleo singular. 'Dos gabaritos das provas' é complemento, só para distrair.",
+          "Verbo no singular: 'será feita'. E o particípio concorda com 'divulgação' (feminino): 'feita'."
+        ],
+        resposta: "'A divulgação dos gabaritos das provas será feita amanhã.'",
+        porque: "Primeiro se acha o núcleo, depois se conjuga. 'Gabaritos' e 'provas' ficam fora da conta porque só completam 'divulgação'."
+      },
+      {
+        titulo: "Exemplo com pegadinha: haver, fazer e se",
+        passos: [
+          "Frase para corrigir: 'Fazem três meses que devem haver vagas e que se precisam de servidores.'",
+          "'Fazem três meses': fazer indicando tempo fica no singular. Corrija para 'Faz três meses'.",
+          "'Devem haver vagas': haver significa existir e trava o auxiliar. Corrija para 'deve haver vagas'.",
+          "'Se precisam de servidores': há preposição 'de', então o verbo fica no singular. Corrija para 'se precisa de servidores'."
+        ],
+        resposta: "'Faz três meses que deve haver vagas e que se precisa de servidores.'",
+        porque: "Nos três casos o plural parecia natural por causa da palavra vizinha. Nenhuma delas é sujeito."
+      },
+      {
+        titulo: "Exemplo no nível da prova: aviso com quatro verbos",
+        passos: [
+          "Aviso: 'Cerca de trinta candidatos ___ recurso, e mais de um ___ cópia da prova. Já ___ duas horas quando se ___ os envelopes.' Verbos: apresentar, pedir, ser, abrir (no passado).",
+          "'Cerca de trinta' traz número plural: 'apresentaram'.",
+          "'Mais de um' pede singular: 'pediu'.",
+          "Horas concordam com o número. No passado em andamento: 'eram duas horas'.",
+          "'Os envelopes foram abertos': há sujeito plural, então 'abriram'."
+        ],
+        resposta: "Apresentaram / pediu / eram / abriram.",
+        porque: "Cada lacuna tem uma regra própria. Resolver uma de cada vez evita que o plural da primeira contamine as outras."
+      }
+    ],
+    fontes: [
+      {
+        titulo: "Presidência da República: Manual de Redação, 2ª edição (haver, fazer, 'se', um dos que, quem, ser, anexo)",
+        url: "https://www.planalto.gov.br/ccivil_03/manual/2a_edi%C3%A7%C3%A3o_2002/manual2.htm",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "TCDF: Manual de Redação Oficial (mais de um, cerca de, percentuais, maioria de, bastante)",
+        url: "https://www2.tc.df.gov.br/wp-content/uploads/2017/07/ManualRedacao.pdf",
+        conferidoEm: "2026-12-28"
+      }
+    ]
   },
   {
     id: "pt-regencia-colocacao",
@@ -3291,80 +3832,367 @@ const MATEMATICA = [
     intro: "Porcentagem é fração com denominador 100 — e o jeito mais rápido de trabalhar com ela é o fator de multiplicação: aumento de 20% = multiplicar por 1,20; desconto de 20% = multiplicar por 0,80. Quem usa fator não erra aumento sucessivo, que é onde a banca mais pega candidato.",
     secoes: [
       {
-        titulo: "1. Porcentagem e fator de multiplicação",
+        tipo: "conceito",
+        titulo: "1. Porcentagem é uma conta sobre uma base",
         paragrafos: [
-          "20% de 350 = 0,20 × 350 = 70. Aumento de 20%: 350 × 1,20 = 420. Desconto de 20%: 350 × 0,80 = 280. Para descobrir a variação: (valor novo ÷ valor antigo − 1) × 100. De 200 para 250: 250/200 = 1,25 → aumento de 25%. De 250 para 200: 200/250 = 0,80 → desconto de 20%. Repare: subir 25% e descer 20% volta ao mesmo lugar — porcentagem depende da base, e a base muda.",
+          "20% de 350 é 0,20 × 350 = 70. A palavra 'de' indica a base: 20% de quê?",
+          "Fator de multiplicação junta tudo numa conta só. Aumento de 20%: ×1,20. Desconto de 20%: ×0,80.",
+          "Para achar a variação, divida o novo pelo antigo e tire 1. De 200 para 250: 250 ÷ 200 = 1,25, aumento de 25%. De 250 para 200: 200 ÷ 250 = 0,80, queda de 20%."
         ],
+        simples: "O preço inteiro vale 100%, ou 1. Subiu 20%, ficou 1,20. Caiu 20%, ficou 0,80.",
+        contraexemplo: "Subir de 200 para 250 é 25%, mas descer de 250 para 200 é 20%. A diferença é R$ 50 nos dois casos; o que mudou foi a base.",
+        checagem: {
+          pergunta: "Uma conta de R$ 60 subiu para R$ 75. Qual foi o aumento?",
+          resposta: "75 ÷ 60 = 1,25. Aumento de 25%."
+        },
+        tabela: {
+          colunas: [
+            "Situação",
+            "Fator",
+            "Sobre R$ 200"
+          ],
+          linhas: [
+            [
+              "aumento de 5%",
+              "1,05",
+              "R$ 210"
+            ],
+            [
+              "aumento de 30%",
+              "1,30",
+              "R$ 260"
+            ],
+            [
+              "desconto de 5%",
+              "0,95",
+              "R$ 190"
+            ],
+            [
+              "desconto de 30%",
+              "0,70",
+              "R$ 140"
+            ]
+          ]
+        }
       },
       {
-        titulo: "2. Aumentos e descontos sucessivos NÃO se somam",
+        tipo: "conceito",
+        titulo: "2. Como achar o valor original",
         paragrafos: [
-          "Produto de R$ 100 com aumento de 10% e depois outro de 10%: 100 × 1,10 = 110; 110 × 1,10 = 121. Aumento total de 21%, não 20%. Desconto de 20% seguido de desconto de 10%: 100 × 0,80 = 80; 80 × 0,90 = 72. Desconto total de 28%, não 30%. Aumento de 50% seguido de desconto de 50%: 100 × 1,5 = 150; 150 × 0,5 = 75. Não volta ao original! Multiplique os fatores, nunca some as porcentagens.",
+          "A questão dá o preço depois do desconto e pede o de antes. O valor conhecido já é uma parte do original.",
+          "Com desconto de 20%, o preço final é 80% do original: original × 0,80 = final. Para voltar, divida: original = final ÷ 0,80.",
+          "Com aumento, a ideia é a mesma. Se depois de subir 25% o preço é R$ 500, o original é 500 ÷ 1,25 = 400."
         ],
+        simples: "Para ir, multiplique pelo fator. Para voltar, divida pelo mesmo fator.",
+        contraexemplo: "Somar 20% de volta não funciona. Se o produto ficou em R$ 80 depois de 20% de desconto, 80 × 1,20 = 96, e o original era 80 ÷ 0,80 = 100.",
+        checagem: {
+          pergunta: "Com 10% de desconto, paguei R$ 180. Qual era o preço?",
+          resposta: "180 ÷ 0,90 = R$ 200. Confira: 10% de 200 são 20, e 200 − 20 = 180."
+        }
       },
       {
-        titulo: "3. Juros simples × compostos",
+        tipo: "conceito",
+        titulo: "3. Aumentos e descontos seguidos não se somam",
         paragrafos: [
-          "Juros simples: o juro é sempre sobre o capital inicial. J = C × i × t; montante M = C + J. Exemplo: R$ 1.000 a 2% ao mês por 5 meses: J = 1.000 × 0,02 × 5 = 100; M = 1.100. Juros compostos: o juro entra no capital e rende junto ('juros sobre juros'): M = C × (1+i)^t. Mesmos dados: M = 1.000 × 1,02⁵ ≈ 1.000 × 1,104 = R$ 1.104,08. Atenção às unidades: taxa ao mês pede tempo em meses; taxa ao ano, tempo em anos. Desconto comercial simples segue a mesma lógica dos juros simples sobre o valor nominal.",
+          "Cada porcentagem incide sobre o valor que já mudou. Por isso, multiplique os fatores.",
+          "Dois aumentos de 10%: 1,10 × 1,10 = 1,21, aumento total de 21%.",
+          "Desconto de 20% e depois de 10%: 0,80 × 0,90 = 0,72. Sobra 72%, desconto total de 28%.",
+          "Aumento de 50% e desconto de 50%: 1,50 × 0,50 = 0,75. O preço cai para 75% do original."
         ],
-        lista: [
-          "Taxa em decimal na fórmula: 2% = 0,02. Esquecer isso é o erro mais comum.",
-          "Juros simples cresce em linha reta; compostos, cada vez mais rápido.",
-          "Em prova sem calculadora, os compostos vêm com números redondos (10% por 2-3 períodos).",
-        ],
+        simples: "Multiplique os fatores e compare com 1. Passou de 1, aumentou. Ficou abaixo, caiu.",
+        contraexemplo: "A ordem não muda o resultado: 0,80 × 1,10 é igual a 1,10 × 0,80. O que não pode é somar as porcentagens.",
+        checagem: {
+          pergunta: "Dois descontos seguidos de 50% deixam o produto de graça?",
+          resposta: "Não. 0,50 × 0,50 = 0,25: ainda se paga 25% do preço."
+        }
       },
+      {
+        tipo: "conceito",
+        titulo: "4. Lucro sobre o custo e sobre a venda",
+        paragrafos: [
+          "Lucro é venda menos custo. A porcentagem depende da base que o enunciado escolher.",
+          "Comprei por R$ 80 e vendi por R$ 100: lucro de R$ 20. Sobre o custo: 20 ÷ 80 = 25%. Sobre a venda: 20 ÷ 100 = 20%."
+        ],
+        simples: "O dinheiro do lucro é o mesmo. Muda por quanto você divide.",
+        contraexemplo: "Se o enunciado diz 'lucro de 25% sobre a venda', não multiplique o custo por 1,25. O custo é 75% da venda: venda = custo ÷ 0,75.",
+        checagem: {
+          pergunta: "Custo de R$ 60 e venda de R$ 75. Qual é o lucro sobre o custo?",
+          resposta: "Lucro de R$ 15. 15 ÷ 60 = 25%."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Juros simples: achar juros, taxa, tempo ou capital",
+        paragrafos: [
+          "Nos juros simples, o juro de cada período incide sempre sobre o capital inicial: J = C × i × t. O montante é M = C + J.",
+          "R$ 1.000 a 2% ao mês por 5 meses: J = 1.000 × 0,02 × 5 = 100. M = 1.100.",
+          "A mesma fórmula acha o que falta. Taxa: i = J ÷ (C × t). Tempo: t = J ÷ (C × i). Capital: C = J ÷ (i × t).",
+          "Taxa e tempo precisam da mesma unidade. Em juros simples, 12% ao ano é o mesmo que 1% ao mês."
+        ],
+        simples: "Todo mês entra o mesmo valor. Descubra quanto rende por mês e o resto é multiplicação ou divisão.",
+        contraexemplo: "Usar 2 no lugar de 0,02 dá um juro cem vezes maior. Se R$ 1.000 a 2% ao mês renderam R$ 10.000, a taxa entrou errada.",
+        checagem: {
+          pergunta: "R$ 500 renderam R$ 60 em 4 meses, a juros simples. Qual é a taxa mensal?",
+          resposta: "Por mês: 60 ÷ 4 = 15. Taxa: 15 ÷ 500 = 0,03, ou 3% ao mês."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Juros compostos: juros sobre juros",
+        paragrafos: [
+          "Nos compostos, o juro entra no saldo e passa a render também: M = C × (1 + i)^t.",
+          "R$ 1.000 a 2% ao mês por 5 meses: M = 1.000 × 1,02⁵ ≈ 1.104,08. Nos simples, seriam R$ 1.100.",
+          "Em prova sem calculadora, os números costumam ser redondos: 1,1² = 1,21 e 1,1³ = 1,331.",
+          "Nos compostos, 1% ao mês não é 12% ao ano. Como 1,01¹² ≈ 1,1268, a taxa equivalente é cerca de 12,68% ao ano."
+        ],
+        simples: "É um aumento seguido de outro aumento. A mesma conta da seção 3, repetida t vezes.",
+        contraexemplo: "No primeiro período, simples e compostos dão o mesmo resultado. A diferença só aparece a partir do segundo.",
+        checagem: {
+          pergunta: "R$ 2.000 a 10% ao mês, compostos, por 2 meses. Qual é o montante?",
+          resposta: "2.000 × 1,21 = R$ 2.420."
+        },
+        tabela: {
+          colunas: [
+            "R$ 1.000 a 10% ao mês",
+            "Simples",
+            "Compostos"
+          ],
+          linhas: [
+            [
+              "1 mês",
+              "R$ 1.100",
+              "R$ 1.100"
+            ],
+            [
+              "2 meses",
+              "R$ 1.200",
+              "R$ 1.210"
+            ],
+            [
+              "3 meses",
+              "R$ 1.300",
+              "R$ 1.331"
+            ]
+          ]
+        }
+      }
     ],
-    exemplo: {
-      titulo: "Exemplo resolvido passo a passo",
-      passos: [
-        "Problema: 'Uma mercadoria de R$ 200 teve desconto de 20% e, depois, aumento de 10% sobre o novo preço. Qual o preço final?'",
-        "Desconto: 200 × 0,80 = 160.",
-        "Aumento sobre 160: 160 × 1,10 = 176.",
-        "Preço final R$ 176 — desconto líquido de 12%, não de 10%.",
-      ],
-      resposta: "R$ 176. Fatores multiplicados: 0,80 × 1,10 = 0,88.",
-    },
     macete: "Transforme toda porcentagem em fator (1,20 / 0,80) e multiplique. Sucessivo nunca se soma.",
     pegadinha: "'Aumentou 50% e depois caiu 50%, voltou ao preço original' — falso, e a banca adora. Cai para 75% do original, porque a queda é sobre a base maior.",
     fechamento: [
-      "Aumento de p% = ×(1+p/100); desconto de p% = ×(1−p/100).",
-      "Sucessivos: multiplique os fatores.",
-      "Simples: J = C·i·t. Compostos: M = C(1+i)^t. Taxa e tempo na mesma unidade.",
+      "Aumento de p%: ×(1 + p/100). Desconto de p%: ×(1 − p/100).",
+      "Para voltar ao original, divida pelo fator.",
+      "Seguidos: multiplique os fatores, nunca some.",
+      "Lucro: veja se a base é o custo ou a venda.",
+      "Simples: J = C × i × t. Compostos: M = C × (1 + i)^t.",
+      "Taxa em decimal, e taxa e tempo na mesma unidade."
     ],
     questoes: [
       {
         id: "mat-por-q1",
         enunciado: "Um produto de R$ 250 teve desconto de 20%. O preço final é:",
-        alternativas: ["R$ 230", "R$ 220", "R$ 200", "R$ 180", "R$ 50"],
+        alternativas: [
+          "R$ 230",
+          "R$ 220",
+          "R$ 200",
+          "R$ 180",
+          "R$ 50"
+        ],
         correta: 2,
         explicacao: "A) Descontou só R$ 20 (confundiu % com reais). B) Desconto de 12%. C) Certa: 250 × 0,80 = 200. D) Desconto de 28%. E) R$ 50 é o valor do desconto, não o preço final.",
-        banca: "Estilo Vunesp: desconto percentual.",
+        banca: "Estilo Vunesp: desconto percentual."
       },
       {
         id: "mat-por-q2",
         enunciado: "Um salário de R$ 2.000 teve aumento de 10% e, no ano seguinte, outro aumento de 10%. O novo salário é:",
-        alternativas: ["R$ 2.200", "R$ 2.400", "R$ 2.420", "R$ 2.500", "R$ 2.020"],
+        alternativas: [
+          "R$ 2.200",
+          "R$ 2.400",
+          "R$ 2.420",
+          "R$ 2.500",
+          "R$ 2.020"
+        ],
         correta: 2,
         explicacao: "A) Só um aumento. B) Somou 10%+10%=20% (erro clássico). C) Certa: 2.000 × 1,10 = 2.200; 2.200 × 1,10 = 2.420. D) Aumento de 25%. E) Aumento de 1%.",
-        banca: "Estilo FCC/Quadrix: aumentos sucessivos.",
+        banca: "Estilo FCC/Quadrix: aumentos sucessivos."
       },
       {
         id: "mat-por-q3",
         enunciado: "Apliquei R$ 1.500 a juros simples de 3% ao mês durante 4 meses. O montante é:",
-        alternativas: ["R$ 1.545", "R$ 1.590", "R$ 1.680", "R$ 1.800", "R$ 1.688,26"],
+        alternativas: [
+          "R$ 1.545",
+          "R$ 1.590",
+          "R$ 1.680",
+          "R$ 1.800",
+          "R$ 1.688,26"
+        ],
         correta: 2,
         explicacao: "A) Só um mês de juro. B) Juro de 2 meses. C) Certa: J = 1.500 × 0,03 × 4 = 180; M = 1.680. D) Seria 3% ao mês por ~6,7 meses ou taxa maior. E) Esse é o montante em juros compostos (1.500 × 1,03⁴) — a questão pede simples.",
-        banca: "Estilo Quadrix: juros simples × compostos.",
+        banca: "Estilo Quadrix: juros simples × compostos."
       },
       {
         id: "mat-por-q4",
         enunciado: "Um capital de R$ 1.000 aplicado a juros compostos de 10% ao mês, por 2 meses, rende montante de:",
-        alternativas: ["R$ 1.100", "R$ 1.200", "R$ 1.210", "R$ 1.020", "R$ 1.331"],
+        alternativas: [
+          "R$ 1.100",
+          "R$ 1.200",
+          "R$ 1.210",
+          "R$ 1.020",
+          "R$ 1.331"
+        ],
         correta: 2,
         explicacao: "A) Só um mês. B) Juros simples (sem juros sobre juros). C) Certa: 1.000 × 1,10 = 1.100; 1.100 × 1,10 = 1.210. D) Taxa de 1%. E) Seriam 3 meses de compostos.",
-        banca: "Estilo Quadrix/FCC: juros compostos.",
+        banca: "Estilo Quadrix/FCC: juros compostos."
       },
+      {
+        id: "mat-porcentagem-juros-n1",
+        nivel: 1,
+        enunciado: "Com desconto de 20%, um curso saiu por R$ 240. O preço sem desconto era:",
+        alternativas: [
+          "R$ 288",
+          "R$ 260",
+          "R$ 192",
+          "R$ 300",
+          "R$ 320"
+        ],
+        correta: 3,
+        explicacao: "A) soma 20% sobre 240, mas o desconto foi calculado sobre o preço original. B) soma 20 reais, confundindo porcentagem com valor em dinheiro. C) aplica outro desconto de 20%, em vez de desfazer o primeiro. D) Certa: 240 é 80% do original, e 240 ÷ 0,80 = 300. E) 20% de 320 são 64, e o preço final seria 256, não 240.",
+        banca: "Estilo Vunesp: valor original."
+      },
+      {
+        id: "mat-porcentagem-juros-n2",
+        nivel: 1,
+        enunciado: "Uma taxa passou de R$ 80 para R$ 100. O aumento foi de:",
+        alternativas: [
+          "20%",
+          "25%",
+          "80%",
+          "125%",
+          "15%"
+        ],
+        correta: 1,
+        explicacao: "A) divide 20 por 100, usando o valor novo como base. B) Certa: o aumento é de 20 sobre a base 80: 20 ÷ 80 = 0,25. C) divide 80 por 100, que mostra quanto o antigo representa do novo. D) é quanto o novo representa do antigo; falta tirar os 100% iniciais. E) com 15%, a taxa iria para 80 × 1,15 = 92.",
+        banca: "Estilo Vunesp: variação percentual."
+      },
+      {
+        id: "mat-porcentagem-juros-n3",
+        nivel: 2,
+        enunciado: "Um capital de R$ 2.000 rendeu R$ 240 em 6 meses, a juros simples. A taxa mensal foi de:",
+        alternativas: [
+          "2%",
+          "12%",
+          "1%",
+          "4%",
+          "20%"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: por mês são 240 ÷ 6 = 40, e 40 ÷ 2.000 = 0,02. B) é a taxa dos 6 meses juntos; falta dividir por 6. C) renderia 20 por mês, ou 120 em 6 meses. D) renderia 80 por mês, ou 480 em 6 meses. E) renderia 400 por mês; é erro de casa decimal.",
+        banca: "Estilo Quadrix: taxa em juros simples."
+      },
+      {
+        id: "mat-porcentagem-juros-n4",
+        nivel: 2,
+        enunciado: "Uma peça custou R$ 80 e foi vendida por R$ 100. O lucro sobre a venda e sobre o custo é, respectivamente, de:",
+        alternativas: [
+          "25% e 20%",
+          "20% e 20%",
+          "25% e 25%",
+          "80% e 125%",
+          "20% e 25%"
+        ],
+        correta: 4,
+        explicacao: "A) troca a ordem pedida: 25% é sobre o custo. B) usa a venda como base nas duas contas. C) usa o custo como base nas duas contas. D) compara os preços inteiros, em vez de comparar o lucro. E) Certa: o lucro é 20: 20 ÷ 100 = 20% sobre a venda, e 20 ÷ 80 = 25% sobre o custo.",
+        banca: "Estilo FCC: base do lucro."
+      },
+      {
+        id: "mat-porcentagem-juros-n5",
+        nivel: 2,
+        enunciado: "Um preço teve desconto de 10% e, em seguida, aumento de 30%. Em relação ao preço inicial, houve:",
+        alternativas: [
+          "aumento de 20%",
+          "aumento de 27%",
+          "aumento de 17%",
+          "aumento de 40%",
+          "redução de 17%"
+        ],
+        correta: 2,
+        explicacao: "A) soma −10 com +30, mas as bases são diferentes. B) é 30% de 90 (27), sem descontar os 10 perdidos antes. C) Certa: 0,90 × 1,30 = 1,17, ou seja, 17% acima do inicial. D) soma 10 e 30, como se os dois fossem aumentos. E) acerta o número, mas o fator 1,17 é maior que 1, então houve aumento.",
+        banca: "Estilo FCC: variações sucessivas."
+      },
+      {
+        id: "mat-porcentagem-juros-n6",
+        nivel: 3,
+        enunciado: "R$ 5.000 aplicados a 10% ao mês, a juros compostos, rendem em 3 meses juros de:",
+        alternativas: [
+          "R$ 1.500",
+          "R$ 1.655",
+          "R$ 6.655",
+          "R$ 1.050",
+          "R$ 1.331"
+        ],
+        correta: 1,
+        explicacao: "A) usa juros simples: 5.000 × 0,10 × 3. B) Certa: 5.000 × 1,331 = 6.655, e 6.655 − 5.000 = 1.655. C) é o montante; a pergunta pede só os juros. D) são os juros de 2 meses: 5.000 × 1,21 − 5.000. E) é o fator de 3 meses lido como dinheiro; 1,331 precisa multiplicar o capital.",
+        banca: "Estilo FCC: juros compostos."
+      },
+      {
+        id: "mat-porcentagem-juros-n7",
+        nivel: 3,
+        enunciado: "A juros simples de 4% ao mês, um capital dobra de valor em:",
+        alternativas: [
+          "50 meses",
+          "20 meses",
+          "18 meses",
+          "25 meses",
+          "40 meses"
+        ],
+        correta: 3,
+        explicacao: "A) em 50 meses o juro é 200% do capital, que triplica. B) em 20 meses o juro é só 80% do capital. C) é aproximadamente o tempo nos juros compostos. D) Certa: para dobrar, o juro precisa ser 100% do capital: 100 ÷ 4 = 25. E) em 40 meses o juro já é 160% do capital.",
+        banca: "Estilo FGV: tempo para dobrar."
+      }
     ],
+    exemplos: [
+      {
+        titulo: "Exemplo resolvido passo a passo",
+        passos: [
+          "Problema: 'Uma mercadoria de R$ 200 teve desconto de 20% e, depois, aumento de 10% sobre o novo preço. Qual o preço final?'",
+          "Desconto: 200 × 0,80 = 160.",
+          "Aumento sobre 160: 160 × 1,10 = 176.",
+          "Preço final R$ 176 — desconto líquido de 12%, não de 10%."
+        ],
+        resposta: "R$ 176. Fatores multiplicados: 0,80 × 1,10 = 0,88.",
+        porque: "O aumento incidiu sobre R$ 160, e não sobre R$ 200. Por isso o desconto líquido foi de 12%, e não de 10%."
+      },
+      {
+        titulo: "Exemplo com pegadinha: voltar ao preço original",
+        passos: [
+          "Problema: 'Depois de um aumento de 25%, uma taxa passou a custar R$ 150. Qual era o valor anterior?'",
+          "O valor novo é 125% do antigo: antigo × 1,25 = 150.",
+          "Divida: 150 ÷ 1,25 = 120.",
+          "Confira: 25% de 120 são 30, e 120 + 30 = 150.",
+          "Erro comum: tirar 25% de 150 (37,50) e responder R$ 112,50. Esses 25% seriam da base errada."
+        ],
+        resposta: "R$ 120.",
+        porque: "O aumento foi calculado sobre o valor antigo. Para desfazer, divide-se pelo fator, em vez de descontar a mesma porcentagem."
+      },
+      {
+        titulo: "Exemplo no nível da prova: simples contra compostos",
+        passos: [
+          "Problema: 'Ana aplicou R$ 4.000 a 10% ao mês por 3 meses, a juros compostos. Quanto ela ganhou a mais do que ganharia nos juros simples?'",
+          "Simples: J = 4.000 × 0,10 × 3 = 1.200.",
+          "Compostos: M = 4.000 × 1,1³ = 4.000 × 1,331 = 5.324. Juros: 5.324 − 4.000 = 1.324.",
+          "Diferença: 1.324 − 1.200 = 124."
+        ],
+        resposta: "R$ 124.",
+        porque: "A pergunta pede diferença de juros, então o capital precisa ser descontado do montante antes de comparar."
+      }
+    ],
+    fontes: [
+      {
+        titulo: "IMPA/OBMEP: Material Teórico, Matemática Financeira, Juros Simples e Compostos (2018)",
+        url: "https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/coves0w34rkk0.pdf",
+        conferidoEm: "2026-12-28"
+      }
+    ]
   },
   {
     id: "mat-equacoes",

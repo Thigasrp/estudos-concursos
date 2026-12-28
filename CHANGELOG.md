@@ -1,4 +1,6 @@
 # Changelog
+## Lições mais profundas e página de lição nova — 2026-12-28
+Conteúdo: Interpretação, Concordância e Porcentagem/Juros reescritas no formato aprofundado (conceito, linguagem simples, contraexemplo, checagem, 3 exemplos e fontes), com 35 questões novas no total do branch (513). Correção por alternativa em lista. Página de lição com sumário e cartão-resposta. Tabelas viram blocos no celular. Flashcards com fila fixa por sessão. Contraste de texto ajustado nos dois temas. Cache v33.
 ## Ranking concluído — 2026-12-28
 Liga dos estudos finalizada: lista ordenada no aparelho (sem depender de índice do Firestore), XP sincroniza sozinho ao estudar e ao abrir o ranking, quem já participava é renovado automaticamente na virada da semana, contagem de participantes da semana no card de Desempenho e dentro do ranking, posição própria mesmo fora dos 30 primeiros e itens ajustados para celular. Participar continua opcional, só apelido e XP visíveis. Cache v32. Contas, progresso, conteúdos, tutor e pedidos preservados.
 ## 2.2 — 2026-12-25
