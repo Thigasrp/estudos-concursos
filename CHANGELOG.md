@@ -1,4 +1,6 @@
 # Changelog
+## Ranking concluído — 2026-12-28
+Liga dos estudos finalizada: lista ordenada no aparelho (sem depender de índice do Firestore), XP sincroniza sozinho ao estudar e ao abrir o ranking, quem já participava é renovado automaticamente na virada da semana, contagem de participantes da semana no card de Desempenho e dentro do ranking, posição própria mesmo fora dos 30 primeiros e itens ajustados para celular. Participar continua opcional, só apelido e XP visíveis. Cache v32. Contas, progresso, conteúdos, tutor e pedidos preservados.
 ## 2.2 — 2026-12-25
 Novo concurso SERTPREV (Edital 01/2026, Avança SP): trilha completa de Analista Previdenciário (prova 07/03/2027 à tarde, 50 questões, mínimo de 50 pontos) e trilha introdutória de Técnico Administrativo Previdenciário (manhã, 40 questões), com 9 lições novas de específicos de RPPS e 36 questões autorais, simulados no formato real dos dois cargos, termômetro e comparador atualizados. Cache v26. Correção pedida em teste: alternativas embaralhadas e gabarito equilibrado entre as letras A–E no banco inteiro (antes 71% das respostas certas caíam na letra B) e dentro de cada simulado, com explicação comentada reordenada junto; questões Certo/Errado sem alteração. Contas, progresso, ranking, tutor e pedidos preservados.
 ## 2.1 — 2026-12-23

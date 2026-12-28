@@ -957,6 +957,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:2px so
 .rank-card h2{color:var(--ink);font-size:17px}
 .rank-card .muted{color:var(--muted)}
 .rank-card .eyebrow{color:var(--muted)}
+.rank-lista{display:grid;gap:8px;margin-top:14px}
+.rank-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.rank-item.eu{border-color:var(--brand);background:var(--brand-soft)}
+.rank-pos{font-weight:800;min-width:34px}
+.rank-nome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rank-xp{font-weight:800;white-space:nowrap}
+@media(max-width:480px){.rank-item{gap:8px;padding:10px 12px}.rank-pos{min-width:28px}}
 .cta-card{border-radius:8px}
 .empty-state{padding:20px;color:var(--muted);font-size:14px}
 .footer{color:var(--muted);font-size:13px;margin-top:32px}
@@ -12807,7 +12814,11 @@ render();
 
 <script>
 (function(){
-  function semanaAtual(){var d=new Date();var dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);return d.toISOString().slice(0,10)}
+  function semanaAtual(){
+    var d=new Date();var dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);
+    var m=('0'+(d.getMonth()+1)).slice(-2);var dd=('0'+d.getDate()).slice(-2);
+    return d.getFullYear()+'-'+m+'-'+dd;
+  }
   function xpTotal(){
     try{
       var feitas=Object.keys(progress.completed||{}).length;
@@ -12816,60 +12827,131 @@ render();
   }
   function liga(xp){return xp>=1000?'Diamante':xp>=600?'Ouro':xp>=300?'Prata':xp>=100?'Bronze':'Iniciante'}
   function esc2(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function logadoAgora(){return typeof currentUser!=='undefined'&&currentUser&&currentUser.uid&&!guestMode}
+  function dbPronto(){return typeof db!=='undefined'&&db}
+  var meuDoc=null;var meuUid=null;var sincronizando=false;var ultimoXpEnviado=null;
+
+  /* Sincroniza o XP de quem já entrou no ranking.
+     - Semana nova: renova sozinho, com a base no XP atual (semana começa do zero).
+     - Mesma semana: atualiza o XP da semana se o progresso mudou.
+     Quem nunca entrou não é incluído automaticamente: participar continua opcional. */
+  async function sincronizarMeuXp(){
+    if(sincronizando||!logadoAgora()||!dbPronto())return null;
+    if(typeof progress==='undefined'||!progress)return null;
+    sincronizando=true;
+    try{
+      var uid=currentUser.uid;
+      if(meuUid!==uid){meuUid=uid;meuDoc=null;ultimoXpEnviado=null}
+      if(!meuDoc){
+        var snap=await db.collection('ranking').doc(uid).get();
+        meuDoc=snap.exists?snap.data():null;
+        if(!meuDoc){sincronizando=false;return null}
+      }
+      var total=xpTotal();var semana=semanaAtual();
+      if(meuDoc.semana!==semana){
+        meuDoc={apelido:meuDoc.apelido,semana:semana,xpBase:total,xpTotal:total,xpSemana:0,updatedAt:Date.now()};
+        await db.collection('ranking').doc(uid).set(meuDoc);
+        ultimoXpEnviado=total;
+      }else if(total!==meuDoc.xpTotal||total!==ultimoXpEnviado){
+        meuDoc.xpTotal=total;
+        meuDoc.xpSemana=Math.max(0,total-(meuDoc.xpBase||0));
+        meuDoc.updatedAt=Date.now();
+        await db.collection('ranking').doc(uid).set(meuDoc);
+        ultimoXpEnviado=total;
+      }
+      sincronizando=false;
+      return meuDoc;
+    }catch(e){sincronizando=false;return null}
+  }
+
+  /* Atualiza sozinho quando o progresso muda: depois de salvar e a cada 20s. */
+  var timerSync=null;
+  function agendarSync(){
+    if(timerSync)clearTimeout(timerSync);
+    timerSync=setTimeout(function(){sincronizarMeuXp()},4000);
+  }
+  try{
+    if(typeof saveProgress==='function'){
+      var saveOriginal=saveProgress;
+      saveProgress=function(){var r=saveOriginal.apply(this,arguments);agendarSync();return r};
+    }
+  }catch(e){}
+  setInterval(function(){
+    if(logadoAgora()&&meuDoc&&xpTotal()!==ultimoXpEnviado)sincronizarMeuXp();
+  },20000);
+  /* Ao entrar na conta, já renova/atualiza se a pessoa participa. */
+  var tentativas=0;
+  var esperaLogin=setInterval(function(){
+    tentativas++;
+    if(logadoAgora()&&dbPronto()&&typeof progress!=='undefined'&&progress){
+      clearInterval(esperaLogin);sincronizarMeuXp();
+    }else if(tentativas>60)clearInterval(esperaLogin);
+  },2000);
+
   async function abrirRanking(){
     var fundo=document.createElement('div');
     fundo.style.cssText='position:fixed;inset:0;background:rgba(20,10,40,.55);z-index:80;overflow:auto;padding:18px 12px';
     fundo.innerHTML='<div class="card" style="max-width:640px;margin:24px auto;padding:24px">'
       +'<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><p class="eyebrow">Ranking da semana</p><h2 style="margin:.2em 0">Liga dos estudos</h2>'
-      +'<p class="muted">XP: lição concluída vale 50, questão respondida vale 5, simulado vale 100. Zera toda segunda. Só entra quem quiser, com apelido.</p></div>'
+      +'<p class="muted">XP: lição concluída vale 50, questão respondida vale 5, simulado vale 100. Zera toda segunda. Só entra quem quiser, com apelido. O XP atualiza sozinho conforme você estuda.</p></div>'
       +'<button class="btn small" id="rankFechar" type="button">Fechar</button></div>'
       +'<div id="rankCorpo"><p class="muted">Carregando…</p></div></div>';
     document.body.appendChild(fundo);
     fundo.querySelector('#rankFechar').onclick=function(){fundo.remove()};
     fundo.addEventListener('click',function(e){if(e.target===fundo)fundo.remove()});
     var corpo=fundo.querySelector('#rankCorpo');
-    var logado=typeof currentUser!=='undefined'&&currentUser&&currentUser.uid&&!guestMode;
-    if(typeof db==='undefined'||!db){corpo.innerHTML='<p class="muted">Ranking indisponível agora. Tente com internet.</p>';return}
+    var logado=logadoAgora();
+    if(!dbPronto()){corpo.innerHTML='<p class="muted">Ranking indisponível agora. Tente com internet.</p>';return}
     try{
-      var snap=await db.collection('ranking').where('semana','==',semanaAtual()).orderBy('xpSemana','desc').limit(30).get();
+      if(logado)await sincronizarMeuXp();
+      /* Sem orderBy: a ordenação é feita aqui, sem precisar de índice no Firestore. */
+      var snap=await db.collection('ranking').where('semana','==',semanaAtual()).get();
       var lista=[];snap.forEach(function(doc){lista.push(Object.assign({id:doc.id},doc.data()))});
-      var eu=logado?lista.find(function(r){return r.id===currentUser.uid}):null;
+      lista.sort(function(a,b){return (b.xpSemana||0)-(a.xpSemana||0)||String(a.apelido||'').localeCompare(String(b.apelido||''))});
+      var totalSemana=lista.length;
+      var posicaoEu=-1;
+      if(logado){for(var i=0;i<lista.length;i++){if(lista[i].id===currentUser.uid){posicaoEu=i;break}}}
+      var eu=posicaoEu>=0?lista[posicaoEu]:null;
+      var mostrar=lista.slice(0,30);
       var html='';
+      html+='<p class="muted" style="margin:4px 0 0"><strong>'+totalSemana+(totalSemana===1?' pessoa participando':' pessoas participando')+' nesta semana.</strong></p>';
       if(!lista.length)html+='<p class="muted">Ninguém entrou ainda nesta semana. Seja a primeira pessoa da liga.</p>';
-      html+='<div class="rank-lista">'+lista.map(function(r,i){
+      html+='<div class="rank-lista">'+mostrar.map(function(r,i){
         var medalha=(i+1)+'º';
         return '<div class="rank-item'+(eu&&r.id===eu.id?' eu':'')+'"><span class="rank-pos">'+medalha+'</span>'
           +'<span class="rank-nome">'+esc2(r.apelido)+(eu&&r.id===eu.id?' (você)':'')+'</span>'
           +'<span class="liga">'+liga(r.xpSemana||0)+'</span><span class="rank-xp">'+(r.xpSemana||0)+' XP</span></div>';
       }).join('')+'</div>';
+      if(eu&&posicaoEu>=30)html+='<p class="muted" style="margin-top:12px">Você está em '+(posicaoEu+1)+'º lugar, com '+(eu.xpSemana||0)+' XP nesta semana.</p>';
+      if(totalSemana>30)html+='<p class="small muted" style="margin-top:8px">Mostrando os 30 primeiros de '+totalSemana+' participantes.</p>';
       if(!logado)html+='<p class="muted" style="margin-top:16px">Entre com sua conta pra participar do ranking.</p>';
-      else if(eu)html+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn primary" id="rankAtualizar" type="button">Atualizar meu XP ('+xpTotal()+' no total)</button>'
-        +'<button class="btn danger" id="rankSair" type="button">Sair do ranking</button></div>';
+      else if(eu)html+='<p class="small muted" style="margin-top:16px">Seu XP total é '+xpTotal()+'. O XP da semana atualiza sozinho quando você estuda, sem precisar clicar em nada.</p>'
+        +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn danger" id="rankSair" type="button">Sair do ranking</button></div>';
       else html+='<div style="margin-top:18px"><label style="font-weight:800">Seu apelido no ranking<br>'
         +'<input id="rankApelido" maxlength="24" placeholder="Ex.: Thiago RP" style="width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)"></label>'
         +'<button class="btn primary" id="rankEntrar" type="button" style="width:100%;margin-top:12px">Entrar no ranking</button>'
         +'<p class="small muted">Só o apelido e o XP ficam visíveis. E-mail e progresso detalhado continuam privados. Dá pra sair quando quiser.</p></div>';
       corpo.innerHTML=html;
-      async function gravar(apelido,base){
-        var total=xpTotal();
-        await db.collection('ranking').doc(currentUser.uid).set({
-          apelido:apelido,semana:semanaAtual(),xpBase:base,xpTotal:total,
-          xpSemana:Math.max(0,total-base),updatedAt:Date.now()});
-        fundo.remove();abrirRanking();
-      }
       var entrar=corpo.querySelector('#rankEntrar');
       if(entrar)entrar.onclick=async function(){
         var ap=corpo.querySelector('#rankApelido').value.trim();
         if(ap.length<2){alert('Escolha um apelido com pelo menos 2 letras.');return}
         entrar.disabled=true;entrar.textContent='Entrando…';
-        try{await gravar(ap,xpTotal())}catch(e){alert('Não consegui entrar no ranking agora. Tente de novo em instantes.');entrar.disabled=false;entrar.textContent='Entrar no ranking'}
+        try{
+          var total=xpTotal();
+          meuDoc={apelido:ap,semana:semanaAtual(),xpBase:total,xpTotal:total,xpSemana:0,updatedAt:Date.now()};
+          meuUid=currentUser.uid;ultimoXpEnviado=total;
+          await db.collection('ranking').doc(currentUser.uid).set(meuDoc);
+          fundo.remove();abrirRanking();
+        }catch(e){alert('Não consegui entrar no ranking agora. Tente de novo em instantes.');entrar.disabled=false;entrar.textContent='Entrar no ranking'}
       };
-      var atualizar=corpo.querySelector('#rankAtualizar');
-      if(atualizar)atualizar.onclick=function(){gravar(eu.apelido,eu.xpBase||0)};
       var sair=corpo.querySelector('#rankSair');
-      if(sair)sair.onclick=async function(){await db.collection('ranking').doc(currentUser.uid).delete();fundo.remove();abrirRanking()};
+      if(sair)sair.onclick=async function(){
+        await db.collection('ranking').doc(currentUser.uid).delete();
+        meuDoc=null;ultimoXpEnviado=null;fundo.remove();abrirRanking();
+      };
     }catch(e){
-      corpo.innerHTML='<p class="muted">O ranking ainda está sendo liberado. Tente de novo em instantes.</p>';
+      corpo.innerHTML='<p class="muted">Não consegui carregar o ranking agora. Confira sua internet e tente de novo em instantes.</p>';
     }
   }
   function montarCard(){
@@ -12880,10 +12962,16 @@ render();
     sec.className='card cta-card rank-card';sec.id='rankCard';
     sec.innerHTML='<div><p class="eyebrow">Liga dos estudos</p>'
       +'<h2>Ranking da semana</h2>'
-      +'<p class="muted" style="margin-bottom:0">Ganhe XP concluindo lições, respondendo questões e fazendo simulados. Suba de liga: Iniciante, Bronze, Prata, Ouro e Diamante. Participar é opcional, com apelido.</p></div>'
+      +'<p class="muted" style="margin-bottom:0">Ganhe XP concluindo lições, respondendo questões e fazendo simulados. Suba de liga: Iniciante, Bronze, Prata, Ouro e Diamante. Participar é opcional, com apelido. <span id="rankCount"></span></p></div>'
       +'<button class="btn accent" type="button" id="rankAbrir">Ver ranking</button>';
     kpi.after(sec);
     sec.querySelector('#rankAbrir').onclick=abrirRanking;
+    if(dbPronto()){
+      db.collection('ranking').where('semana','==',semanaAtual()).get().then(function(snap){
+        var el=document.getElementById('rankCount');
+        if(el)el.textContent=snap.size===1?'1 pessoa participando nesta semana.':snap.size+' pessoas participando nesta semana.';
+      }).catch(function(){});
+    }
   }
   new MutationObserver(montarCard).observe(document.body,{childList:true,subtree:true});
   montarCard();
