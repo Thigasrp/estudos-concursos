@@ -13769,19 +13769,21 @@ function cartoesGerados(){
     {id:"auto-"+l.id+"-resumo",frente:"Resuma com suas palavras: "+l.titulo,verso:(l.fechamento||[]).join(" · "),materia:l.materia,licaoId:l.id}
   ]);
 }
-let flashIdx=0,flashAberto=false;
+let flashIdx=0,flashAberto=false,flashFila=null;
+window.addEventListener("hashchange",()=>{if(location.hash!=="#/flashcards"){flashIdx=0;flashAberto=false;flashFila=null;}});
 function renderFlashcards(){
   const devidas=revisoesDevidas();
-  const vencimento={};devidas.forEach(({licao,r})=>{vencimento[licao.id]=r.due;});
-  const cartoes=cartoesGerados().concat(progress.flashcards||[])
-    .map((c,i)=>({c,i})).sort((a,b)=>{
-      const da=a.c.licaoId&&vencimento[a.c.licaoId]!=null?vencimento[a.c.licaoId]:null;
-      const db=b.c.licaoId&&vencimento[b.c.licaoId]!=null?vencimento[b.c.licaoId]:null;
-      if(da!=null&&db!=null)return da-db||a.i-b.i;
-      if(da!=null)return -1;
-      if(db!=null)return 1;
-      return a.i-b.i;
-    }).map(x=>x.c);
+  const todos=cartoesGerados().concat(progress.flashcards||[]);
+  /* A fila fica fixa durante a sessão: avaliar um cartão muda a data de revisão e não pode reordenar o que falta ver. */
+  if(!flashFila||flashIdx>=flashFila.length||(flashIdx===0&&!flashAberto)){
+    const vencimento={};devidas.forEach(({licao,r})=>{vencimento[licao.id]=r.due;});
+    const prazo=c=>c.licaoId&&vencimento[c.licaoId]!=null?vencimento[c.licaoId]:Infinity;
+    flashFila=todos.map((c,i)=>({id:c.id,i,p:prazo(c)})).sort((a,b)=>a.p===b.p?a.i-b.i:a.p-b.p).map(x=>x.id);
+    flashIdx=0;
+  }
+  const porIdFlash=Object.fromEntries(todos.map(c=>[c.id,c]));
+  flashFila=flashFila.filter((id,i)=>porIdFlash[id]||i<flashIdx).concat(todos.map(c=>c.id).filter(id=>!flashFila.includes(id)));
+  const cartoes=flashFila.map(id=>porIdFlash[id]||todos[0]);
   const card=cartoes[flashIdx%cartoes.length];
   shell("Flashcards",cabecalho("Flashcards e revisão",devidas.length?devidas.length+" revisões vencidas esperando você.":"Nenhuma revisão vencida agora. Aproveite para adiantar cartões.")+
   (devidas.length?'<section class="ov-section"><div class="list-card">'+devidas.slice(0,8).map(({licao})=>'<div class="list-row"><div class="grow"><strong>'+esc2(licao.titulo)+'</strong><div class="sub">'+esc2(MATERIAS[licao.materia].nome)+'</div></div><a class="btn small" href="#/licao/'+licao.id+'">Revisar lição</a></div>').join("")+'</div></section>':"")+
