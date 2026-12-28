@@ -1,4 +1,6 @@
 # Changelog
+## Segunda leva de lições aprofundadas — 2026-12-28
+Regência e colocação, Pontuação, Regra de três, Raciocínio lógico e Excel reescritas no formato aprofundado. Direito Tributário dividido: alicerces e uma lição nova de Direito Previdenciário (rec-previdenciario). Total: 104 lições e 564 questões. Correções: gabarito de regência com "Informei-lhe de que" (alternativa reescrita), anistia retirada da lista de extinção do crédito (é exclusão, CTN art. 175) e novidades da LC 236/2026. Cache v34.
 ## Lições mais profundas e página de lição nova — 2026-12-28
 Conteúdo: Interpretação, Concordância e Porcentagem/Juros reescritas no formato aprofundado (conceito, linguagem simples, contraexemplo, checagem, 3 exemplos e fontes), com 35 questões novas no total do branch (513). Correção por alternativa em lista. Página de lição com sumário e cartão-resposta. Tabelas viram blocos no celular. Flashcards com fila fixa por sessão. Contraste de texto ajustado nos dois temas. Cache v33.
 ## Ranking concluído — 2026-12-28

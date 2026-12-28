@@ -3144,39 +3144,138 @@ const PORTUGUES = [
     intro: "Regência é a relação entre o verbo (ou nome) e o complemento dele, com ou sem preposição. Alguns verbos mudam de sentido conforme a preposição — e é exatamente aí que a banca cobra. Colocação pronominal é onde o pronome oblíquo (me, te, se, o, a, lhe) fica em relação ao verbo: antes (próclise), depois (ênclise) ou no meio (mesóclise).",
     secoes: [
       {
-        titulo: "1. Verbos que mudam de sentido com a preposição",
+        tipo: "conceito",
+        titulo: "1. O que é regência",
         paragrafos: [
-          "Assistir a = presenciar ('assistiu à aula'); assistir = ajudar ('o médico assistiu o paciente'); assistir em = morar. Aspirar a = desejar ('aspira ao cargo'); aspirar = cheirar/inalar ('aspirou o perfume'). Visar a = ter como objetivo ('visa à aprovação'); visar = mirar/pôr visto ('visou o documento'). Querer a = estimar ('quero bem a você'); querer = desejar ('quero o cargo'). Implicar = acarretar, sem preposição ('o erro implicou eliminação' — errado: 'implicou em'). Preferir é 'preferir X a Y', nunca 'preferir X do que Y' nem 'mais preferir': 'prefiro português a matemática'. Obedecer/desobedecer pedem 'a': 'obedeceu ao edital'. Chegar/ir pedem 'a', não 'em': 'chegou à sala', 'foi ao trabalho' (na fala a gente diz 'chegou na sala', na prova é 'à sala').",
+          "Regência é a ligação entre uma palavra e o complemento que ela pede. Alguns verbos pedem o complemento direto, sem preposição: 'comprei o livro'. Outros exigem preposição: 'gosto do livro'.",
+          "Para descobrir, faça a pergunta com o verbo. Quem gosta, gosta de alguma coisa. Quem obedece, obedece a alguma coisa. A preposição que aparece na pergunta tem de aparecer na frase.",
+          "Quando a preposição exigida é 'a' e o complemento feminino vem com artigo, nasce a crase: 'obedeceu à norma'."
         ],
+        simples: "O verbo escolhe a preposição. Você só confere se ela está lá.",
+        contraexemplo: "O ouvido engana. 'Assisti o jogo' soa normal na conversa, mas a norma-padrão pede 'assisti ao jogo'.",
+        checagem: {
+          pergunta: "Complete: 'O servidor desobedeceu ___ regulamento.'",
+          resposta: "'Ao regulamento'. Quem desobedece, desobedece a alguma coisa: a + o = ao."
+        }
       },
       {
-        titulo: "2. Regência nominal: nomes também pedem preposição",
+        tipo: "conceito",
+        titulo: "2. Verbos que mudam de sentido",
         paragrafos: [
-          "Alguns nomes têm preposição fixa: apto a, capaz de, favorável a, contrário a, dependente de, semelhante a, diferente de, grato a, ansioso por. A banca troca a preposição do nome do mesmo jeito que troca a do verbo. Se o nome vem de verbo, costuma herdar a regência dele: 'aspiração ao cargo' (aspirar a), 'obediência ao edital' (obedecer a).",
+          "Alguns verbos têm dois sentidos e duas regências. A banca usa a preposição de um com o sentido do outro.",
+          "Assistir: presenciar pede 'a' ('assisti à aula'). No sentido de ajudar, o mais comum é sem preposição ('o médico assistiu o paciente'), embora 'assistir ao paciente' também seja aceito.",
+          "Aspirar: desejar pede 'a' ('aspira ao cargo'); respirar não pede ('aspirou o pó').",
+          "Visar: ter como objetivo pede 'a' ('visa ao cargo'); mirar ou dar visto não pede ('visou o passaporte'). Antes de infinitivo, a preposição pode cair: 'visa melhorar o serviço'."
         ],
+        simples: "Mudou o sentido, confira a preposição.",
+        contraexemplo: "Com esses verbos no sentido de presenciar e desejar, não se usa 'lhe' para coisa. Diga 'assisti a ele' (ao filme) e 'aspiro a ele' (ao cargo).",
+        checagem: {
+          pergunta: "'O fiscal visou o documento' está certo ou errado?",
+          resposta: "Certo, se ele pôs o visto no documento. Se a ideia fosse ter o documento como objetivo, seria 'visou ao documento'."
+        },
+        tabela: {
+          colunas: [
+            "Verbo",
+            "Com 'a'",
+            "Sem preposição"
+          ],
+          linhas: [
+            [
+              "assistir",
+              "presenciar: assisti ao jogo",
+              "ajudar: assistiu o doente"
+            ],
+            [
+              "aspirar",
+              "desejar: aspira à vaga",
+              "respirar: aspirou a fumaça"
+            ],
+            [
+              "visar",
+              "ter por objetivo: visa ao lucro",
+              "mirar ou dar visto: visou o alvo"
+            ]
+          ]
+        }
       },
       {
-        titulo: "3. Colocação pronominal: as palavras que puxam o pronome para antes",
+        tipo: "conceito",
+        titulo: "3. Verbos que a fala erra",
         paragrafos: [
-          "Regra prática: certas palavras 'atraem' o pronome para antes do verbo (próclise): negação (não, nunca, jamais), advérbios (já, sempre, aqui), pronomes relativos/interrogativos/indefinidos (que, quem, alguém, tudo), conjunções subordinativas (quando, embora, porque) e preposição 'em' + gerúndio. Exemplos: 'não me avisaram', 'quem te chamou?', 'quando se inscreveu'. Sem palavra atrativa, e principalmente no início de frase, usa-se ênclise (pronome depois, com hífen): 'avisaram-me', 'inscreveu-se'. Nunca comece frase com pronome oblíquo átono na norma culta: 'me avisaram' é fala coloquial; na prova, 'avisaram-me'. Mesóclise é pronome no meio do verbo no futuro: 'avisar-me-ão', 'dir-lhe-ei' — aparece pouco, mas a FCC gosta de reconhecer. Com verbo no infinitivo ou gerúndio, as duas colocações costumam ser aceitas: 'para me avisar' / 'para avisar-me'.",
+          "Preferir: 'prefiro uma coisa a outra'. Não aceita 'do que' nem 'mais'.",
+          "Obedecer e desobedecer: sempre com 'a'.",
+          "Implicar, no sentido de causar: sem preposição. 'O atraso implica multa.'",
+          "Chegar e ir: com 'a'. 'Cheguei ao trabalho', 'fui ao banco'.",
+          "Informar tem duas construções: informar alguém de algo ou informar algo a alguém. Use uma ou outra, nunca as duas preposições juntas."
         ],
+        simples: "Informar é uma troca: ou a pessoa vai sem preposição, ou a informação vai sem preposição.",
+        contraexemplo: "'Informei-lhe de que o prazo mudou' está errado: 'lhe' já vale 'a ele', e o 'de' cria uma segunda preposição. O certo é 'informei-lhe que' ou 'informei-o de que'.",
+        checagem: {
+          pergunta: "Corrija: 'Prefiro mais estudar cedo do que à noite.'",
+          resposta: "'Prefiro estudar cedo a estudar à noite.' Saem o 'mais' e o 'do que'; entra 'a'."
+        },
+        lista: [
+          "Informei o candidato do resultado.",
+          "Informei o resultado ao candidato.",
+          "Informei-o de que passou.",
+          "Informei-lhe que passou."
+        ]
       },
+      {
+        tipo: "conceito",
+        titulo: "4. Regência com pronome relativo",
+        paragrafos: [
+          "Quando a frase tem 'que', 'quem' ou 'o qual', a preposição do verbo vai para antes do pronome.",
+          "'Este é o cargo a que aspiro': quem aspira, aspira a. 'O livro de que gosto': quem gosta, gosta de. 'A pessoa em quem confio': quem confia, confia em.",
+          "Para testar, desmonte a frase: 'aspiro ao cargo', 'gosto do livro', 'confio na pessoa'."
+        ],
+        simples: "Ache o verbo que vem depois do 'que'. A preposição dele aparece antes do 'que'.",
+        contraexemplo: "Nem todo verbo pede preposição. 'O livro de que comprei' está errado, porque quem compra, compra alguma coisa: 'o livro que comprei'.",
+        checagem: {
+          pergunta: "Complete: 'As regras ___ devemos obedecer estão no edital.'",
+          resposta: "'A que'. Quem obedece, obedece a: 'as regras a que devemos obedecer'."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Pronome antes ou depois do verbo",
+        paragrafos: [
+          "Ênclise é o pronome depois do verbo: 'avisaram-me'. É a posição de quem começa a frase, porque a norma-padrão não abre período com pronome átono.",
+          "Próclise é o pronome antes do verbo: 'não me avisaram'. Ela acontece quando existe uma palavra que atrai o pronome.",
+          "Atraem: palavras negativas (não, nunca, ninguém), advérbios sem vírgula depois (já, sempre, hoje), relativos (que, quem, onde), interrogativos, indefinidos (tudo, alguém) e conjunções subordinativas (quando, se, porque, embora)."
+        ],
+        simples: "Procure o ímã antes do verbo. Achou, o pronome vem para a frente. Não achou e a frase começa ali, o pronome fica atrás.",
+        contraexemplo: "Vírgula depois do advérbio corta a atração: 'Hoje, disseram-me a verdade.' Sem vírgula: 'Hoje me disseram a verdade.'",
+        checagem: {
+          pergunta: "Qual é a forma correta: 'Quando avisaram-me' ou 'Quando me avisaram'?",
+          resposta: "'Quando me avisaram'. 'Quando' é conjunção subordinativa e atrai o pronome."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Futuro e locução verbal",
+        paragrafos: [
+          "Com verbo no futuro do presente ou do pretérito, nunca use ênclise. Sem palavra atrativa no início da frase, o pronome entra no meio: 'avisar-te-ei', 'dir-lhe-ia'. É a mesóclise.",
+          "Se houver palavra atrativa, a próclise vence: 'não te avisarei', e nunca 'não avisar-te-ei'.",
+          "Com particípio (avisado, feito, dito), o pronome não vem depois dele. 'Tinham-me avisado' está certo; 'tinham avisado-me' está errado.",
+          "Com infinitivo no fim da locução, o pronome pode vir depois dele: 'vou dizer-lhe', 'não vou dizer-lhe'."
+        ],
+        simples: "Futuro: no meio ou antes. Particípio: nunca depois.",
+        contraexemplo: "'Avisarei-te amanhã' parece formal, mas é erro. Futuro não aceita pronome no fim.",
+        checagem: {
+          pergunta: "Corrija: 'Tinham enviado-lhe o ofício.'",
+          resposta: "'Tinham-lhe enviado o ofício.' O pronome não fica depois do particípio."
+        }
+      }
     ],
-    exemplo: {
-      titulo: "Exemplo resolvido passo a passo",
-      passos: [
-        "Frase: 'Ele aspira o cargo de escriturário e prefere Sertãozinho do que Ribeirão.' Ache os dois erros.",
-        "Aspirar no sentido de desejar pede 'a': 'aspira ao cargo'. Sem preposição, 'aspirar' é cheirar.",
-        "Preferir é 'preferir X a Y': 'prefere Sertãozinho a Ribeirão'. 'Do que' e 'mais' não combinam com preferir.",
-      ],
-      resposta: "'Ele aspira ao cargo de escriturário e prefere Sertãozinho a Ribeirão.'",
-    },
-    macete: "Preferir nunca vem com 'do que' nem com 'mais'. Assistir/aspirar/visar com 'a' = sentido figurado (presenciar, desejar, objetivar); sem 'a' = sentido concreto.",
-    pegadinha: "'Implicou em eliminação' é erro plantado clássico: implicar (acarretar) é transitivo direto, sem preposição. E 'chegou na sala' na prova vira 'chegou à sala'.",
+    macete: "Pergunte ao verbo: quem obedece, obedece a quê? Quem gosta, gosta de quê? A preposição da pergunta tem de estar na frase.",
+    pegadinha: "'Informei-lhe de que' e 'implicou em' parecem linguagem formal, mas são erros. A banca usa a aparência de formalidade como isca.",
     fechamento: [
-      "Assistir a, aspirar a, visar a, obedecer a, chegar a: preposição 'a' muda/marca o sentido.",
-      "Preferir X a Y. Implicar sem preposição.",
-      "Palavra atrativa (não, que, quando, já) puxa o pronome para antes do verbo.",
+      "Assistir a (presenciar), aspirar a (desejar), visar a (objetivar), obedecer a, chegar a.",
+      "Preferir uma coisa a outra. Implicar, no sentido de causar, sem preposição.",
+      "Informar alguém de algo ou algo a alguém.",
+      "A preposição do verbo vem antes do relativo: 'o cargo a que aspiro'.",
+      "Palavra atrativa puxa o pronome para antes. Futuro não aceita ênclise, e particípio também não."
     ],
     questoes: [
       {
@@ -3187,11 +3286,11 @@ const PORTUGUES = [
           "O erro implicou em sua eliminação definitiva do concurso público prestado.",
           "Ela aspira ao cargo de assistente administrativo do órgão.",
           "Chegamos na sala dez minutos antes do início da prova escrita.",
-          "Ele assistiu o filme ontem à noite.",
+          "Ele assistiu o filme ontem à noite."
         ],
         correta: 2,
         explicacao: "A) Preferir pede a construção com 'a': prefere matemática a português, e não 'do que'. B) Implicar, no sentido de acarretar, não pede preposição: implicou sua eliminação. C) Certa: aspirar a significa desejar, e a regência com 'ao cargo' está correta. D) Chegar pede a preposição 'a': chegamos à sala, e não 'na sala'. E) Assistir, no sentido de presenciar, pede 'a': assistiu ao filme.",
-        banca: "Estilo FCC/Vunesp: regência verbal clássica.",
+        banca: "Estilo FCC/Vunesp: regência verbal clássica."
       },
       {
         id: "pt-reg-q2",
@@ -3201,11 +3300,11 @@ const PORTUGUES = [
           "Não avisaram-me sobre a mudança da data.",
           "Avisaram-me sobre a mudança da data da prova.",
           "Quem avisou-me sobre a mudança?",
-          "Quando avisaram-me, já era tarde.",
+          "Quando avisaram-me, já era tarde."
         ],
         correta: 2,
         explicacao: "A) Frase não começa com pronome átono na norma culta. B) 'Não' atrai o pronome: 'não me avisaram'. C) Certa: sem atrativo, ênclise. D) 'Quem' atrai: 'quem me avisou?'. E) 'Quando' atrai: 'quando me avisaram'.",
-        banca: "Estilo Quadrix/FCC: próclise e ênclise.",
+        banca: "Estilo Quadrix/FCC: próclise e ênclise."
       },
       {
         id: "pt-reg-q3",
@@ -3215,11 +3314,11 @@ const PORTUGUES = [
           "ao / à",
           "ao / na",
           "o / à",
-          "no / à",
+          "no / à"
         ],
         correta: 1,
         explicacao: "A) Obedecer pede 'a' e chegar pede 'a'. B) Certa: 'obedeceu ao edital', 'chegou à sala' (com crase). C) 'Chegou na sala' é coloquial. D) 'Obedeceu o edital' falta a preposição. E) 'Obedeceu no edital' não existe.",
-        banca: "Estilo Vunesp: regência + crase na mesma questão.",
+        banca: "Estilo Vunesp: regência + crase na mesma questão."
       },
       {
         id: "pt-reg-q4",
@@ -3229,13 +3328,164 @@ const PORTUGUES = [
           "O enfermeiro assistiu o paciente durante a noite.",
           "Ele assiste em Ribeirão Preto há anos.",
           "Assistimos à aula de revisão no sábado.",
-          "Ele assistiu à reunião de revisão no sábado.",
+          "Ele assistiu à reunião de revisão no sábado."
         ],
         correta: 0,
         explicacao: "A) Incorreta: presenciar pede 'a' — 'assistimos ao jogo'. B) Correta: assistir = ajudar, sem preposição. C) Correta: assistir em = morar. D) Correta: assistir a = presenciar. E) Correta: assistir a = presenciar reunião.",
-        banca: "Estilo FCC: os três sentidos de 'assistir'.",
+        banca: "Estilo FCC: os três sentidos de 'assistir'."
       },
+      {
+        id: "pt-regencia-colocacao-n1",
+        nivel: 1,
+        enunciado: "Complete: 'O candidato deve obedecer ___ instruções do fiscal.'",
+        alternativas: [
+          "as",
+          "às",
+          "nas",
+          "das",
+          "pelas"
+        ],
+        correta: 1,
+        explicacao: "A) Falta a preposição que obedecer exige. B) Certa: obedecer pede 'a', que se junta ao artigo 'as'. C) Obedecer não pede a preposição 'em'. D) Obedecer não pede a preposição 'de'. E) Obedecer não pede a preposição 'por'.",
+        banca: "Estilo Vunesp: regência de obedecer."
+      },
+      {
+        id: "pt-regencia-colocacao-n2",
+        nivel: 1,
+        enunciado: "Em qual frase o verbo 'aspirar' significa desejar?",
+        alternativas: [
+          "A máquina aspirou o pó da sala inteira.",
+          "O paciente aspirou a fumaça do incêndio.",
+          "Ela aspirou o perfume das flores do jardim.",
+          "O estagiário aspira ao cargo de analista.",
+          "Ele aspirou o ar frio da manhã."
+        ],
+        correta: 3,
+        explicacao: "A) Aqui aspirar é sugar, sem preposição. B) Aqui aspirar é respirar; o 'a' é só o artigo. C) Aqui aspirar é cheirar. D) Certa: 'ao' mostra a preposição do sentido de desejar. E) Aqui aspirar é respirar.",
+        banca: "Estilo FCC: sentido e regência."
+      },
+      {
+        id: "pt-regencia-colocacao-n3",
+        nivel: 2,
+        enunciado: "Assinale a frase correta quanto à regência de 'informar':",
+        alternativas: [
+          "Informei-o de que a sala mudou.",
+          "Informei-lhe de que a sala mudou de andar.",
+          "Informei-o que a sala mudou de andar.",
+          "Informei ao candidato de que a sala mudou.",
+          "Informei o candidato que a sala mudou."
+        ],
+        correta: 0,
+        explicacao: "A) Certa: 'o' é a pessoa, sem preposição, e 'de que' traz a informação. B) 'lhe' e 'de que' somam duas preposições. C) Os dois complementos ficaram sem preposição. D) 'ao' e 'de que' somam duas preposições. E) Falta o 'de' antes de 'que'.",
+        banca: "Estilo FCC: dupla regência."
+      },
+      {
+        id: "pt-regencia-colocacao-n4",
+        nivel: 2,
+        enunciado: "Complete: 'O regulamento ___ me referi prevê os casos ___ o prazo pode ser prorrogado.'",
+        alternativas: [
+          "que / que",
+          "de que / que",
+          "a que / em que",
+          "em que / a que",
+          "o qual / dos quais"
+        ],
+        correta: 2,
+        explicacao: "A) Referir-se pede 'a', e o segundo trecho pede 'em'. B) Referir-se não pede 'de'. C) Certa: quem se refere, refere-se a; o prazo é prorrogado em certos casos. D) As duas preposições estão trocadas. E) Falta a preposição 'a' no primeiro trecho, e o segundo pede 'em'.",
+        banca: "Estilo FCC: preposição antes do relativo."
+      },
+      {
+        id: "pt-regencia-colocacao-n5",
+        nivel: 2,
+        enunciado: "Assinale a colocação pronominal correta:",
+        alternativas: [
+          "Nunca disseram-lhe o motivo da recusa.",
+          "Enviarei-lhe o documento amanhã cedo.",
+          "Me enviaram o documento ontem à tarde.",
+          "Tinham enviado-lhe o documento por engano.",
+          "Já lhe enviaram o documento assinado."
+        ],
+        correta: 4,
+        explicacao: "A) 'nunca' atrai o pronome: 'nunca lhe disseram'. B) Verbo no futuro não aceita ênclise: 'enviar-lhe-ei'. C) A norma-padrão não inicia período com pronome átono. D) Não há ênclise com particípio: 'tinham-lhe enviado'. E) Certa: 'já' atrai o pronome para antes do verbo.",
+        banca: "Estilo Quadrix: palavra atrativa."
+      },
+      {
+        id: "pt-regencia-colocacao-n6",
+        nivel: 3,
+        enunciado: "Assinale a frase inteiramente correta quanto à regência:",
+        alternativas: [
+          "A medida visa a segurança e implica em custos maiores.",
+          "A medida visa à segurança e implica custos maiores.",
+          "A medida visa na segurança e implica custos maiores.",
+          "A medida visa à segurança e implica em custos maiores.",
+          "A medida visa a segurança e implica a custos maiores."
+        ],
+        correta: 1,
+        explicacao: "A) Falta a crase em 'visa à segurança', e 'implica' dispensa o 'em'. B) Certa: visar, no sentido de objetivo, pede 'a'; implicar, no sentido de causar, não pede preposição. C) Visar não pede 'em'. D) 'visa à segurança' está certo, mas 'implica em' não. E) Falta a crase em 'visa à segurança', e implicar não pede 'a'.",
+        banca: "Estilo FCC: dois verbos na mesma frase."
+      },
+      {
+        id: "pt-regencia-colocacao-n7",
+        nivel: 3,
+        enunciado: "Assinale a reescrita correta de 'Avisarão os servidores se houver mudança', trocando 'os servidores' por pronome:",
+        alternativas: [
+          "Avisarão-os se houver mudança.",
+          "Os avisarão se houver mudança.",
+          "Avisar-lhes-ão se houver mudança.",
+          "Avisá-los-ão se houver mudança.",
+          "Avisaram-nos se houver mudança."
+        ],
+        correta: 3,
+        explicacao: "A) Verbo no futuro não aceita ênclise. B) A frase não pode começar com pronome átono. C) 'os servidores' é objeto direto, e 'lhes' é objeto indireto. D) Certa: no futuro e no início da frase usa-se mesóclise, e 'avisar + os' vira 'avisá-los'. E) Muda o tempo do verbo, que era futuro.",
+        banca: "Estilo FCC: mesóclise com objeto direto."
+      }
     ],
+    exemplos: [
+      {
+        titulo: "Dois erros na mesma frase",
+        passos: [
+          "Frase: 'Ele aspira o cargo de escriturário e prefere Sertãozinho do que Ribeirão.'",
+          "Aspirar aqui é desejar, então pede 'a': 'aspira ao cargo'.",
+          "Preferir é 'uma coisa a outra': 'prefere Sertãozinho a Ribeirão'."
+        ],
+        resposta: "'Ele aspira ao cargo de escriturário e prefere Sertãozinho a Ribeirão.'",
+        porque: "Cada verbo foi conferido pelo sentido, e não pelo ouvido."
+      },
+      {
+        titulo: "Informar: escolher uma construção",
+        passos: [
+          "Frase: 'Informamos-lhes de que a prova foi adiada.'",
+          "'Lhes' significa 'a eles'. Já existe uma preposição no complemento da pessoa.",
+          "'De que' coloca outra preposição, agora na informação. Sobram duas.",
+          "Opção 1: tirar o 'de'. Opção 2: trocar 'lhes' por 'os'."
+        ],
+        resposta: "'Informamos-lhes que a prova foi adiada' ou 'Informamo-los de que a prova foi adiada'.",
+        porque: "Informar pede um complemento com preposição e outro sem."
+      },
+      {
+        titulo: "Pronome com palavra atrativa e futuro",
+        passos: [
+          "Frase: 'Ninguém avisará-nos da mudança.'",
+          "O verbo está no futuro: ênclise está proibida.",
+          "'Ninguém' é palavra negativa e atrai o pronome.",
+          "Com atração, usa-se próclise, e não mesóclise."
+        ],
+        resposta: "'Ninguém nos avisará da mudança.'",
+        porque: "A palavra atrativa manda mais do que o tempo do verbo."
+      }
+    ],
+    fontes: [
+      {
+        titulo: "Manual de Redação do TCDF: pronomes e regência verbal",
+        url: "https://www2.tc.df.gov.br/wp-content/uploads/2017/07/ManualRedacao.pdf",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "Manual de Redação da Presidência da República, 2ª edição: regência, pontuação e colocação dos pronomes",
+        url: "https://www.planalto.gov.br/ccivil_03/manual/2a_edi%C3%A7%C3%A3o_2002/manual2.htm",
+        conferidoEm: "2026-12-28"
+      }
+    ]
   },
   {
     id: "pt-pontuacao",
@@ -3248,40 +3498,121 @@ const PORTUGUES = [
     intro: "Pontuação em prova é lógica, não respiração. A vírgula tem empregos definidos: separar elementos de uma lista, isolar aposto e vocativo, separar orações e marcar deslocamentos. E tem proibições claras — a principal: nunca separar sujeito de verbo, nem verbo de complemento, com uma vírgula só.",
     secoes: [
       {
-        titulo: "1. As proibições (onde a banca planta o erro)",
+        tipo: "conceito",
+        titulo: "1. Onde a vírgula é proibida",
         paragrafos: [
-          "Não se separa sujeito de verbo: 'Os candidatos, fizeram a prova' está errado. Não se separa verbo de objeto: 'Ele entregou, os documentos' está errado. Não se separa nome de seu complemento: 'A lista, de aprovados saiu' está errado. Se a vírgula está sozinha entre sujeito e verbo, ela está errada — a menos que haja um termo intercalado entre duas vírgulas: 'Os candidatos, ansiosos, fizeram a prova' (aí 'ansiosos' é predicativo do sujeito, isolado por vírgula dos dois lados).",
+          "A ordem normal da frase é sujeito, verbo e complemento. Entre esses termos, uma vírgula sozinha não entra.",
+          "Errado: 'Os candidatos, fizeram a prova.' A vírgula separou quem fez da ação.",
+          "Errado: 'Ele entregou, os documentos.' A vírgula separou o verbo do que foi entregue.",
+          "O tamanho do sujeito não muda a regra: 'Os candidatos que moram longe do local de prova devem sair cedo' vai sem vírgula, mesmo comprido."
         ],
+        simples: "Ache o verbo e pergunte quem. Entre a resposta e o verbo não cabe uma vírgula só.",
+        contraexemplo: "Respirar no meio da frase não justifica vírgula. A pausa da voz e a vírgula são coisas diferentes.",
+        checagem: {
+          pergunta: "'O resultado final da segunda etapa do concurso, saiu ontem.' Está certo?",
+          resposta: "Não. 'O resultado final da segunda etapa do concurso' é o sujeito de 'saiu'. A vírgula tem de sair."
+        }
       },
       {
-        titulo: "2. Aposto, vocativo e adjunto deslocado",
+        tipo: "conceito",
+        titulo: "2. Vírgula em par: o que está no meio",
         paragrafos: [
-          "Aposto explica um nome e vem entre vírgulas: 'Ana, candidata a quatro concursos, estuda todos os dias'. Vocativo é o chamamento: 'Ana, revise os erros hoje'. Adjunto adverbial deslocado para o início ou meio da frase pede vírgula: 'No sábado, farei um simulado' / 'Farei, no sábado, um simulado'. Adjunto curto no início pode dispensar a vírgula ('Hoje estudo português'), mas adjunto longo pede. Enumeração: vírgula entre itens, sem vírgula antes do último 'e' em geral: 'português, matemática e informática'.",
+          "Um termo encaixado no meio da frase vai entre duas vírgulas: uma abre, outra fecha. 'Os candidatos, ansiosos, fizeram a prova.'",
+          "O teste é tirar o trecho. Se a frase continua inteira ('Os candidatos fizeram a prova'), o par está certo.",
+          "Usam o par: aposto ('Ana, a coordenadora, chegou'), vocativo no meio ('Venha, Ana, sente-se'), expressões como 'isto é' e 'ou seja', e conjunções deslocadas ('Ele, porém, desistiu')."
         ],
+        simples: "Abriu, feche. Uma vírgula só no meio é metade do serviço.",
+        contraexemplo: "'Os candidatos, ansiosos fizeram a prova' está errado. A primeira vírgula abriu e ninguém fechou.",
+        checagem: {
+          pergunta: "Pontue: 'O diretor entretanto não assinou o documento.'",
+          resposta: "'O diretor, entretanto, não assinou o documento.'"
+        }
       },
       {
-        titulo: "3. Explicativa × restritiva: uma vírgula muda quem é quem",
+        tipo: "conceito",
+        titulo: "3. Explicativa ou restritiva",
         paragrafos: [
-          "Compare: 'Os candidatos que estudaram foram aprovados' (restritiva, sem vírgulas: só os que estudaram passaram — restringe o grupo). 'Os candidatos, que estudaram, foram aprovados' (explicativa, com vírgulas: todos os candidatos estudaram e todos passaram — só explica). A banca pergunta o sentido e a resposta está nas vírgulas. O mesmo vale para 'que' depois de nome próprio e para orações com 'o qual'. Dois-pontos anunciam explicação, enumeração ou fala; ponto e vírgula separa partes maiores de uma enumeração ou orações coordenadas longas.",
+          "'Os candidatos que estudaram passaram.' Sem vírgula, a oração restringe: só passou quem estudou.",
+          "'Os candidatos, que estudaram, passaram.' Com vírgulas, ela explica: todos estudaram e todos passaram.",
+          "As duas frases estão corretas. O que muda é o sentido, e é isso que a banca pergunta."
         ],
+        simples: "Sem vírgula, uma parte do grupo. Com vírgula, o grupo inteiro.",
+        contraexemplo: "Quando só existe um, a oração costuma ser explicativa: 'Brasília, que é a capital do país, fica no Centro-Oeste.' Não há outra Brasília para restringir.",
+        checagem: {
+          pergunta: "'Meu irmão que mora em Santos chegou.' Quantos irmãos eu devo ter?",
+          resposta: "Mais de um. Sem vírgulas, a frase escolhe um deles: o que mora em Santos."
+        },
+        tabela: {
+          colunas: [
+            "Frase",
+            "Sentido"
+          ],
+          linhas: [
+            [
+              "Os livros que estavam molhados foram trocados.",
+              "só os molhados"
+            ],
+            [
+              "Os livros, que estavam molhados, foram trocados.",
+              "todos estavam molhados"
+            ]
+          ]
+        }
       },
+      {
+        tipo: "conceito",
+        titulo: "4. Vírgula entre orações",
+        paragrafos: [
+          "Oração adverbial antes da principal pede vírgula: 'Quando a prova acabou, ele saiu.' Na ordem normal, com ela depois, a vírgula costuma ser dispensada: 'Ele saiu quando a prova acabou.'",
+          "Antes de 'mas', 'porém', 'portanto' e 'pois' que ligam orações, use vírgula: 'Estudou muito, mas não passou.'",
+          "Antes de 'e', em geral não se usa. Ela aparece quando os sujeitos são diferentes: 'O fiscal recolheu as provas, e os candidatos saíram.'"
+        ],
+        simples: "Oração fora do lugar pede vírgula. Oração na ordem normal quase nunca pede.",
+        contraexemplo: "Adjunto curto no início pode ficar sem vírgula: 'Hoje estudo português.' Não é erro usar nem deixar de usar.",
+        checagem: {
+          pergunta: "Pontue: 'Se chover a prova será adiada.'",
+          resposta: "'Se chover, a prova será adiada.' A condição veio antes da principal."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Ponto e vírgula e dois-pontos",
+        paragrafos: [
+          "Ponto e vírgula separa partes que já têm vírgula dentro: 'Ana levou caneta, lápis e borracha; Pedro, só a caneta.'",
+          "Ele também separa itens de uma lista em incisos e orações longas de sentido próximo.",
+          "Dois-pontos anunciam: uma lista, uma explicação, uma consequência ou uma fala. 'Só faltava uma coisa: coragem.'"
+        ],
+        simples: "Ponto e vírgula separa blocos. Dois-pontos avisam que vem algo.",
+        contraexemplo: "Não use dois-pontos entre o verbo e o complemento: 'Os documentos são: RG e CPF' é evitado na norma-padrão. Escreva 'Os documentos são RG e CPF' ou 'Os documentos são estes: RG e CPF'.",
+        checagem: {
+          pergunta: "Na frase 'Não fui à aula: estava doente', o que os dois-pontos indicam?",
+          resposta: "Uma explicação. Poderiam ser trocados por 'porque'."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Travessão, parênteses e vírgula de omissão",
+        paragrafos: [
+          "Travessões e parênteses também isolam o que está no meio. 'O edital — publicado ontem — traz mudanças' equivale a usar duas vírgulas, com mais destaque.",
+          "A vírgula também marca um verbo que foi omitido: 'Eu estudo português; ela, matemática.' A vírgula depois de 'ela' ocupa o lugar de 'estuda'.",
+          "Aspas marcam citação, palavra estrangeira, ironia ou sentido incomum."
+        ],
+        simples: "Se dá para trocar o par de vírgulas por um par de travessões, o trecho é uma explicação encaixada.",
+        contraexemplo: "Trocar os sinais exige trocar os dois. 'O edital — publicado ontem, traz mudanças' mistura as marcas e está errado.",
+        checagem: {
+          pergunta: "Em 'Pedro passou em maio; Ana, em junho', o que a vírgula substitui?",
+          resposta: "O verbo 'passou'. É a vírgula de omissão."
+        }
+      }
     ],
-    exemplo: {
-      titulo: "Exemplo resolvido passo a passo",
-      passos: [
-        "Frase: 'Os alunos que revisaram os erros melhoraram a nota.' O que ela afirma?",
-        "Não há vírgulas em volta de 'que revisaram os erros': é oração restritiva.",
-        "Logo, fala só de um subgrupo: os alunos que revisaram. Os outros, a frase não diz.",
-        "Se fosse 'Os alunos, que revisaram os erros, melhoraram a nota', afirmaria que todos revisaram e todos melhoraram.",
-      ],
-      resposta: "Sem vírgulas = restringe (só alguns). Com vírgulas = explica (todos).",
-    },
-    macete: "Vírgula sozinha entre sujeito e verbo = erro. Vírgula em par isolando explicação = provavelmente certa.",
-    pegadinha: "A banca tira as vírgulas da explicativa para transformar em restritiva e muda o sentido sem trocar nenhuma palavra. Na reescrita, confira as vírgulas antes das palavras.",
+    macete: "Tire o trecho que está entre as vírgulas. Se a frase continuar de pé, o par está certo. Se cair, falta ou sobra vírgula.",
+    pegadinha: "A banca tira ou põe o par de vírgulas da oração com 'que' e pergunta se o sentido continua o mesmo. A frase segue correta, mas o sentido muda.",
     fechamento: [
-      "Nunca separar sujeito–verbo nem verbo–objeto com uma vírgula só.",
-      "Aposto e vocativo vêm isolados por vírgulas.",
-      "Restritiva (sem vírgula) × explicativa (com vírgulas): sentidos diferentes.",
+      "Uma vírgula sozinha nunca separa sujeito, verbo e complemento.",
+      "Termo encaixado vai entre duas vírgulas.",
+      "Sem vírgula restringe; com vírgulas explica.",
+      "Oração adverbial no começo da frase pede vírgula.",
+      "Ponto e vírgula separa blocos; dois-pontos anunciam."
     ],
     questoes: [
       {
@@ -3292,11 +3623,11 @@ const PORTUGUES = [
           "Ele entregou, os documentos na secretaria.",
           "Ana, revise os erros do simulado hoje.",
           "A lista, de aprovados foi divulgada ontem.",
-          "No sábado farei, um simulado completo.",
+          "No sábado farei, um simulado completo."
         ],
         correta: 2,
         explicacao: "A) Vírgula separando sujeito de verbo. B) Vírgula separando verbo de objeto. C) Certa: vocativo 'Ana' isolado por vírgula. D) Vírgula separando nome de complemento. E) Vírgula separando verbo de objeto ('farei um simulado').",
-        banca: "Estilo Vunesp/Quadrix: proibições da vírgula.",
+        banca: "Estilo Vunesp/Quadrix: proibições da vírgula."
       },
       {
         id: "pt-pon-q2",
@@ -3306,11 +3637,11 @@ const PORTUGUES = [
           "todas as questões eram difíceis e foram anuladas.",
           "as questões difíceis não foram anuladas.",
           "a anulação aconteceu por causa da dificuldade, necessariamente.",
-          "há erro de pontuação na frase.",
+          "há erro de pontuação na frase."
         ],
         correta: 1,
         explicacao: "A) Seria o sentido sem vírgulas (restritiva). B) Certa: com vírgulas, é explicativa — todas eram difíceis, todas anuladas. C) Inverte o sentido. D) A frase não afirma causa necessária. E) A pontuação está correta.",
-        banca: "Estilo FCC: oração explicativa × restritiva.",
+        banca: "Estilo FCC: oração explicativa × restritiva."
       },
       {
         id: "pt-pon-q3",
@@ -3320,11 +3651,11 @@ const PORTUGUES = [
           "Sertãozinho, cidade da prova, fica perto de Ribeirão Preto.",
           "Quando cheguei, a prova já tinha começado.",
           "Ele estudou muito, mas não passou.",
-          "No almoço, reviso as questões erradas.",
+          "No almoço, reviso as questões erradas."
         ],
         correta: 1,
         explicacao: "A) Vírgula de enumeração. B) Certa: 'cidade da prova' explica 'Sertãozinho' — aposto entre vírgulas. C) Vírgula separando oração subordinada. D) Vírgula antes de conjunção adversativa. E) Vírgula após adjunto deslocado.",
-        banca: "Estilo Quadrix: função da vírgula.",
+        banca: "Estilo Quadrix: função da vírgula."
       },
       {
         id: "pt-pon-q4",
@@ -3334,13 +3665,157 @@ const PORTUGUES = [
           "Os aprovados que estudaram todos os dias, comemoraram.",
           "Os aprovados, que estudaram todos os dias comemoraram.",
           "Os aprovados que, estudaram todos os dias, comemoraram.",
-          "Os aprovados que estudaram, todos os dias comemoraram.",
+          "Os aprovados que estudaram, todos os dias comemoraram."
         ],
         correta: 0,
         explicacao: "A) Certa: explicativa entre vírgulas, sujeito ligado ao verbo sem vírgula solta. B) Vírgula separando sujeito (com a restritiva) do verbo. C) Falta a segunda vírgula do par. D) Vírgula depois do 'que' quebra a oração. E) Vírgula no meio da oração restritiva.",
-        banca: "Estilo FCC: vírgula em par e sujeito–verbo.",
+        banca: "Estilo FCC: vírgula em par e sujeito–verbo."
       },
+      {
+        id: "pt-pontuacao-n1",
+        nivel: 1,
+        enunciado: "Assinale a frase em que a vírgula separa o vocativo:",
+        alternativas: [
+          "Maria, a diretora, assinou o ofício.",
+          "No fim do dia, Maria assinou o ofício.",
+          "Maria assinou o ofício, mas não o enviou.",
+          "Maria, assine o ofício.",
+          "Maria assinou o ofício, a ata e o termo."
+        ],
+        correta: 3,
+        explicacao: "A) 'a diretora' explica quem é Maria: é aposto. B) A vírgula marca o adjunto de tempo deslocado. C) A vírgula separa orações. D) Certa: quem fala chama Maria. E) A vírgula separa itens de uma lista.",
+        banca: "Estilo Vunesp: vocativo."
+      },
+      {
+        id: "pt-pontuacao-n2",
+        nivel: 1,
+        enunciado: "Assinale a frase que está ERRADA quanto à vírgula:",
+        alternativas: [
+          "Ontem, o servidor entregou o relatório.",
+          "O servidor entregou, ontem, o relatório.",
+          "O servidor do setor de protocolo, entregou o relatório.",
+          "O servidor entregou o relatório ontem.",
+          "O servidor, ontem, entregou o relatório."
+        ],
+        correta: 2,
+        explicacao: "A) O adjunto de tempo no início pode vir com vírgula. B) 'ontem' está isolado por duas vírgulas. C) Certa: a vírgula separa o sujeito do verbo; é este o erro pedido. D) Ordem normal, sem necessidade de vírgula. E) 'ontem' está isolado por duas vírgulas.",
+        banca: "Estilo Quadrix: sujeito e verbo."
+      },
+      {
+        id: "pt-pontuacao-n3",
+        nivel: 2,
+        enunciado: "Em 'O prazo terminou; ninguém, porém, reclamou', as vírgulas foram usadas para:",
+        alternativas: [
+          "isolar uma conjunção deslocada",
+          "separar o sujeito do verbo da oração",
+          "marcar um chamamento ao leitor",
+          "indicar que um verbo foi omitido",
+          "separar itens de uma enumeração"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: 'porém' saiu do início da oração e ficou entre vírgulas. B) Essa separação seria erro; a dupla de vírgulas isola a conjunção. C) Não há vocativo na frase. D) O verbo 'reclamou' está presente. E) Não há lista na frase.",
+        banca: "Estilo FCC: conjunção intercalada."
+      },
+      {
+        id: "pt-pontuacao-n4",
+        nivel: 2,
+        enunciado: "Assinale a frase corretamente pontuada:",
+        alternativas: [
+          "Quando o sistema voltou os atendimentos, recomeçaram.",
+          "Quando o sistema, voltou os atendimentos recomeçaram.",
+          "Quando, o sistema voltou os atendimentos recomeçaram.",
+          "Quando o sistema voltou os atendimentos recomeçaram.",
+          "Quando o sistema voltou, os atendimentos recomeçaram."
+        ],
+        correta: 4,
+        explicacao: "A) A vírgula separa sujeito e verbo, e falta depois de 'voltou'. B) A vírgula separa 'o sistema' de 'voltou'. C) A vírgula separa a conjunção da própria oração. D) Falta a vírgula da oração adverbial que veio antes. E) Certa: a oração adverbial anteposta termina em 'voltou'.",
+        banca: "Estilo Vunesp: oração adverbial anteposta."
+      },
+      {
+        id: "pt-pontuacao-n5",
+        nivel: 2,
+        enunciado: "Na frase 'Restava uma dúvida: quem assinaria o contrato?', os dois-pontos:",
+        alternativas: [
+          "separam duas ideias opostas",
+          "anunciam o esclarecimento da dúvida",
+          "indicam a fala de um personagem",
+          "substituem um verbo que foi omitido",
+          "isolam o vocativo da oração"
+        ],
+        correta: 1,
+        explicacao: "A) Não há oposição entre as partes. B) Certa: o que vem depois diz qual era a dúvida. C) Não há mudança de quem fala. D) Nenhum verbo foi omitido ali. E) Não há chamamento.",
+        banca: "Estilo FCC: uso dos dois-pontos."
+      },
+      {
+        id: "pt-pontuacao-n6",
+        nivel: 3,
+        enunciado: "Compare: I. 'Os processos que venceram foram arquivados.' II. 'Os processos, que venceram, foram arquivados.' É correto afirmar que:",
+        alternativas: [
+          "as duas dizem que todos os processos venceram",
+          "a frase II está errada por separar sujeito e verbo",
+          "só na frase I o arquivamento pode ter sido parcial",
+          "as duas têm o mesmo sentido e mudam só no estilo",
+          "a frase I está errada por faltar vírgula"
+        ],
+        correta: 2,
+        explicacao: "A) Isso vale só para a frase II. B) O par de vírgulas isola uma oração explicativa, o que é correto. C) Certa: sem vírgulas, foram arquivados apenas os vencidos; na II, todos venceram. D) As vírgulas mudam o alcance da afirmação. E) A oração restritiva não leva vírgula.",
+        banca: "Estilo FCC: explicativa e restritiva."
+      },
+      {
+        id: "pt-pontuacao-n7",
+        nivel: 3,
+        enunciado: "Assinale a frase em que a vírgula indica a omissão de um verbo:",
+        alternativas: [
+          "Os técnicos analisam os dados; os gestores, os resultados.",
+          "Os técnicos, que analisam os dados, ajudam os gestores.",
+          "Os técnicos analisam os dados, e os gestores decidem.",
+          "Depois de analisar os dados, os técnicos avisam os gestores.",
+          "Os técnicos analisam dados, gráficos e resultados dos gestores."
+        ],
+        correta: 0,
+        explicacao: "A) Certa: a vírgula ocupa o lugar de 'analisam'. B) As vírgulas isolam oração explicativa. C) A vírgula separa orações com sujeitos diferentes. D) A vírgula marca a oração anteposta. E) A vírgula separa itens de uma lista.",
+        banca: "Estilo FCC: vírgula de omissão."
+      }
     ],
+    exemplos: [
+      {
+        titulo: "A vírgula que muda quem passou",
+        passos: [
+          "Frase: 'Os alunos que revisaram os erros melhoraram a nota.'",
+          "Não há vírgulas em volta de 'que revisaram os erros'. A oração é restritiva.",
+          "A frase fala só dos alunos que revisaram. Sobre os outros, não diz nada."
+        ],
+        resposta: "Só os que revisaram melhoraram, segundo a frase.",
+        porque: "Com vírgulas, ela afirmaria que todos revisaram e todos melhoraram."
+      },
+      {
+        titulo: "Sujeito comprido",
+        passos: [
+          "Frase: 'A lista com os nomes dos aprovados na primeira fase, será publicada amanhã.'",
+          "Verbo: 'será publicada'. O que será publicada? 'A lista com os nomes dos aprovados na primeira fase'.",
+          "Tudo isso é o sujeito, e a vírgula o separou do verbo."
+        ],
+        resposta: "'A lista com os nomes dos aprovados na primeira fase será publicada amanhã.'",
+        porque: "Sujeito longo continua sendo sujeito."
+      },
+      {
+        titulo: "Reescrita com oração deslocada",
+        passos: [
+          "Frase: 'O setor fechou porque faltou energia.'",
+          "A banca passa a causa para o início: 'Porque faltou energia o setor fechou.'",
+          "A oração adverbial veio antes da principal e precisa de vírgula."
+        ],
+        resposta: "'Porque faltou energia, o setor fechou.'",
+        porque: "Mudou a ordem, mudou a pontuação."
+      }
+    ],
+    fontes: [
+      {
+        titulo: "Manual de Redação da Presidência da República, 2ª edição: regência, pontuação e colocação dos pronomes",
+        url: "https://www.planalto.gov.br/ccivil_03/manual/2a_edi%C3%A7%C3%A3o_2002/manual2.htm",
+        conferidoEm: "2026-12-28"
+      }
+    ]
   },
   {
     id: "pt-sintaxe-reescrita",
@@ -3747,79 +4222,341 @@ const MATEMATICA = [
     intro: "Regra de três é provavelmente a conta que mais aparece nas suas provas, disfarçada de mil jeitos: preço por quilo, funcionários e prazo, escala de mapa, receita, velocidade. O segredo não é a conta — é decidir se as grandezas andam juntas (direta) ou ao contrário (inversa).",
     secoes: [
       {
-        titulo: "1. Razão e proporção em linguagem simples",
+        tipo: "conceito",
+        titulo: "1. Razão, proporção e escala",
         paragrafos: [
-          "Razão é uma divisão comparando duas quantidades: 3 acertos para 5 questões = razão 3/5. Proporção é a igualdade de duas razões: 3/5 = 6/10. Na proporção, o produto dos meios é igual ao produto dos extremos (a famosa multiplicação cruzada): se a/b = c/d, então a×d = b×c. Escala é razão: mapa 1:50.000 significa que 1 cm no mapa vale 50.000 cm = 500 m na realidade.",
+          "Razão compara duas quantidades por divisão. Em 12 acertos num total de 20 questões, a razão é 12/20, que simplifica para 3/5.",
+          "Proporção é a igualdade de duas razões: 3/5 = 12/20. Nela, a multiplicação cruzada dá o mesmo resultado: 3 × 20 = 5 × 12 = 60.",
+          "Escala é a razão entre o desenho e o tamanho real. Em 1:50.000, cada 1 cm do mapa vale 50.000 cm, que são 500 m."
         ],
+        simples: "Razão responde 'quanto disto para quanto daquilo'.",
+        contraexemplo: "A ordem importa. A razão de homens para mulheres não é a de mulheres para homens: 2/3 é diferente de 3/2.",
+        checagem: {
+          pergunta: "Numa sala há 8 homens e 12 mulheres. Qual é a razão de homens para o total?",
+          resposta: "8/20 = 2/5. O total é 8 + 12 = 20, e não 12."
+        }
       },
       {
-        titulo: "2. Regra de três simples: direta × inversa",
+        tipo: "conceito",
+        titulo: "2. Regra de três direta",
         paragrafos: [
-          "Monte a tabela com as grandezas em colunas e pergunte: 'se uma aumenta, a outra aumenta junto ou diminui?' Se aumenta junto, é direta: multiplica cruzado. Exemplo: 4 cadernos custam R$ 60; 7 cadernos custam x. Mais cadernos, mais preço (direta): 4/7 = 60/x → 4x = 420 → x = 105. Se uma aumenta e a outra diminui, é inversa: inverte uma das razões antes de cruzar. Exemplo: 6 funcionários fazem o serviço em 10 dias; 15 funcionários fazem em x dias. Mais funcionários, menos dias (inversa): 6/15 = x/10 → 15x = 60 → x = 4 dias.",
+          "Duas grandezas são diretas quando dobrar uma dobra a outra. Quantidade e preço, tempo e distância com a mesma velocidade.",
+          "Monte as colunas e multiplique cruzado. 4 cadernos custam R$ 60; 7 custam x: 4x = 60 × 7 = 420, e x = 105.",
+          "Outro caminho é achar o valor de um: 60 ÷ 4 = R$ 15 por caderno; 15 × 7 = R$ 105."
         ],
-        lista: [
-          "Diretas típicas: preço × quantidade, distância × tempo (mesma velocidade), produção × horas.",
-          "Inversas típicas: funcionários × prazo, velocidade × tempo (mesma distância), torneiras × tempo para encher.",
-          "Teste rápido: imagine dobrar uma grandeza. A outra dobra (direta) ou cai pela metade (inversa)?",
-        ],
+        simples: "Ache quanto vale um e multiplique pelo que se pede.",
+        contraexemplo: "Nem tudo que cresce junto é proporcional. Uma corrida com taxa fixa de R$ 5 mais R$ 2 por km não dobra de preço quando a distância dobra.",
+        checagem: {
+          pergunta: "Se 3 kg custam R$ 24, quanto custam 5 kg?",
+          resposta: "24 ÷ 3 = R$ 8 por kg. 8 × 5 = R$ 40."
+        }
       },
       {
-        titulo: "3. Regra de três composta",
+        tipo: "conceito",
+        titulo: "3. Regra de três inversa",
         paragrafos: [
-          "Com três ou mais grandezas, compare cada uma com a grandeza do x, uma de cada vez, marcando direta ou inversa. Exemplo: 4 máquinas produzem 800 peças em 5 dias; quantas peças produzem 6 máquinas em 3 dias? Peças × máquinas: direta (mais máquinas, mais peças). Peças × dias: direta (mais dias, mais peças). Monte: 800/x = (4/6) × (5/3) = 20/18 → x = 800 × 18/20 = 720 peças. Se alguma for inversa, inverta só a fração dela.",
+          "Duas grandezas são inversas quando dobrar uma corta a outra pela metade. Mais trabalhadores, menos dias. Mais velocidade, menos tempo.",
+          "Na inversa, o produto fica constante. 6 pessoas em 10 dias somam 60 dias de trabalho. Com 15 pessoas: 60 ÷ 15 = 4 dias.",
+          "A multiplicação aqui é em linha, e não cruzada: 6 × 10 = 15 × x."
         ],
+        simples: "Calcule o serviço total e divida pela nova equipe.",
+        contraexemplo: "Usar a direta neste caso daria 15 × 10 ÷ 6 = 25 dias. Mais gente demorando mais é sinal de que a relação foi trocada.",
+        checagem: {
+          pergunta: "A 60 km/h, uma viagem dura 4 horas. E a 80 km/h?",
+          resposta: "60 × 4 = 240 km. 240 ÷ 80 = 3 horas."
+        },
+        tabela: {
+          colunas: [
+            "Grandezas",
+            "Se uma dobra, a outra",
+            "Tipo"
+          ],
+          linhas: [
+            [
+              "preço e quantidade",
+              "dobra",
+              "direta"
+            ],
+            [
+              "trabalhadores e prazo",
+              "cai pela metade",
+              "inversa"
+            ],
+            [
+              "velocidade e tempo",
+              "cai pela metade",
+              "inversa"
+            ],
+            [
+              "horas e produção",
+              "dobra",
+              "direta"
+            ]
+          ]
+        }
       },
+      {
+        tipo: "conceito",
+        titulo: "4. Regra de três composta sem decorar seta",
+        paragrafos: [
+          "Com três grandezas ou mais, passe pela unidade: quanto uma pessoa (ou máquina) faz em um dia (ou uma hora).",
+          "4 máquinas fazem 800 peças em 5 dias. São 4 × 5 = 20 máquinas-dia. Cada máquina faz 800 ÷ 20 = 40 peças por dia.",
+          "Quantas peças fazem 6 máquinas em 3 dias? 6 × 3 = 18 máquinas-dia. 18 × 40 = 720 peças."
+        ],
+        simples: "Descubra o que um faz em um dia. Depois multiplique pelo que a pergunta pede.",
+        contraexemplo: "Resolver só com uma das grandezas não basta. 800 × 6 ÷ 4 = 1.200 peças ignora que os dias caíram de 5 para 3.",
+        checagem: {
+          pergunta: "2 pessoas embalam 120 caixas em 3 horas. Quantas caixas 5 pessoas embalam em 2 horas?",
+          resposta: "2 × 3 = 6 pessoas-hora; 120 ÷ 6 = 20 caixas por pessoa-hora. 5 × 2 × 20 = 200 caixas."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Divisão em partes proporcionais",
+        paragrafos: [
+          "Dividir R$ 900 em partes proporcionais a 2, 3 e 4: some as partes, 2 + 3 + 4 = 9. Cada parte vale 900 ÷ 9 = R$ 100. Ficam R$ 200, R$ 300 e R$ 400.",
+          "Em partes inversamente proporcionais, use os inversos. Para 2 e 3, use 1/2 e 1/3, que valem 3/6 e 2/6. A divisão é proporcional a 3 e 2."
+        ],
+        simples: "Conte quantas fatias existem, ache o valor de uma e distribua.",
+        contraexemplo: "Se a divisão é inversa às faltas, quem faltou menos recebe mais. Conferir isso no fim evita trocar as partes.",
+        checagem: {
+          pergunta: "Divida R$ 500 em partes inversamente proporcionais a 2 e 3.",
+          resposta: "A divisão fica 3 para 2, com 5 fatias de R$ 100. Quem tem 2 recebe R$ 300; quem tem 3 recebe R$ 200."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Torneiras e trabalho em conjunto",
+        paragrafos: [
+          "Quando duas torneiras trabalham juntas, some o que cada uma faz por hora. Não some os tempos.",
+          "Uma enche o tanque em 3 horas: faz 1/3 por hora. Outra em 6 horas: faz 1/6 por hora. Juntas: 1/3 + 1/6 = 1/2 do tanque por hora. O tanque enche em 2 horas.",
+          "Se houver ralo aberto, subtraia o que ele esvazia por hora."
+        ],
+        simples: "Pergunte quanto cada um faz em uma hora, some e veja quantas horas completam o serviço.",
+        contraexemplo: "A resposta tem de ser menor que o tempo da mais rápida. Se juntas elas demorassem 4 horas, a segunda estaria atrapalhando.",
+        checagem: {
+          pergunta: "Ana faz um serviço em 4 horas, e Bia, em 12. Quanto levam juntas?",
+          resposta: "1/4 + 1/12 = 4/12 = 1/3 do serviço por hora. Levam 3 horas."
+        }
+      }
     ],
-    exemplo: {
-      titulo: "Exemplo resolvido passo a passo",
-      passos: [
-        "Problema: 'Um carro percorre 240 km em 3 horas. Mantendo a velocidade, quantos km percorre em 5 horas?'",
-        "Mais tempo, mais distância → direta. Tabela: 240 km — 3 h; x km — 5 h.",
-        "Cruza: 240/ x = 3/5 → 3x = 1.200 → x = 400 km.",
-      ],
-      resposta: "400 km. Velocidade de 80 km/h × 5 h também confirma.",
-    },
-    macete: "Antes de cruzar, responda em voz alta: 'aumenta junto ou ao contrário?' Essa frase decide a questão.",
-    pegadinha: "A banca coloca grandeza inversa com cara de direta (funcionários e prazo). Quem cruza direto acha um prazo maior com mais funcionários — absurdo que a conferência de bom senso pega: o resultado tem que fazer sentido.",
+    macete: "Imagine a grandeza dobrando. A outra dobra: direta. A outra cai pela metade: inversa.",
+    pegadinha: "A banca coloca, entre as alternativas, o resultado de quem usou a direta na inversa. Se mais gente leva mais tempo, a conta está trocada.",
     fechamento: [
-      "Direta: aumenta junto, cruza direto. Inversa: um sobe, outro desce, inverte uma razão.",
-      "Escala 1:50.000 → 1 cm = 500 m.",
-      "Confira o bom senso do resultado antes de marcar.",
+      "Direta: ache o valor de um e multiplique.",
+      "Inversa: calcule o total e divida.",
+      "Composta: descubra o que um faz em um dia.",
+      "Partes proporcionais: some as partes e ache o valor de uma.",
+      "Torneiras: somam-se as partes por hora, nunca os tempos."
     ],
     questoes: [
       {
         id: "mat-reg-q1",
         enunciado: "Se 5 kg de arroz custam R$ 35, quanto custam 8 kg do mesmo arroz?",
-        alternativas: ["R$ 40", "R$ 48", "R$ 56", "R$ 63", "R$ 70"],
+        alternativas: [
+          "R$ 40",
+          "R$ 48",
+          "R$ 56",
+          "R$ 63",
+          "R$ 70"
+        ],
         correta: 2,
         explicacao: "A) Não mantém a proporção. B) Seria preço de ~6,8 kg. C) Certa: direta, 5/8 = 35/x → x = 56 (R$ 7 por kg). D) Seria 9 kg. E) Seria 10 kg.",
-        banca: "Estilo Vunesp: regra de três direta.",
+        banca: "Estilo Vunesp: regra de três direta."
       },
       {
         id: "mat-reg-q2",
         enunciado: "8 operários constroem um muro em 12 dias. Quantos dias levariam 6 operários, no mesmo ritmo?",
-        alternativas: ["9 dias", "10 dias", "14 dias", "16 dias", "18 dias"],
+        alternativas: [
+          "9 dias",
+          "10 dias",
+          "14 dias",
+          "16 dias",
+          "18 dias"
+        ],
         correta: 3,
         explicacao: "A) 9 seria cruzando como direta (erro clássico). B) Não fecha a proporção inversa. C) Perto, mas não é o valor exato. D) Certa: inversa, 8/6 = x/12 → 6x = 96 → x = 16 dias. Menos operários, mais dias: bom senso confirma. E) Seria com ~5,3 operários.",
-        banca: "Estilo FCC/Vunesp: regra de três inversa.",
+        banca: "Estilo FCC/Vunesp: regra de três inversa."
       },
       {
         id: "mat-reg-q3",
         enunciado: "Num mapa de escala 1:25.000, a distância entre dois pontos é de 4 cm. A distância real é de:",
-        alternativas: ["100 m", "250 m", "1.000 m", "2.500 m", "10.000 m"],
+        alternativas: [
+          "100 m",
+          "250 m",
+          "1.000 m",
+          "2.500 m",
+          "10.000 m"
+        ],
         correta: 2,
         explicacao: "A) Seria escala 1:2.500. B) Seria 1 cm na escala dada... 1 cm = 250 m; mas são 4 cm. C) Certa: 4 × 25.000 cm = 100.000 cm = 1.000 m. D) Seria 10 cm. E) Erro de conversão de cm para m.",
-        banca: "Estilo Quadrix/Vunesp: escala.",
+        banca: "Estilo Quadrix/Vunesp: escala."
       },
       {
         id: "mat-reg-q4",
         enunciado: "4 máquinas produzem 600 peças em 3 dias. Quantas peças produzem 6 máquinas em 2 dias, no mesmo ritmo?",
-        alternativas: ["400", "500", "600", "750", "900"],
+        alternativas: [
+          "400",
+          "500",
+          "600",
+          "750",
+          "900"
+        ],
         correta: 2,
-        explicacao: "A) Ignora uma das grandezas. B) Não fecha a composta. C) Certa: 600/x = (4/6)×(3/2) = 12/12 = 1 → x = 600. Mais máquinas compensam menos dias. D) Seria sem reduzir os dias. E) Seria 6 máquinas em 3 dias.",
-        banca: "Estilo FCC: regra de três composta.",
+        explicacao: "A) Ignora uma das grandezas. B) Não fecha a composta. C) Certa: 600/x = (4/6)×(3/2) = 12/12 = 1 → x = 600. Mais máquinas compensam menos dias. D) Cada máquina faz 50 peças por dia, e 6 máquinas em 2 dias fazem 600, não 750. E) Seria 6 máquinas em 3 dias.",
+        banca: "Estilo FCC: regra de três composta."
       },
+      {
+        id: "mat-razao-regra3-n1",
+        nivel: 1,
+        enunciado: "Uma impressora faz 90 páginas em 6 minutos. No mesmo ritmo, em 10 minutos ela faz:",
+        alternativas: [
+          "100",
+          "54",
+          "150",
+          "135",
+          "180"
+        ],
+        correta: 2,
+        explicacao: "A) Soma 10 a 90, em vez de manter a proporção. B) Trata a relação como inversa: 90 × 6 ÷ 10. C) Certa: são 90 ÷ 6 = 15 páginas por minuto; 15 × 10 = 150. D) É o que ela faz em 9 minutos. E) É o que ela faz em 12 minutos.",
+        banca: "Estilo Vunesp: regra de três direta."
+      },
+      {
+        id: "mat-razao-regra3-n2",
+        nivel: 1,
+        enunciado: "Numa repartição, há 15 técnicos e 25 analistas. A razão entre técnicos e o total de servidores é:",
+        alternativas: [
+          "3/8",
+          "3/5",
+          "5/8",
+          "5/3",
+          "8/3"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: o total é 40, e 15/40 simplifica para 3/8. B) Compara técnicos com analistas, e não com o total. C) É a razão entre analistas e o total. D) É a razão entre analistas e técnicos. E) Inverte a razão pedida.",
+        banca: "Estilo FCC: razão."
+      },
+      {
+        id: "mat-razao-regra3-n3",
+        nivel: 2,
+        enunciado: "Com 12 torneiras iguais, um reservatório enche em 5 horas. Com 4 torneiras fechadas, o tempo passa a ser de:",
+        alternativas: [
+          "3h20",
+          "15h",
+          "6h40",
+          "7h30",
+          "9h"
+        ],
+        correta: 3,
+        explicacao: "A) Trata a relação como direta: 5 × 8 ÷ 12. B) Usa as 4 torneiras fechadas, em vez das 8 abertas. C) Soma um terço do tempo, mas a vazão caiu um terço, e isso exige dividir por 2/3. D) Certa: 12 × 5 = 60 torneiras-hora; com 8 abertas, 60 ÷ 8 = 7,5 horas. E) Soma 4 horas, uma por torneira fechada.",
+        banca: "Estilo Vunesp: regra de três inversa."
+      },
+      {
+        id: "mat-razao-regra3-n4",
+        nivel: 2,
+        enunciado: "R$ 1.200 foram divididos entre dois setores em partes proporcionais a 5 e 7. O setor que recebeu menos ficou com:",
+        alternativas: [
+          "R$ 500",
+          "R$ 700",
+          "R$ 600",
+          "R$ 240",
+          "R$ 171"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: são 12 partes de R$ 100, e o menor recebe 5 delas. B) É o valor do setor que recebeu mais. C) Divide ao meio, sem usar a proporção. D) Divide 1.200 por 5. E) Divide 1.200 por 7.",
+        banca: "Estilo FCC: partes proporcionais."
+      },
+      {
+        id: "mat-razao-regra3-n5",
+        nivel: 2,
+        enunciado: "6 digitadores produzem 720 páginas em 4 dias. No mesmo ritmo, 5 digitadores produzem 900 páginas em:",
+        alternativas: [
+          "4 dias",
+          "5 dias",
+          "7 dias",
+          "8 dias",
+          "6 dias"
+        ],
+        correta: 4,
+        explicacao: "A) Mantém o prazo antigo. B) Considera só o aumento de páginas: 4 × 900 ÷ 720. C) 5 digitadores fariam 1.050 páginas em 7 dias. D) 5 digitadores fariam 1.200 páginas em 8 dias. E) Certa: cada um faz 720 ÷ 24 = 30 páginas por dia; 5 fazem 150, e 900 ÷ 150 = 6.",
+        banca: "Estilo FCC: regra de três composta."
+      },
+      {
+        id: "mat-razao-regra3-n6",
+        nivel: 3,
+        enunciado: "Uma equipe de 10 pessoas faria um serviço em 12 dias. Depois de 3 dias, 4 pessoas saíram. Os que ficaram terminaram o serviço em mais:",
+        alternativas: [
+          "9 dias",
+          "15 dias",
+          "18 dias",
+          "20 dias",
+          "12 dias"
+        ],
+        correta: 1,
+        explicacao: "A) Seria o tempo se ninguém tivesse saído. B) Certa: faltavam 10 × 9 = 90 dias de trabalho; 90 ÷ 6 = 15. C) É o tempo total, somando os 3 dias iniciais. D) Usa o serviço inteiro, 120 ÷ 6, sem tirar o que já foi feito. E) Repete o prazo original.",
+        banca: "Estilo FCC: mudança de equipe."
+      },
+      {
+        id: "mat-razao-regra3-n7",
+        nivel: 3,
+        enunciado: "Uma torneira enche um tanque em 4 horas, e um ralo o esvazia em 12 horas. Com o tanque vazio e os dois abertos, ele enche em:",
+        alternativas: [
+          "3 horas",
+          "8 horas",
+          "5 horas",
+          "6 horas",
+          "16 horas"
+        ],
+        correta: 3,
+        explicacao: "A) Soma as vazões, como se o ralo ajudasse a encher. B) Subtrai os tempos: 12 − 4. C) Não corresponde a 1/4 − 1/12. D) Certa: por hora sobra 1/4 − 1/12 = 2/12 = 1/6 do tanque. E) Soma os tempos: 4 + 12.",
+        banca: "Estilo FCC: vazões contrárias."
+      }
     ],
+    exemplos: [
+      {
+        titulo: "Direta, com conferência",
+        passos: [
+          "Um carro percorre 240 km em 3 horas. Quantos quilômetros percorre em 5 horas, na mesma velocidade?",
+          "Mais tempo, mais distância: direta.",
+          "Em 1 hora: 240 ÷ 3 = 80 km. Em 5 horas: 80 × 5 = 400 km."
+        ],
+        resposta: "400 km.",
+        porque: "O valor de uma hora resolve sem armar a proporção."
+      },
+      {
+        titulo: "Composta com jornada",
+        passos: [
+          "8 pedreiros, trabalhando 6 horas por dia, erguem um muro em 10 dias. Em quantos dias 5 pedreiros, a 8 horas por dia, erguem o mesmo muro?",
+          "Serviço total: 8 × 6 × 10 = 480 horas de trabalho.",
+          "A nova equipe produz 5 × 8 = 40 horas de trabalho por dia.",
+          "480 ÷ 40 = 12 dias."
+        ],
+        resposta: "12 dias.",
+        porque: "O muro é o mesmo, então o total de horas de trabalho não muda."
+      },
+      {
+        titulo: "Escala, com troca de unidade",
+        passos: [
+          "Num mapa 1:200.000, duas cidades estão a 7 cm. Qual é a distância real em quilômetros?",
+          "7 × 200.000 = 1.400.000 cm.",
+          "Para metros, divida por 100: 14.000 m. Para quilômetros, divida por 1.000: 14 km."
+        ],
+        resposta: "14 km.",
+        porque: "A escala usa a mesma unidade dos dois lados; a conversão vem depois."
+      }
+    ],
+    fontes: [
+      {
+        titulo: "IMPA/OBMEP: Material Teórico, Regra de Três Simples e Composta",
+        url: "https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/5nwaox43fmw4s.pdf",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "IMPA/OBMEP: Material Teórico, Regra de Três Composta",
+        url: "https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/c89peh6e6vc44.pdf",
+        conferidoEm: "2026-12-28"
+      }
+    ]
   },
   {
     id: "mat-porcentagem-juros",
@@ -4439,7 +5176,12 @@ const MATEMATICA = [
   {
     id: "mat-logica",
     materia: "matematica",
-    concursos: ["cetesb", "coren", "receita", "sertprev"],
+    concursos: [
+      "cetesb",
+      "coren",
+      "receita",
+      "sertprev"
+    ],
     titulo: "Raciocínio lógico: proposições, conectivos e negação",
     resumo: "Verdadeiro/falso, 'e', 'ou', 'se... então', negação de frase composta e equivalências — a lógica que a FCC e a Quadrix cobram.",
     minutos: 35,
@@ -4447,45 +5189,143 @@ const MATEMATICA = [
     intro: "Lógica formal parece outra língua, mas são só algumas regras de verdade. Proposição é frase que pode ser verdadeira ou falsa ('a prova é em março'). Pergunta, ordem e exclamação não são proposições. A partir daí, cada conectivo tem uma regra — e a negação de cada um é o que a banca mais cobra.",
     secoes: [
       {
-        titulo: "1. Os conectivos e quando a frase composta é verdadeira",
+        tipo: "conceito",
+        titulo: "1. O que é proposição",
         paragrafos: [
-          "'E' (conjunção): só é verdade se as duas partes forem verdadeiras. 'Estudei e passei' exige as duas. 'Ou' (disjunção): basta uma ser verdadeira (pode ser as duas). 'Se... então' (condicional): só é falsa num caso — antecedente verdadeiro e consequente falso. 'Se estudar, passo': só mente se estudou e não passou. Se não estudou, a promessa não foi quebrada, passe ou não. 'Se e somente se' (bicondicional): verdade quando as duas têm o mesmo valor. 'Ou... ou' (disjunção exclusiva): verdade quando exatamente uma é verdadeira.",
+          "Proposição é uma frase declarativa que pode ser verdadeira ou falsa. 'Ribeirão Preto fica em São Paulo' é proposição. '2 + 2 = 5' também é, só que falsa.",
+          "Não são proposições: pergunta ('Que horas são?'), ordem ('Feche a porta'), exclamação ('Que calor!') e frase com valor em aberto ('x + 3 = 10', sem dizer quem é x)."
         ],
+        simples: "Se dá para responder 'isso é verdade' ou 'isso é mentira', é proposição.",
+        contraexemplo: "Frase falsa continua sendo proposição. O que elimina uma frase é não ter como ser julgada.",
+        checagem: {
+          pergunta: "'Estude todos os dias.' É proposição?",
+          resposta: "Não. É uma ordem. Ninguém responde 'verdadeiro' ou 'falso' para ela."
+        }
       },
       {
-        titulo: "2. Negação: a questão que mais cai",
+        tipo: "conceito",
+        titulo: "2. Os conectivos e quando são falsos",
         paragrafos: [
-          "Negar 'A e B' vira 'não A ou não B' (troca e por ou, nega as duas). Negar 'A ou B' vira 'não A e não B'. Negar 'se A, então B' vira 'A e não B' (mantém o antecedente, nega o consequente, troca por 'e' — nunca vira outro 'se'). Negar 'todo' vira 'algum não' / 'existe um que não'. Negar 'nenhum' vira 'algum'. Negar 'algum' vira 'nenhum'. Exemplo: negação de 'todos os candidatos passaram' é 'algum candidato não passou' — não é 'nenhum passou'.",
+          "Decore quando cada conectivo é falso. É mais rápido do que decorar a tabela inteira.",
+          "'P e Q' é falsa quando pelo menos uma parte é falsa. 'P ou Q' é falsa só quando as duas são falsas.",
+          "'Se P, então Q' é falsa só num caso: P verdadeira e Q falsa. Se P é falsa, a frase inteira é verdadeira.",
+          "'P se e somente se Q' é falsa quando os valores são diferentes. 'Ou P, ou Q' é falsa quando os valores são iguais."
         ],
-        lista: [
-          "Todo → algum não. Nenhum → algum. Algum → nenhum.",
-          "E → ou (negando as partes). Ou → e (negando as partes).",
-          "Se A então B → A e não B.",
-        ],
+        simples: "'Se chover, levo guarda-chuva' só vira mentira no dia em que chove e eu não levo.",
+        contraexemplo: "Na lógica, 'ou' aceita as duas coisas. Quem quer impedir as duas diz 'ou P, ou Q'.",
+        checagem: {
+          pergunta: "P é falsa e Q é falsa. 'Se P, então Q' é verdadeira ou falsa?",
+          resposta: "Verdadeira. A promessa só é quebrada quando P acontece e Q não."
+        },
+        tabela: {
+          colunas: [
+            "P e Q valem",
+            "P e Q",
+            "P ou Q",
+            "Se P, então Q",
+            "P se e só se Q"
+          ],
+          linhas: [
+            [
+              "V e V",
+              "V",
+              "V",
+              "V",
+              "V"
+            ],
+            [
+              "V e F",
+              "F",
+              "V",
+              "F",
+              "F"
+            ],
+            [
+              "F e V",
+              "F",
+              "V",
+              "V",
+              "F"
+            ],
+            [
+              "F e F",
+              "F",
+              "F",
+              "V",
+              "V"
+            ]
+          ]
+        }
       },
       {
-        titulo: "3. Equivalências e diagramas",
+        tipo: "conceito",
+        titulo: "3. Negar 'e', 'ou' e 'se... então'",
         paragrafos: [
-          "'Se A, então B' equivale a 'se não B, então não A' (contrapositiva) e a 'não A ou B'. Não equivale a 'se B, então A' (recíproca) nem a 'se não A, então não B' (inversa) — a banca oferece essas duas como isca. Nos diagramas (conjuntos): 'todo A é B' desenha A dentro de B; 'algum A é B' é interseção; 'nenhum A é B' são círculos separados. Em questão de 'todo/algum/nenhum', desenhe os círculos: o que vale em todo desenho possível é a conclusão válida.",
+          "Negar é dizer exatamente quando a frase original seria falsa.",
+          "Negação de 'P e Q': 'não P ou não Q'. Negação de 'P ou Q': 'não P e não Q'. Troque o conectivo e negue as duas partes.",
+          "Negação de 'Se P, então Q': 'P e não Q'. A primeira parte fica, a segunda é negada, e o 'se' some."
         ],
+        simples: "Para desmentir 'se estudar, passa', mostre alguém que estudou e não passou.",
+        contraexemplo: "'Se não estudar, não passa' não é a negação. É outra frase condicional, e as duas podem ser verdadeiras juntas.",
+        checagem: {
+          pergunta: "Negue: 'O sistema caiu e o relatório atrasou.'",
+          resposta: "'O sistema não caiu ou o relatório não atrasou.'"
+        }
       },
+      {
+        tipo: "conceito",
+        titulo: "4. Negar 'todo', 'algum' e 'nenhum'",
+        paragrafos: [
+          "Para derrubar 'todo', basta uma exceção. A negação de 'Todo servidor é concursado' é 'Algum servidor não é concursado'.",
+          "A negação de 'Nenhum candidato faltou' é 'Algum candidato faltou'.",
+          "A negação de 'Algum candidato faltou' é 'Nenhum candidato faltou'."
+        ],
+        simples: "Um só caso contrário já desmente o 'todo'.",
+        contraexemplo: "'Nenhum servidor é concursado' não nega 'todo servidor é concursado'. Se metade for concursada, as duas frases são falsas.",
+        checagem: {
+          pergunta: "Negue: 'Todas as salas têm ventilador.'",
+          resposta: "'Alguma sala não tem ventilador', ou 'Pelo menos uma sala não tem ventilador'."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Frases que dizem o mesmo que 'se... então'",
+        paragrafos: [
+          "'Se P, então Q' equivale a 'Se não Q, então não P'. É a contrapositiva: inverta a ordem e negue as duas partes.",
+          "Também equivale a 'não P ou Q': negue a primeira, mantenha a segunda e use 'ou'.",
+          "Não equivalem: 'Se Q, então P' (só inverteu) e 'Se não P, então não Q' (só negou)."
+        ],
+        simples: "Se passou, então estudou. Logo, quem não estudou não passou.",
+        contraexemplo: "'Se é cachorro, então é animal' é verdade. 'Se é animal, então é cachorro' é falsa. Só inverter muda o sentido.",
+        checagem: {
+          pergunta: "Escreva uma frase equivalente a 'Se o prazo vence, há multa'.",
+          resposta: "'Se não há multa, o prazo não vence.' Outra: 'O prazo não vence ou há multa.'"
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Conclusões com diagramas e com 'se... então'",
+        paragrafos: [
+          "'Todo A é B' é o círculo A dentro do B. 'Nenhum A é B' são círculos separados. 'Algum A é B' são círculos que se cruzam.",
+          "Uma conclusão só vale se for verdadeira em todos os desenhos possíveis. Se der para desenhar um caso em que ela falha, risque.",
+          "Com condicional, dois raciocínios valem. Aconteceu P, então acontece Q. Não aconteceu Q, então não aconteceu P."
+        ],
+        simples: "Tente desenhar contra a alternativa. Se conseguir, ela está errada.",
+        contraexemplo: "Saber que Q aconteceu não prova P. A rua molhada pode ser chuva ou mangueira.",
+        checagem: {
+          pergunta: "'Se chove, a rua molha. A rua não está molhada.' O que se conclui?",
+          resposta: "Não chove. A segunda parte falhou, então a primeira não aconteceu."
+        }
+      }
     ],
-    exemplo: {
-      titulo: "Exemplo resolvido passo a passo",
-      passos: [
-        "Problema: qual é a negação de 'Se eu estudar, então passo no concurso'?",
-        "Regra: negar condicional = manter o antecedente E negar o consequente.",
-        "Resultado: 'Eu estudo e não passo no concurso.'",
-        "Repare: não é 'se eu não estudar, não passo' (isso é outra frase, não a negação).",
-      ],
-      resposta: "'Estudo e não passo.' A negação de 'se... então' nunca começa com 'se'.",
-    },
-    macete: "Negação troca: todo↔algum não, e↔ou, e 'se então' vira 'e não'. Decore essas três trocas e você resolve a maioria.",
-    pegadinha: "A equivalência certa de 'se A então B' é 'se não B então não A'. A banca oferece 'se B então A' e 'se não A então não B', que parecem certas e não são.",
+    macete: "Negação: 'todo' vira 'algum não', 'e' vira 'ou', 'ou' vira 'e', e 'se P, então Q' vira 'P e não Q'.",
+    pegadinha: "A negação de 'se... então' nunca começa com 'se'. Se a pergunta for de equivalência, aí sim a resposta pode começar com 'se'. Leia qual das duas foi pedida.",
     fechamento: [
-      "'E' exige as duas verdadeiras; 'ou' basta uma; 'se então' só é falso com V→F.",
-      "Negar 'se A então B' = 'A e não B'. Negar 'todo' = 'algum não'.",
-      "Contrapositiva: 'se não B, então não A' equivale à original.",
+      "Proposição é o que pode ser julgado verdadeiro ou falso.",
+      "'Se P, então Q' só é falsa com P verdadeira e Q falsa.",
+      "Contrapositiva: inverta e negue as duas partes.",
+      "Para derrubar 'todo', basta um caso.",
+      "Conclusão válida resiste a todos os desenhos."
     ],
     questoes: [
       {
@@ -4496,11 +5336,11 @@ const MATEMATICA = [
           "Algum candidato não foi aprovado.",
           "Todos os candidatos foram reprovados.",
           "Algum candidato foi aprovado.",
-          "Nenhum candidato foi reprovado.",
+          "Nenhum candidato foi reprovado."
         ],
         correta: 1,
         explicacao: "A) Forte demais: basta um não aprovado para negar o 'todos'. B) Certa: negação de 'todo' é 'algum não'. C) Equivale a 'nenhum aprovado', forte demais. D) Não nega nada. E) Afirma o contrário do que se quer.",
-        banca: "Estilo FCC/Quadrix: negação de quantificadores.",
+        banca: "Estilo FCC/Quadrix: negação de quantificadores."
       },
       {
         id: "mat-log-q2",
@@ -4510,11 +5350,11 @@ const MATEMATICA = [
           "Chove e a prova não será adiada.",
           "Se a prova for adiada, então choveu.",
           "Não chove ou a prova será adiada.",
-          "Chove ou a prova não será adiada.",
+          "Chove ou a prova não será adiada."
         ],
         correta: 1,
         explicacao: "A) É a inversa, não a negação. B) Certa: mantém antecedente, nega consequente, com 'e'. C) É a recíproca. D) Isso é equivalência da original, não negação. E) Troca errada de conectivo.",
-        banca: "Estilo FCC: negação do condicional.",
+        banca: "Estilo FCC: negação do condicional."
       },
       {
         id: "mat-log-q3",
@@ -4524,11 +5364,11 @@ const MATEMATICA = [
           "Se eu não passar no concurso, então também não compro um carro.",
           "Se eu não comprar um carro, então não passei no concurso.",
           "Passo no concurso e, com certeza, compro um carro novo.",
-          "Ou passo no concurso, ou compro um carro, nunca os dois.",
+          "Ou passo no concurso, ou compro um carro, nunca os dois."
         ],
         correta: 2,
         explicacao: "A) É a recíproca do condicional, que inverte antecedente e consequente sem negar, e não equivale ao original. B) É a inversa do condicional, que nega as duas partes sem invertê-las, e também não equivale ao original. C) Certa: é a contrapositiva, formada negando e invertendo antecedente e consequente, equivalente ao condicional. D) A conjunção afirma as duas coisas como fatos, o que é mais forte que o condicional. E) A disjunção exclusiva impede que as duas coisas ocorram juntas, relação diferente da do condicional.",
-        banca: "Estilo Quadrix/FCC: equivalência do condicional.",
+        banca: "Estilo Quadrix/FCC: equivalência do condicional."
       },
       {
         id: "mat-log-q4",
@@ -4538,13 +5378,158 @@ const MATEMATICA = [
           "algum escriturário é concursado.",
           "nenhum escriturário é concursado.",
           "não é possível garantir que algum escriturário seja concursado.",
-          "todo servidor é escriturário.",
+          "todo servidor é escriturário."
         ],
         correta: 3,
         explicacao: "A) O 'algum servidor concursado' pode estar fora do grupo dos escriturários. B) Também não é garantido pelo mesmo motivo. C) Também não é garantido: pode haver interseção. D) Certa: desenhando os círculos, a interseção pode ou não atingir os escriturários — nada se garante. E) Inverte a inclusão: escriturário está dentro de servidor, não o contrário.",
-        banca: "Estilo FCC: diagramas lógicos (todo/algum).",
+        banca: "Estilo FCC: diagramas lógicos (todo/algum)."
       },
+      {
+        id: "mat-logica-n1",
+        nivel: 1,
+        enunciado: "Assinale a frase que é uma proposição lógica:",
+        alternativas: [
+          "Entregue o relatório até sexta-feira.",
+          "Quantos candidatos fizeram a prova?",
+          "Que prova difícil e cansativa!",
+          "O número x é maior que 10.",
+          "O número 7 é par."
+        ],
+        correta: 4,
+        explicacao: "A) É uma ordem. B) É uma pergunta. C) É uma exclamação. D) Sem saber quem é x, não dá para julgar. E) Certa: pode ser julgada: é falsa.",
+        banca: "Estilo Quadrix: proposição."
+      },
+      {
+        id: "mat-logica-n2",
+        nivel: 1,
+        enunciado: "P é verdadeira e Q é falsa. É verdadeira a proposição:",
+        alternativas: [
+          "P e Q",
+          "Se P, então Q",
+          "P ou Q",
+          "P se e somente se Q",
+          "não P"
+        ],
+        correta: 2,
+        explicacao: "A) O 'e' exige as duas verdadeiras. B) Primeira verdadeira e segunda falsa é o único caso falso da condicional. C) Certa: basta uma verdadeira, e P é. D) Exige valores iguais. E) P é verdadeira, então a negação é falsa.",
+        banca: "Estilo FCC: tabela-verdade."
+      },
+      {
+        id: "mat-logica-n3",
+        nivel: 2,
+        enunciado: "A negação de 'O edital saiu ou a prova foi adiada' é:",
+        alternativas: [
+          "O edital não saiu e a prova não foi adiada.",
+          "O edital não saiu ou a prova não foi adiada.",
+          "O edital saiu e a prova foi adiada.",
+          "Se o edital não saiu, a prova foi adiada.",
+          "O edital saiu e a prova não foi adiada."
+        ],
+        correta: 0,
+        explicacao: "A) Certa: o 'ou' vira 'e', e as duas partes são negadas. B) Nega as partes, mas mantém o 'ou'. C) Troca o conectivo, mas não nega as partes. D) É uma frase equivalente à original, e não a negação. E) Nega só a segunda parte.",
+        banca: "Estilo FCC: negação da disjunção."
+      },
+      {
+        id: "mat-logica-n4",
+        nivel: 2,
+        enunciado: "'Não trabalho aos sábados ou recebo hora extra' equivale a:",
+        alternativas: [
+          "Se recebo hora extra, então trabalho aos sábados.",
+          "Se trabalho aos sábados, então recebo hora extra.",
+          "Se não trabalho aos sábados, não recebo hora extra.",
+          "Trabalho aos sábados e recebo hora extra.",
+          "Trabalho aos sábados e não recebo hora extra."
+        ],
+        correta: 1,
+        explicacao: "A) Inverte a condicional correta. B) Certa: 'não P ou Q' equivale a 'se P, então Q'. C) Nega as duas partes sem inverter. D) Afirma dois fatos que a frase não garante. E) É a negação da frase.",
+        banca: "Estilo FGV: equivalência."
+      },
+      {
+        id: "mat-logica-n5",
+        nivel: 2,
+        enunciado: "A negação de 'Nenhum servidor chegou atrasado' é:",
+        alternativas: [
+          "Todos os servidores chegaram atrasados.",
+          "Nenhum servidor chegou no horário.",
+          "Todos os servidores chegaram no horário.",
+          "Algum servidor chegou atrasado.",
+          "Algum servidor não chegou atrasado."
+        ],
+        correta: 3,
+        explicacao: "A) É forte demais: basta um. B) Quer dizer que todos se atrasaram, o que também é forte demais. C) Diz o mesmo que a frase original. D) Certa: um único atrasado já desmente 'nenhum'. E) Não desmente a frase original.",
+        banca: "Estilo Quadrix: negação de 'nenhum'."
+      },
+      {
+        id: "mat-logica-n6",
+        nivel: 3,
+        enunciado: "'Se o sistema cai, o atendimento para. Se o atendimento para, há reclamação. Não houve reclamação.' Conclui-se que:",
+        alternativas: [
+          "o sistema caiu, mas o atendimento continuou",
+          "o atendimento parou e o sistema não caiu",
+          "o sistema caiu e o atendimento parou",
+          "nada se pode afirmar sobre o sistema",
+          "o sistema não caiu"
+        ],
+        correta: 4,
+        explicacao: "A) Contraria a primeira condicional. B) Se tivesse parado, haveria reclamação. C) Levaria a haver reclamação. D) As duas contrapositivas levam à resposta. E) Certa: sem reclamação, o atendimento não parou; logo, o sistema não caiu.",
+        banca: "Estilo FCC: encadeamento de condicionais."
+      },
+      {
+        id: "mat-logica-n7",
+        nivel: 3,
+        enunciado: "'Todo contador é organizado. Nenhum organizado perde prazos.' Conclui-se corretamente que:",
+        alternativas: [
+          "todo organizado é contador",
+          "quem não perde prazos é contador",
+          "nenhum contador perde prazos",
+          "algum contador perde prazos",
+          "quem não é contador perde prazos"
+        ],
+        correta: 2,
+        explicacao: "A) Inverte a primeira frase. B) Pode haver outras pessoas que não perdem prazos. C) Certa: contador está dentro de organizados, grupo separado de quem perde prazos. D) Contraria as duas frases juntas. E) As frases nada dizem sobre todos os demais.",
+        banca: "Estilo FCC: diagramas lógicos."
+      }
     ],
+    exemplos: [
+      {
+        titulo: "Negar uma condicional",
+        passos: [
+          "Qual é a negação de 'Se eu estudar, então passo no concurso'?",
+          "A frase só é falsa quando estudo e não passo.",
+          "A negação descreve esse caso, sem usar 'se'."
+        ],
+        resposta: "'Estudo e não passo no concurso.'",
+        porque: "Negar é apontar o caso em que a frase vira mentira."
+      },
+      {
+        titulo: "Encadear informações",
+        passos: [
+          "Dados: 'Se Ana viaja, Bia trabalha.' 'Se Bia trabalha, Caio folga.' Caio não folgou.",
+          "Caio não folgou, então Bia não trabalhou (contrapositiva da segunda frase).",
+          "Bia não trabalhou, então Ana não viajou (contrapositiva da primeira)."
+        ],
+        resposta: "Ana não viajou, e Bia não trabalhou.",
+        porque: "Comece pela informação certa, a que não tem 'se', e volte pelas condicionais."
+      },
+      {
+        titulo: "Testar a conclusão com desenho",
+        passos: [
+          "Dados: 'Todo auditor é servidor.' 'Algum servidor é professor.' Conclui-se que algum auditor é professor?",
+          "Desenhe auditores dentro de servidores.",
+          "Os professores que cruzam o círculo dos servidores podem ficar fora do grupo dos auditores.",
+          "Existe um desenho em que nenhum auditor é professor."
+        ],
+        resposta: "Não se pode concluir.",
+        porque: "Basta um desenho contrário para derrubar a conclusão."
+      }
+    ],
+    fontes: [
+      {
+        titulo: "IMPA/OBMEP: Material Teórico, Introdução à Lógica Matemática",
+        url: "https://portaldaobmep.impa.br/uploads/material_teorico/cag55n75xyko.pdf",
+        conferidoEm: "2026-12-28"
+      }
+    ]
   },
   {
     id: "mat-sequencias-combinatoria",
@@ -5867,7 +6852,11 @@ const INFORMATICA = [
   {
     id: "info-excel",
     materia: "informatica",
-    concursos: ["cetesb", "coren", "sertprev"],
+    concursos: [
+      "cetesb",
+      "coren",
+      "sertprev"
+    ],
     titulo: "Microsoft Excel: fórmulas, funções e gráficos",
     resumo: "SOMA, MÉDIA, MÁXIMO, MÍNIMO, SE, CONT.SE, referência absoluta com $, classificar/filtrar e gráfico — o Excel que cai na prova.",
     minutos: 35,
@@ -5875,64 +6864,181 @@ const INFORMATICA = [
     intro: "Excel de concurso é função básica bem aplicada: somar uma coluna, tirar média, achar maior/menor, usar o SE para decidir e travar célula com $ ao copiar fórmula. Se você entender referência relativa × absoluta, resolve a questão mais difícil do bloco.",
     secoes: [
       {
-        titulo: "1. Célula, fórmula e as funções básicas",
+        tipo: "conceito",
+        titulo: "1. Célula, fórmula e ordem das contas",
         paragrafos: [
-          "Planilha é grade de linhas (números) e colunas (letras); célula é o cruzamento (B3 = coluna B, linha 3). Toda fórmula começa com =. Operadores: + − * / ^ (potência) e % . Funções que caem: SOMA(intervalo), MÉDIA, MÁXIMO, MÍNIMO, CONT.NÚM (conta células com número), CONT.VALORES (conta não vazias), HOJE() e AGORA(). Intervalo se escreve com dois-pontos: A1:A10. Separador de argumentos no Excel em português é ponto e vírgula: =SOMA(A1;A5) soma só as duas; =SOMA(A1:A5) soma o intervalo inteiro. Essa diferença é pegadinha clássica.",
+          "A célula é o encontro de uma coluna (letra) com uma linha (número): B3 é coluna B, linha 3. Toda fórmula começa com o sinal de igual.",
+          "Operadores: + soma, - subtrai, * multiplica, / divide, ^ eleva à potência e & junta textos.",
+          "O Excel resolve primeiro os parênteses, depois a potência, depois multiplicação e divisão, e por último soma e subtração. Em =2+3*4 o resultado é 14. Em =(2+3)*4 é 20."
         ],
+        simples: "O Excel faz a conta na mesma ordem da escola: vezes antes de mais.",
+        contraexemplo: "Sem o sinal de igual não há conta. Se você digitar A1+B1, a célula mostra esse texto.",
+        checagem: {
+          pergunta: "Quanto dá =10-2^2*2?",
+          resposta: "2. Primeiro 2^2 = 4, depois 4 × 2 = 8, depois 10 − 8 = 2."
+        }
       },
       {
-        titulo: "2. Função SE e contagem com condição",
+        tipo: "conceito",
+        titulo: "2. Intervalo e funções básicas",
         paragrafos: [
-          "SE testa uma condição e devolve um valor se verdadeira, outro se falsa: =SE(B2>=6;\"Aprovado\";\"Reprovado\"). Texto dentro da fórmula vai entre aspas. CONT.SE conta quantas células atendem ao critério: =CONT.SE(B2:B20;\">=6\") conta aprovados. SOMASE soma só os que atendem ao critério. E/OU combinam condições dentro do SE. Comparadores: = igual, <> diferente, > maior, < menor, >=, <=.",
+          "Dois-pontos quer dizer 'até': A1:A5 pega as cinco células. Ponto e vírgula quer dizer 'e': A1;A5 pega só as duas.",
+          "SOMA soma, MÉDIA tira a média, MÁXIMO e MÍNIMO dão o maior e o menor valor.",
+          "CONT.NÚM conta células com número. CONT.VALORES conta as que não estão vazias, com número ou texto.",
+          "MAIOR(A1:A10;2) devolve o segundo maior valor. MENOR faz o mesmo a partir do menor."
         ],
+        simples: "Dois-pontos é 'de tal até tal'. Ponto e vírgula é 'este e aquele'.",
+        contraexemplo: "MÉDIA ignora célula vazia, mas conta o zero. Com 10, vazio e 20, a média é 15. Com 10, 0 e 20, é 10.",
+        checagem: {
+          pergunta: "A1=4, A2=6, A3=10. Quanto dá =SOMA(A1;A3)?",
+          resposta: "14. O ponto e vírgula pega só A1 e A3."
+        },
+        tabela: {
+          colunas: [
+            "Função",
+            "O que faz",
+            "Com 5, 'x', vazio e 7"
+          ],
+          linhas: [
+            [
+              "CONT.NÚM",
+              "conta números",
+              "2"
+            ],
+            [
+              "CONT.VALORES",
+              "conta não vazias",
+              "3"
+            ],
+            [
+              "SOMA",
+              "soma números",
+              "12"
+            ],
+            [
+              "MÉDIA",
+              "média dos números",
+              "6"
+            ]
+          ]
+        }
       },
       {
-        titulo: "3. Referência relativa × absoluta (o $)",
+        tipo: "conceito",
+        titulo: "3. Função SE",
         paragrafos: [
-          "Ao copiar uma fórmula para outra célula, as referências relativas se ajustam: =A1+B1 copiada uma linha abaixo vira =A2+B2. Para travar, use $: $A$1 trava coluna e linha; A$1 trava só a linha; $A1 trava só a coluna. Uso típico: multiplicar uma lista de preços por uma taxa fixa que está numa célula só — a taxa precisa de $ para não 'andar' ao copiar. Classificar (Dados → Classificar) ordena linhas por uma coluna; Filtro (Dados → Filtrar) mostra só linhas que atendem ao critério, sem apagar as outras. Gráfico: selecione os dados → Inserir → gráfico (colunas para comparar categorias, linhas para evolução no tempo, pizza para partes de um todo).",
+          "SE faz uma pergunta e tem duas respostas: =SE(teste; valor se verdadeiro; valor se falso).",
+          "=SE(B2>=6;\"Aprovado\";\"Reprovado\") pergunta se B2 é pelo menos 6. Texto vai entre aspas; número, não.",
+          "E exige que todas as condições sejam verdadeiras. OU aceita pelo menos uma: =SE(E(B2>=6;C2>=75);\"Aprovado\";\"Reprovado\") pede nota e frequência.",
+          "Um SE dentro do outro cria três respostas: =SE(B2>=7;\"Aprovado\";SE(B2>=5;\"Recuperação\";\"Reprovado\"))."
         ],
+        simples: "Leia o ponto e vírgula como 'então' e 'senão'.",
+        contraexemplo: ">= inclui o próprio número; > não inclui. Com nota 6, B2>6 é falso e B2>=6 é verdadeiro.",
+        checagem: {
+          pergunta: "Com B2=5, o que devolve a fórmula com 'Recuperação'?",
+          resposta: "'Recuperação'. 5 não é maior ou igual a 7, então o Excel vai ao segundo SE, e 5>=5 é verdadeiro."
+        }
       },
+      {
+        tipo: "conceito",
+        titulo: "4. Contar e somar com condição",
+        paragrafos: [
+          "CONT.SE conta as células que atendem a um critério: =CONT.SE(B2:B20;\">=6\"). O critério com sinal vai entre aspas.",
+          "SOMASE soma com critério: =SOMASE(A2:A20;\"Papel\";C2:C20) procura 'Papel' na coluna A e soma os valores da coluna C nas mesmas linhas.",
+          "Com mais de um critério, use CONT.SES e SOMASES.",
+          "Para comparar com o valor de uma célula, junte o sinal com &: =CONT.SE(B2:B20;\">=\"&E1)."
+        ],
+        simples: "CONT.SE responde 'quantos'. SOMASE responde 'quanto dá'.",
+        contraexemplo: "CONT.SE não soma nada. Se três vendas de R$ 100 atendem ao critério, ela devolve 3, e não 300.",
+        checagem: {
+          pergunta: "Como contar quantas células de A1:A50 têm a palavra Pago?",
+          resposta: "=CONT.SE(A1:A50;\"Pago\"). Maiúsculas e minúsculas não fazem diferença."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. O cifrão ao copiar fórmula",
+        paragrafos: [
+          "Ao copiar uma fórmula, as referências andam junto. =A1 copiada uma linha para baixo vira =A2; uma coluna para a direita, vira =B1.",
+          "O cifrão trava o que vem logo depois dele. $A$1 trava coluna e linha. $A1 trava a coluna. A$1 trava a linha.",
+          "Use a trava quando todas as linhas dependem da mesma célula, como uma taxa em E1: =B2*$E$1.",
+          "Com a referência selecionada na barra de fórmulas, a tecla F4 alterna entre os tipos."
+        ],
+        simples: "O cifrão é um prego. O que está pregado não anda.",
+        contraexemplo: "Mover (recortar e colar) é diferente de copiar: ao mover, a fórmula continua igual.",
+        checagem: {
+          pergunta: "=A$2+$B3, na célula D3, é copiada para E5. Como fica?",
+          resposta: "=B$2+$B5. Andou uma coluna e duas linhas: o A vira B, o 2 fica preso, o $B fica preso e o 3 vira 5."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Organizar, buscar e ler erros",
+        paragrafos: [
+          "Classificar muda a ordem das linhas. Filtrar esconde as linhas que não atendem ao critério, sem apagar nada.",
+          "PROCV procura um valor na primeira coluna de uma tabela e devolve o que está em outra coluna da mesma linha: =PROCV(A2;F2:H50;3;FALSO). O FALSO pede correspondência exata.",
+          "Gráfico de colunas compara categorias, o de linhas mostra evolução no tempo, e o de pizza mostra partes de um total.",
+          "Cada erro tem uma causa: #DIV/0! é divisão por zero, #N/D é valor não encontrado, #REF! é referência apagada, #NOME? é nome de função errado, e ##### é coluna estreita."
+        ],
+        simples: "O erro do Excel é um recado. Leia o nome antes de refazer tudo.",
+        contraexemplo: "##### não é erro de conta. Alargue a coluna e o número aparece.",
+        checagem: {
+          pergunta: "Uma busca com PROCV devolveu #N/D. O que isso quer dizer?",
+          resposta: "O valor procurado não está na primeira coluna da tabela."
+        }
+      }
     ],
-    exemplo: {
-      titulo: "Exemplo resolvido passo a passo",
-      passos: [
-        "Planilha: B2=8, B3=5, B4=9 (notas). Em C2, fórmula =SE(B2>=6;\"Aprovado\";\"Reprovado\"), copiada para C3 e C4.",
-        "C2: 8>=6 verdadeiro → 'Aprovado'. Ao copiar, a referência anda: C3 testa B3=5 → 'Reprovado'. C4 testa B4=9 → 'Aprovado'.",
-        "Média das notas: =MÉDIA(B2:B4) = 22/3 ≈ 7,33.",
-      ],
-      resposta: "Aprovado, Reprovado, Aprovado; média 7,33. Referência relativa anda ao copiar — é o comportamento esperado aqui.",
-    },
-    macete: "$ trava. Se a fórmula copiada precisa apontar sempre para a mesma célula (taxa, meta), ponha $A$1.",
-    pegadinha: "=SOMA(A1;A5) soma duas células; =SOMA(A1:A5) soma cinco. Ponto e vírgula separa argumentos; dois-pontos é intervalo. A banca troca um pelo outro.",
+    macete: "Dois-pontos é 'até', ponto e vírgula é 'e'. O cifrão trava o que vem depois dele.",
+    pegadinha: "A banca troca : por ; dentro da SOMA e troca > por >= dentro do SE. Leia o sinal antes de fazer a conta.",
     fechamento: [
-      "Fórmula começa com =; intervalo com : ; argumentos separados por ;",
-      "SE(condição; valor se verdadeiro; valor se falso). CONT.SE conta com critério.",
-      "$ trava referência ao copiar. Filtro esconde, não apaga.",
+      "Fórmula começa com = e respeita a ordem das contas.",
+      "SE(teste; verdadeiro; falso).",
+      "CONT.SE conta; SOMASE soma.",
+      "$A$1 trava tudo; $A1 trava a coluna; A$1 trava a linha.",
+      "Filtro esconde, não apaga."
     ],
     questoes: [
       {
         id: "info-exc-q1",
         enunciado: "Numa planilha, A1=10, A2=20, A3=30. O resultado de =SOMA(A1:A3) é:",
-        alternativas: ["30", "40", "60", "600", "20"],
+        alternativas: [
+          "30",
+          "40",
+          "60",
+          "600",
+          "20"
+        ],
         correta: 2,
         explicacao: "A) Seria só A3 ou A1+A2. B) Seria A1+A3 (ponto e vírgula). C) Certa: intervalo A1:A3 soma 10+20+30=60. D) Seria produto. E) É a média, não a soma.",
-        banca: "Estilo FCC/Quadrix: função SOMA e intervalo.",
+        banca: "Estilo FCC/Quadrix: função SOMA e intervalo."
       },
       {
         id: "info-exc-q2",
         enunciado: "Com B2=5, o resultado de =SE(B2>=6;\"Aprovado\";\"Reprovado\") é:",
-        alternativas: ["Aprovado", "Reprovado", "5", "VERDADEIRO", "erro de fórmula"],
+        alternativas: [
+          "Aprovado",
+          "Reprovado",
+          "5",
+          "VERDADEIRO",
+          "erro de fórmula"
+        ],
         correta: 1,
         explicacao: "A) 5 não é >= 6. B) Certa: condição falsa devolve o terceiro argumento. C) A função devolve texto, não o número. D) Devolveria VERDADEIRO se não houvesse os valores. E) A sintaxe está correta.",
-        banca: "Estilo Quadrix: função SE.",
+        banca: "Estilo Quadrix: função SE."
       },
       {
         id: "info-exc-q3",
         enunciado: "A fórmula =$A$1*B2, copiada da célula C2 para C3, torna-se:",
-        alternativas: ["=$A$2*B3", "=$A$1*B3", "=A1*B3", "=$A$1*B2", "=A2*B3"],
+        alternativas: [
+          "=$A$2*B3",
+          "=$A$1*B3",
+          "=A1*B3",
+          "=$A$1*B2",
+          "=A2*B3"
+        ],
         correta: 1,
         explicacao: "A) $A$1 está travada, não vira A2. B) Certa: $A$1 fica; B2 (relativa) anda para B3. C) Perdeu os $. D) B2 deveria andar. E) As duas andaram, ignorando o $.",
-        banca: "Estilo FCC: referência absoluta × relativa.",
+        banca: "Estilo FCC: referência absoluta × relativa."
       },
       {
         id: "info-exc-q4",
@@ -5942,13 +7048,162 @@ const INFORMATICA = [
           "filtro",
           "excluir linhas",
           "mesclar células",
-          "tabela dinâmica obrigatoriamente",
+          "tabela dinâmica obrigatoriamente"
         ],
         correta: 1,
         explicacao: "A) Classificar só reordena. B) Certa: filtro oculta temporariamente as linhas fora do critério. C) Excluir apaga de verdade. D) Mesclar junta células. E) Tabela dinâmica resume dados, não é necessária para filtrar.",
-        banca: "Estilo Quadrix: classificação e filtragem.",
+        banca: "Estilo Quadrix: classificação e filtragem."
       },
+      {
+        id: "info-excel-n1",
+        nivel: 1,
+        enunciado: "No Excel, o resultado de =4+6/2 é:",
+        alternativas: [
+          "5",
+          "7",
+          "2",
+          "10",
+          "8"
+        ],
+        correta: 1,
+        explicacao: "A) Soma antes de dividir, como se houvesse parênteses. B) Certa: a divisão vem primeiro: 6 ÷ 2 = 3, e 4 + 3 = 7. C) Divide 4 por 2 e ignora o 6. D) Soma 4 e 6 e ignora a divisão. E) Não segue nenhuma ordem de cálculo da fórmula.",
+        banca: "Estilo Quadrix: ordem das operações."
+      },
+      {
+        id: "info-excel-n2",
+        nivel: 1,
+        enunciado: "Com A1=2, A2=4, A3=6 e A4=8, a fórmula =SOMA(A1;A4) resulta em:",
+        alternativas: [
+          "20",
+          "6",
+          "12",
+          "10",
+          "16"
+        ],
+        correta: 3,
+        explicacao: "A) Soma as quatro células, o que exigiria dois-pontos. B) É só o valor de A3. C) Soma três das células. D) Certa: o ponto e vírgula pega só A1 e A4: 2 + 8. E) Multiplica 2 por 8.",
+        banca: "Estilo FCC: intervalo e lista."
+      },
+      {
+        id: "info-excel-n3",
+        nivel: 2,
+        enunciado: "As células A1 a A4 têm 10, vazio, 20 e 0. O resultado de =MÉDIA(A1:A4) é:",
+        alternativas: [
+          "7,5",
+          "15",
+          "10",
+          "30",
+          "erro"
+        ],
+        correta: 2,
+        explicacao: "A) Divide por 4, contando a célula vazia. B) Ignora o zero, que deveria ser contado. C) Certa: a vazia fica de fora e o zero entra: 30 ÷ 3. D) É a soma, sem dividir. E) Célula vazia não gera erro na média.",
+        banca: "Estilo FCC: MÉDIA com vazio e zero."
+      },
+      {
+        id: "info-excel-n4",
+        nivel: 2,
+        enunciado: "Para contar quantos valores de B2:B30 são maiores que 100, usa-se:",
+        alternativas: [
+          "=CONT.SE(B2:B30;\">100\")",
+          "=SOMASE(B2:B30;\">100\")",
+          "=CONT.NÚM(B2:B30;\">100\")",
+          "=SE(B2:B30>100;CONT)",
+          "=CONT.SE(\">100\";B2:B30)"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: o critério com sinal vai entre aspas. B) Soma os valores, em vez de contar. C) CONT.NÚM não recebe critério; conta todos os números. D) Essa sintaxe não existe. E) Os argumentos estão na ordem trocada.",
+        banca: "Estilo Quadrix: CONT.SE."
+      },
+      {
+        id: "info-excel-n5",
+        nivel: 2,
+        enunciado: "Com B2=6 e C2=70, o resultado de =SE(E(B2>=6;C2>=75);\"Aprovado\";\"Reprovado\") é:",
+        alternativas: [
+          "Aprovado",
+          "VERDADEIRO",
+          "FALSO",
+          "70",
+          "Reprovado"
+        ],
+        correta: 4,
+        explicacao: "A) A nota atende, mas E exige também a frequência. B) A fórmula devolve um dos textos. C) É o resultado do teste, e não da fórmula inteira. D) A fórmula não devolve a frequência. E) Certa: 70 não chega a 75, então o E é falso.",
+        banca: "Estilo FCC: SE com E."
+      },
+      {
+        id: "info-excel-n6",
+        nivel: 3,
+        enunciado: "A fórmula =$B2*C$1, que está em D2, foi copiada para F4. Ela se torna:",
+        alternativas: [
+          "=$B4*E$1",
+          "=$D4*E$3",
+          "=$B2*C$1",
+          "=$B4*C$1",
+          "=$D2*C$3"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: a cópia anda 2 colunas e 2 linhas; B e 1 estão travados. B) Anda também o que estava travado. C) Mantém tudo, como se as quatro partes estivessem travadas. D) Deixa de andar a coluna C, que é livre. E) Move as partes travadas e prende as livres.",
+        banca: "Estilo FCC: referência mista."
+      },
+      {
+        id: "info-excel-n7",
+        nivel: 3,
+        enunciado: "Uma planilha tem os nomes em A2:A40 e os salários em D2:D40. Para trazer o salário do nome escrito em G1, com correspondência exata, usa-se:",
+        alternativas: [
+          "=PROCV(A2:D40;G1;4;FALSO)",
+          "=PROCV(G1;A2:D40;4;VERDADEIRO)",
+          "=PROCV(G1;D2:D40;1;FALSO)",
+          "=PROCV(G1;A2:D40;4;FALSO)",
+          "=PROCV(G1;A2:D40;D;FALSO)"
+        ],
+        correta: 3,
+        explicacao: "A) O valor procurado deve vir antes da tabela. B) VERDADEIRO pede correspondência aproximada. C) Procura o nome na coluna dos salários. D) Certa: procura G1 na primeira coluna e devolve a 4ª, que é D. E) A coluna de retorno é indicada por número.",
+        banca: "Estilo FCC: PROCV."
+      }
     ],
+    exemplos: [
+      {
+        titulo: "SE copiado para baixo",
+        passos: [
+          "Notas: B2=8, B3=5, B4=9. Em C2 está =SE(B2>=6;\"Aprovado\";\"Reprovado\"), copiada para C3 e C4.",
+          "C2 testa 8: Aprovado. C3 testa 5: Reprovado. C4 testa 9: Aprovado.",
+          "=MÉDIA(B2:B4) dá 22 ÷ 3, cerca de 7,33."
+        ],
+        resposta: "Aprovado, Reprovado, Aprovado.",
+        porque: "B2 não tem cifrão, então cada linha testa a própria nota."
+      },
+      {
+        titulo: "Taxa em uma célula só",
+        passos: [
+          "Preços em B2:B4 (100, 200, 300) e taxa de 10% em E1. Em C2 está =B2*E1, copiada para baixo.",
+          "Em C3 a fórmula vira =B3*E2. Como E2 está vazia, o resultado é 0.",
+          "Travando a taxa, =B2*$E$1, C3 fica =B3*$E$1 e dá 20."
+        ],
+        resposta: "Use =B2*$E$1.",
+        porque: "A taxa é uma só, então precisa ficar presa."
+      },
+      {
+        titulo: "Somar por categoria",
+        passos: [
+          "Coluna A: Papel, Toner, Papel. Coluna C: 50, 200, 30, nas linhas 2 a 4.",
+          "=SOMASE(A2:A4;\"Papel\";C2:C4) procura Papel nas linhas 2 e 4.",
+          "Soma os valores dessas linhas: 50 + 30."
+        ],
+        resposta: "80.",
+        porque: "A condição é testada numa coluna, e a soma acontece na outra."
+      }
+    ],
+    fontes: [
+      {
+        titulo: "Suporte da Microsoft: referências relativas, absolutas e mistas",
+        url: "https://support.microsoft.com/pt-br/Excel/switch-between-relative-absolute-and-mixed-references",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "Suporte da Microsoft: função CONT.SE",
+        url: "https://support.microsoft.com/pt-br/Excel/get-started/use-the-countif-function-in-microsoft-excel",
+        conferidoEm: "2026-12-28"
+      }
+    ]
   },
   {
     id: "info-powerpoint-nuvem",
@@ -8058,52 +9313,194 @@ const ESPECIFICOS_RECEITA = [
   {
     id: "rec-direito-tributario",
     materia: "especificos",
-    concursos: ["receita"],
-    titulo: "Receita · Direito Tributário e Previdenciário: os alicerces",
-    resumo: "Competência tributária, princípios e imunidades, tributo e espécies, obrigação, crédito, lançamento, prescrição/decadência e seguridade/RGPS em visão geral.",
+    concursos: [
+      "receita"
+    ],
+    titulo: "Receita · Direito Tributário: os alicerces",
+    resumo: "Tributo e espécies, competência de cada ente, legalidade e anterioridade, imunidades, obrigação, lançamento, decadência, prescrição e a transição da reforma do consumo.",
     minutos: 35,
-    edital: "Receita/FGV, Específicos: Direito Tributário e Previdenciário (20 questões peso 2 + discursiva) — competência, limitações ao poder de tributar, obrigação e crédito, seguridade e RGPS.",
-    intro: "Direito Tributário é o coração da Receita e também da discursiva. Esta lição constrói os alicerces — competência, princípios, imunidades, obrigação, crédito e seguridade — e a lição de aprofundamento completa com responsabilidade, suspensão/extinção do crédito, administração tributária, processo administrativo fiscal e custeio previdenciário.",
+    edital: "Receita/FGV, Específicos: Direito Tributário e Previdenciário (20 questões peso 2 + discursiva). Esta lição cobre competência, limitações ao poder de tributar, obrigação e lançamento. O Previdenciário tem lição própria.",
+    intro: "Quase todo o Direito Tributário responde a quatro perguntas: quem pode cobrar, com quais limites, quando a dívida nasce e até quando o Fisco pode agir. Esta lição segue essa ordem. A parte previdenciária e o crédito em detalhe ficam em lições separadas.",
     secoes: [
       {
-        titulo: "1. Quem pode tributar o quê (competência e princípios)",
+        tipo: "conceito",
+        titulo: "1. O que é tributo e quais são as espécies",
         paragrafos: [
-          "Competência tributária é o poder, dado pela Constituição, de instituir tributos: União (IR, IPI, IOF, II, IE, ITR, contribuições sociais), Estados/DF (ICMS, IPVA, ITCMD), Municípios/DF (ISS, IPTU, ITBI). Competência é indelegável e deve respeitar limites: legalidade (tributo só por lei, em regra), anterioridade (não cobrar no mesmo exercício nem antes de 90 dias, com exceções), irretroatividade, isonomia, vedação ao confisco, liberdade de tráfego. Imunidades são vedações constitucionais de tributar: templos de qualquer culto, partidos políticos, entidades de educação/assistência social sem fins lucrativos atendidos os requisitos, livros/jornais/periódicos e papel para impressão, entre outras. Imunidade ≠ isenção: imunidade é a Constituição proibindo; isenção é a lei dispensando pagamento de tributo que poderia existir.",
+          "Tributo é um pagamento obrigatório, em dinheiro, criado por lei, que não é castigo por ato ilícito e é cobrado por atividade vinculada (CTN, art. 3º). Vinculada quer dizer que o servidor não escolhe se cobra.",
+          "Imposto não depende de o Estado prestar um serviço a quem paga. Taxa depende: remunera serviço público específico e divisível ou o exercício do poder de polícia. Contribuição de melhoria nasce de obra pública que valoriza imóvel.",
+          "A Constituição ainda prevê empréstimos compulsórios, criados só pela União e por lei complementar, e contribuições especiais, como as sociais."
         ],
+        simples: "Imposto: pago sem receber algo específico em troca. Taxa: pago por um serviço ou fiscalização ligados a mim. Melhoria: a obra valorizou meu imóvel.",
+        contraexemplo: "Multa não é tributo. Ela pune um ato ilícito, e o tributo não pode ser punição.",
+        checagem: {
+          pergunta: "A cobrança pela emissão de um alvará de funcionamento é imposto ou taxa?",
+          resposta: "Taxa. Ela remunera o exercício do poder de polícia, que é a fiscalização da atividade."
+        }
       },
       {
-        titulo: "2. Tributo, obrigação e crédito",
+        tipo: "conceito",
+        titulo: "2. Quem pode criar cada imposto",
         paragrafos: [
-          "Tributo (CTN, art. 3º) é prestação pecuniária compulsória, em moeda ou valor nela exprimível, que não constitua sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa plenamente vinculada. Espécies: impostos (sem contraprestação direta), taxas (serviço público específico/divisível ou poder de polícia), contribuições de melhoria (obra pública que valoriza imóvel), empréstimos compulsórios (União, situações excepcionais) e contribuições especiais/sociais. Obrigação tributária principal nasce com o fato gerador (situação prevista em lei: auferir renda, importar mercadoria) e tem por objeto pagar o tributo; acessória é dever instrumental (emitir nota, declarar, escriturar). Crédito tributário é o direito de cobrar, constituído pelo lançamento: de ofício (autoridade), por declaração (contribuinte declara e autoridade lança) ou por homologação (contribuinte apura e paga antecipadamente, autoridade homologa — IR, ICMS, PIS/Cofins).",
+          "A Constituição reparte os impostos entre os entes. Um não pode criar o imposto do outro, e a competência não se transfere.",
+          "A União ainda pode criar outros impostos por lei complementar, desde que não cumulativos e com fato gerador e base diferentes dos já previstos (art. 154).",
+          "O Distrito Federal acumula: cobra os impostos estaduais e os municipais."
         ],
-        lista: [
-          "Sujeito ativo: ente que cobra. Sujeito passivo: contribuinte (relação direta com o fato) ou responsável (terceiro obrigado por lei).",
-          "Suspensão do crédito: moratória, depósito integral, reclamação/recurso administrativo, liminar/mandado de segurança, parcelamento.",
-          "Extinção: pagamento, compensação, prescrição, decadência, remissão, anistia (perdoa penalidade), entre outras.",
-        ],
+        simples: "Carro e herança: Estado. Casa e serviço: Município. Renda e comércio exterior: União.",
+        contraexemplo: "ITR é imposto sobre propriedade rural e pertence à União, e não ao Município. O IPTU, da propriedade urbana, é municipal.",
+        checagem: {
+          pergunta: "Doei um apartamento ao meu filho. Incide ITBI ou ITCMD?",
+          resposta: "ITCMD, estadual, porque foi doação. O ITBI, municipal, incide na transmissão onerosa entre vivos, como a venda."
+        },
+        tabela: {
+          colunas: [
+            "Ente",
+            "Impostos"
+          ],
+          linhas: [
+            [
+              "União",
+              "II, IE, IR, IPI, IOF, ITR, grandes fortunas (não instituído) e Imposto Seletivo"
+            ],
+            [
+              "Estados e DF",
+              "ITCMD, ICMS e IPVA"
+            ],
+            [
+              "Municípios e DF",
+              "IPTU, ITBI e ISS"
+            ],
+            [
+              "Estados, DF e Municípios juntos",
+              "IBS, em competência compartilhada"
+            ]
+          ]
+        }
       },
       {
-        titulo: "3. Decadência, prescrição e Previdenciário em resumo",
+        tipo: "conceito",
+        titulo: "3. Legalidade, anterioridade e noventena",
         paragrafos: [
-          "Decadência é o prazo para a Fazenda constituir o crédito pelo lançamento (regra geral de 5 anos, com marcos diferentes conforme o tipo de lançamento). Prescrição é o prazo para cobrar judicialmente o crédito já constituído (5 anos da constituição definitiva). Confundir os dois é erro clássico. Direito Previdenciário: seguridade social compreende saúde, previdência e assistência social (CF, art. 194). RGPS é o regime geral, contributivo e de filiação obrigatória para empregados, contribuintes individuais, domésticos, avulsos e segurados especiais; benefícios incluem aposentadoria, auxílio por incapacidade, salário-maternidade, pensão por morte, com carência e qualidade de segurado conforme a lei. Custeio vem de contribuições de empregados, empregadores/empresas e outras fontes da seguridade.",
+          "Legalidade: criar ou aumentar tributo exige lei. O Executivo pode alterar, dentro dos limites da lei, as alíquotas de II, IE, IPI e IOF.",
+          "Irretroatividade: a lei não alcança fato gerador anterior a ela.",
+          "Anterioridade anual: não se cobra no mesmo ano em que a lei foi publicada. Noventena: não se cobra antes de 90 dias da publicação. Em regra, as duas valem juntas, e conta a data que chegar por último.",
+          "As contribuições da seguridade social seguem só os 90 dias (CF, art. 195, § 6º)."
         ],
+        simples: "O contribuinte não pode ser pego de surpresa: precisa virar o ano e passar 90 dias.",
+        contraexemplo: "Nem sempre as duas valem. O IPI aumenta sem esperar o ano seguinte, mas espera 90 dias. O IR faz o contrário: espera o ano seguinte, mas não os 90 dias.",
+        checagem: {
+          pergunta: "Lei publicada em 10 de dezembro aumenta a alíquota do ITR. Quando passa a valer?",
+          resposta: "Em março: 90 dias depois de 10 de dezembro caem no dia 10 de março do ano seguinte. Só virar o ano não basta."
+        },
+        tabela: {
+          colunas: [
+            "Tributo",
+            "Espera o ano seguinte",
+            "Espera 90 dias"
+          ],
+          linhas: [
+            [
+              "regra geral",
+              "sim",
+              "sim"
+            ],
+            [
+              "II, IE e IOF",
+              "não",
+              "não"
+            ],
+            [
+              "IPI",
+              "não",
+              "sim"
+            ],
+            [
+              "IR",
+              "sim",
+              "não"
+            ],
+            [
+              "base de cálculo do IPTU e do IPVA",
+              "sim",
+              "não"
+            ],
+            [
+              "contribuições da seguridade",
+              "não",
+              "sim"
+            ]
+          ]
+        }
       },
+      {
+        tipo: "conceito",
+        titulo: "4. Imunidade e isenção",
+        paragrafos: [
+          "Imunidade está na Constituição e impede que o tributo seja criado para aquele caso. Isenção está na lei: o ente poderia cobrar, mas a lei dispensa.",
+          "O art. 150, VI, proíbe impostos sobre: patrimônio, renda e serviços uns dos outros (imunidade recíproca); entidades religiosas e templos de qualquer culto, inclusive suas organizações assistenciais e beneficentes; partidos políticos, sindicatos de trabalhadores e entidades de educação e assistência social sem fins lucrativos; livros, jornais, periódicos e o papel de impressão; e fonogramas e videofonogramas musicais produzidos no Brasil.",
+          "A imunidade do templo e das entidades cobre o que está ligado às finalidades essenciais."
+        ],
+        simples: "Imunidade: a Constituição não deixa cobrar. Isenção: a lei decidiu não cobrar.",
+        contraexemplo: "Essas imunidades são de impostos. Um templo imune ao IPTU pode ser cobrado pela taxa de coleta de lixo.",
+        checagem: {
+          pergunta: "Uma lei municipal dispensa aposentados do IPTU. É imunidade ou isenção?",
+          resposta: "Isenção. Quem dispensou foi a lei, e não a Constituição."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Da lei à cobrança: obrigação e lançamento",
+        paragrafos: [
+          "A sequência é: a lei descreve uma situação; a situação acontece (fato gerador); nasce a obrigação; o lançamento transforma a obrigação em crédito que pode ser cobrado.",
+          "Obrigação principal é pagar, seja tributo, seja multa. Obrigação acessória é fazer ou deixar de fazer algo no interesse da fiscalização, como emitir nota e entregar declaração. Quem descumpre a acessória recebe multa, que passa a ser obrigação principal.",
+          "O lançamento é ato privativo da autoridade administrativa e tem três modalidades. De ofício: o Fisco faz, como no IPTU. Por declaração: o contribuinte informa e o Fisco calcula. Por homologação: o contribuinte calcula e paga antes, e o Fisco confere depois, como no IR."
+        ],
+        simples: "O fato gera a dívida; o lançamento põe a dívida no papel.",
+        contraexemplo: "Pagar multa é obrigação principal, embora multa não seja tributo. A banca usa essa diferença: o que define a principal é ser pagamento em dinheiro.",
+        checagem: {
+          pergunta: "Entregar a declaração do Imposto de Renda é obrigação principal ou acessória?",
+          resposta: "Acessória, porque é um dever de informar. Pagar o imposto apurado é a principal."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Decadência e prescrição",
+        paragrafos: [
+          "Decadência é o prazo para o Fisco lançar. Prescrição é o prazo para cobrar na Justiça o crédito já constituído. Os dois são de 5 anos, mas começam em momentos diferentes.",
+          "Regra geral da decadência (CTN, art. 173, I): conta do primeiro dia do ano seguinte àquele em que o lançamento poderia ter sido feito.",
+          "No lançamento por homologação com pagamento antecipado e sem fraude, conta do fato gerador (art. 150, § 4º).",
+          "A prescrição conta da constituição definitiva do crédito (art. 174). O despacho do juiz que ordena a citação na execução fiscal, por exemplo, interrompe o prazo."
+        ],
+        simples: "Antes do lançamento, corre decadência. Depois da constituição definitiva, corre prescrição.",
+        contraexemplo: "As duas extinguem o crédito tributário (art. 156, V). Não é só a ação que se perde.",
+        checagem: {
+          pergunta: "O imposto não foi lançado, e o prazo acabou. Foi decadência ou prescrição?",
+          resposta: "Decadência. Não havia crédito constituído para ser cobrado."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "7. A transição da reforma do consumo",
+        paragrafos: [
+          "A Emenda Constitucional 132/2023 criou a CBS (federal), o IBS (de Estados, DF e Municípios) e o Imposto Seletivo, sobre bens e serviços prejudiciais à saúde ou ao meio ambiente.",
+          "2026 é o ano de teste, com CBS de 0,9% e IBS de 0,1%. Em 2027, a CBS entra em vigor, PIS e Cofins são extintos e as alíquotas do IPI caem a zero, exceto para produtos ligados à Zona Franca de Manaus.",
+          "De 2029 a 2032, ICMS e ISS caem para 90%, 80%, 70% e 60% das alíquotas, enquanto o IBS sobe. Em 2033, ICMS e ISS são extintos."
+        ],
+        simples: "CBS entra no lugar de PIS e Cofins. IBS entra no lugar de ICMS e ISS.",
+        contraexemplo: "O IPI não foi extinto em 2027: o texto fala em alíquota zero, com exceção para a Zona Franca.",
+        checagem: {
+          pergunta: "Em 2030, ainda existe ICMS?",
+          resposta: "Sim, com 80% da alíquota. Ele só acaba em 2033."
+        }
+      }
     ],
-    exemplo: {
-      titulo: "Exemplo resolvido passo a passo",
-      passos: [
-        "Pergunta: 'Livro impresso vendido em livraria pode sofrer imposto sobre a circulação/produção?'",
-        "A Constituição imuniza livros, jornais, periódicos e o papel destinado à impressão (imunidade cultural).",
-        "Logo, imposto sobre o livro em si é vedado por imunidade — diferente de isenção concedida por lei ordinária.",
-      ],
-      resposta: "Imunidade constitucional. Imunidade proíbe tributar; isenção dispensa por lei.",
-    },
-    macete: "Decadência = prazo para lançar. Prescrição = prazo para cobrar na Justiça. Imunidade = Constituição proíbe; isenção = lei dispensa.",
-    pegadinha: "Taxa exige serviço específico/divisível ou poder de polícia; imposto não tem contraprestação direta. A banca troca os conceitos e chama qualquer cobrança de 'taxa'.",
+    macete: "IPI foge do ano, IR foge dos 90 dias. Decadência é prazo para lançar; prescrição é prazo para cobrar.",
+    pegadinha: "A banca chama de imunidade a dispensa dada por lei e de isenção a que está na Constituição. Procure onde está escrita a regra.",
     fechamento: [
-      "Competência por ente, princípios-limite e imunidades constitucionais.",
-      "Fato gerador → obrigação → lançamento → crédito tributário.",
-      "Seguridade = saúde + previdência + assistência; RGPS contributivo e obrigatório.",
+      "Tributo é obrigatório, criado por lei e não é punição.",
+      "Em regra, aumento espera o ano seguinte e 90 dias.",
+      "Imunidade vem da Constituição; isenção vem da lei.",
+      "Fato gerador, obrigação, lançamento, crédito.",
+      "PIS e Cofins acabam em 2027; ICMS e ISS, em 2033."
     ],
     questoes: [
       {
@@ -8114,19 +9511,25 @@ const ESPECIFICOS_RECEITA = [
           "é vedação constitucional ao poder de tributar",
           "perdoa multa já aplicada",
           "suspende o crédito tributário",
-          "só vale para taxas",
+          "só vale para taxas"
         ],
         correta: 1,
         explicacao: "A) Isso descreve isenção. B) Certa: imunidade está na Constituição e limita a competência. C) Perdão de penalidade é anistia. D) Suspensão é moratória, depósito, liminar etc. E) Imunidade alcança impostos nas hipóteses constitucionais.",
-        banca: "Estilo FGV: imunidade × isenção.",
+        banca: "Estilo FGV: imunidade × isenção."
       },
       {
         id: "rec-trib-q2",
         enunciado: "O lançamento em que o contribuinte apura e paga antecipadamente, cabendo à autoridade homologar, é o lançamento:",
-        alternativas: ["de ofício", "por declaração", "por homologação", "por arbitramento judicial", "compulsório"],
+        alternativas: [
+          "de ofício",
+          "por declaração",
+          "por homologação",
+          "por arbitramento judicial",
+          "compulsório"
+        ],
         correta: 2,
         explicacao: "A) De ofício é feito pela autoridade sem colaboração prévia determinante. B) Por declaração usa informações do contribuinte para a autoridade lançar. C) Certa: homologação é o modelo do IR e das contribuições. D) Arbitramento é técnica de apuração em hipóteses legais, não modalidade geral. E) Compulsório é espécie de tributo (empréstimo).",
-        banca: "Estilo FGV: modalidades de lançamento.",
+        banca: "Estilo FGV: modalidades de lançamento."
       },
       {
         id: "rec-trib-q3",
@@ -8136,12 +9539,415 @@ const ESPECIFICOS_RECEITA = [
           "a Fazenda constituir o crédito tributário pelo lançamento",
           "o contribuinte recorrer administrativamente da autuação fiscal",
           "pagar tributo parcelado dentro do prazo concedido",
-          "prescrever a pena criminal tributária após a condenação",
+          "prescrever a pena criminal tributária após a condenação"
         ],
         correta: 1,
         explicacao: "A) Cobrar judicialmente crédito já constituído é matéria de prescrição, não de decadência. B) Certa: decadência extingue o direito de a Fazenda lançar após o prazo legal. C) Recurso administrativo tem prazos próprios e pressupõe lançamento já feito. D) Pagar parcelado é cumprimento da obrigação, não prazo para constituir o crédito. E) Prescrição da pena criminal é instituto penal, distinto do prazo para lançar o tributo.",
-        banca: "Estilo FGV: decadência × prescrição.",
+        banca: "Estilo FGV: decadência × prescrição."
       },
+      {
+        id: "rec-direito-tributario-n1",
+        nivel: 1,
+        enunciado: "A cobrança pela coleta domiciliar de lixo, serviço específico e divisível, tem natureza de:",
+        alternativas: [
+          "imposto",
+          "taxa",
+          "multa",
+          "contribuição de melhoria",
+          "empréstimo compulsório"
+        ],
+        correta: 1,
+        explicacao: "A) Imposto não depende de serviço prestado a quem paga. B) Certa: remunera serviço público específico e divisível. C) Multa pune ato ilícito. D) Essa exige obra pública que valorize imóvel. E) Esse é criado pela União em situações excepcionais.",
+        banca: "Estilo FGV: espécies tributárias."
+      },
+      {
+        id: "rec-direito-tributario-n2",
+        nivel: 1,
+        enunciado: "São impostos de competência dos Municípios:",
+        alternativas: [
+          "IPVA e ICMS",
+          "ITR e IOF",
+          "ITCMD e ISS",
+          "IPTU e ITBI",
+          "IPTU e IPI"
+        ],
+        correta: 3,
+        explicacao: "A) Os dois são estaduais. B) Os dois são da União. C) O ITCMD é estadual. D) Certa: estão no art. 156 da Constituição, ao lado do ISS. E) O IPI é da União.",
+        banca: "Estilo FGV: competência tributária."
+      },
+      {
+        id: "rec-direito-tributario-n3",
+        nivel: 2,
+        enunciado: "Lei publicada em 15 de dezembro aumentou a alíquota do IOF, sem fixar data para produzir efeitos. Quanto às regras de anterioridade, o aumento pode ser cobrado:",
+        alternativas: [
+          "desde logo, sem aguardar o ano seguinte nem 90 dias",
+          "só no ano seguinte, sem aguardar os 90 dias",
+          "após 90 dias, ainda que no mesmo ano",
+          "só no ano seguinte e depois de 90 dias",
+          "só depois de aprovado por lei complementar"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: o IOF está nas exceções das duas anterioridades. B) É o caso do Imposto de Renda. C) É o caso do IPI. D) É a regra geral, que não se aplica ao IOF. E) Aumento de alíquota do IOF não exige lei complementar.",
+        banca: "Estilo FGV: exceções à anterioridade."
+      },
+      {
+        id: "rec-direito-tributario-n4",
+        nivel: 2,
+        enunciado: "O descumprimento de uma obrigação acessória, como deixar de entregar declaração:",
+        alternativas: [
+          "não gera consequência em dinheiro",
+          "extingue o crédito tributário",
+          "dispensa o pagamento do tributo devido",
+          "transforma a multa em nova obrigação acessória",
+          "gera multa, que passa a ser obrigação principal"
+        ],
+        correta: 4,
+        explicacao: "A) Gera multa. B) Não está entre as causas de extinção. C) O tributo continua devido. D) Pagar é sempre obrigação principal. E) Certa: é o que diz o art. 113, § 3º, do CTN.",
+        banca: "Estilo FGV: obrigação acessória."
+      },
+      {
+        id: "rec-direito-tributario-n5",
+        nivel: 2,
+        enunciado: "Uma igreja recebeu a cobrança do IPTU do templo e a da taxa de coleta de lixo do mesmo imóvel. Nesse caso:",
+        alternativas: [
+          "as duas cobranças são indevidas",
+          "as duas cobranças são devidas",
+          "só a taxa é devida",
+          "só o IPTU é devido",
+          "a taxa só é devida se houver lei complementar"
+        ],
+        correta: 2,
+        explicacao: "A) A imunidade do templo é de impostos e não alcança a taxa. B) O IPTU do templo está coberto pela imunidade. C) Certa: o IPTU é imposto, coberto pela imunidade; a taxa não é. D) É o contrário: o imposto é que está proibido. E) Taxa é instituída por lei, sem exigência de lei complementar.",
+        banca: "Estilo FGV: alcance da imunidade."
+      },
+      {
+        id: "rec-direito-tributario-n6",
+        nivel: 3,
+        enunciado: "Um tributo lançado de ofício teve fato gerador em agosto de 2023, ano em que já podia ser lançado. O último dia para o lançamento é:",
+        alternativas: [
+          "31 de agosto de 2028",
+          "31 de dezembro de 2028",
+          "31 de dezembro de 2027",
+          "1º de janeiro de 2030",
+          "31 de dezembro de 2033"
+        ],
+        correta: 1,
+        explicacao: "A) Conta do fato gerador, que é a regra da homologação com pagamento. B) Certa: o prazo começa em 1º de janeiro de 2024 e dura 5 anos. C) Seriam só 4 anos contados de 2024. D) Soma um ano a mais. E) Usa prazo de 10 anos.",
+        banca: "Estilo FGV: contagem da decadência."
+      },
+      {
+        id: "rec-direito-tributario-n7",
+        nivel: 3,
+        enunciado: "Sobre a transição prevista na Emenda Constitucional 132/2023, é correto afirmar:",
+        alternativas: [
+          "ICMS e ISS são extintos em 2027",
+          "o IPI é extinto em 2026 em todo o país",
+          "o IBS substitui PIS e Cofins",
+          "PIS e Cofins são extintos em 2027",
+          "a CBS é de competência dos Municípios"
+        ],
+        correta: 3,
+        explicacao: "A) Eles só começam a cair em 2029 e acabam em 2033. B) O texto prevê alíquota zero em 2027, com exceção ligada à Zona Franca de Manaus. C) Quem substitui PIS e Cofins é a CBS. D) Certa: é o ano em que a CBS passa a valer. E) A CBS é federal.",
+        banca: "Estilo FGV: reforma do consumo."
+      }
+    ],
+    exemplos: [
+      {
+        titulo: "Livro e imunidade",
+        passos: [
+          "Pergunta: um Estado pode cobrar ICMS na venda de um livro impresso?",
+          "A Constituição proíbe impostos sobre livros, jornais, periódicos e o papel de impressão.",
+          "A proibição está na Constituição, e não numa lei estadual."
+        ],
+        resposta: "Não pode. É imunidade.",
+        porque: "Se a dispensa viesse de uma lei do Estado, seria isenção e poderia ser revogada."
+      },
+      {
+        titulo: "Contar a decadência",
+        passos: [
+          "Um tributo sujeito a lançamento de ofício teve fato gerador em março de 2021 e podia ter sido lançado naquele mesmo ano.",
+          "O prazo começa no primeiro dia do ano seguinte: 1º de janeiro de 2022.",
+          "Somam-se 5 anos."
+        ],
+        resposta: "O Fisco pode lançar até 31 de dezembro de 2026.",
+        porque: "O começo do prazo é a virada do ano, e não o fato gerador."
+      },
+      {
+        titulo: "Aumento de imposto no fim do ano",
+        passos: [
+          "Uma lei publicada em 20 de dezembro aumenta o IOF, o IPI e o IR.",
+          "IOF: não espera nem o ano seguinte nem os 90 dias. Vale já.",
+          "IPI: não espera o ano seguinte, mas espera 90 dias. Vale em março.",
+          "IR: espera o ano seguinte, mas não os 90 dias. Vale em 1º de janeiro."
+        ],
+        resposta: "IOF já; IR em janeiro; IPI em março.",
+        porque: "O IOF foge das duas regras, o IPI foge do ano seguinte e o IR foge dos 90 dias."
+      }
+    ],
+    fontes: [
+      {
+        titulo: "Constituição Federal compilada (Planalto)",
+        url: "https://www.planalto.gov.br/ccivil_03/constituicao/ConstituicaoCompilado.htm",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "Código Tributário Nacional compilado (Planalto)",
+        url: "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "Emenda Constitucional 132/2023 (Planalto)",
+        url: "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+        conferidoEm: "2026-12-28"
+      }
+    ]
+  },
+  {
+    id: "rec-previdenciario",
+    materia: "especificos",
+    concursos: [
+      "receita"
+    ],
+    titulo: "Receita · Direito Previdenciário: seguridade, segurados e benefícios",
+    resumo: "Seguridade social, custeio, segurados e dependentes, período de graça, carência e benefícios do Regime Geral, com as mudanças que passam a valer em 2027.",
+    minutos: 40,
+    edital: "Receita/FGV, Específicos: Direito Tributário e Previdenciário (20 questões peso 2 + discursiva): seguridade social, Regime Geral de Previdência Social, segurados, dependentes, carência, benefícios e custeio.",
+    intro: "Previdência funciona como um seguro. Para saber se alguém recebe, três perguntas resolvem quase tudo: a pessoa está segurada? Cumpriu o número mínimo de contribuições, quando ele existe? Aconteceu o fato que o benefício cobre? Esta lição ensina a responder às três.",
+    secoes: [
+      {
+        tipo: "conceito",
+        titulo: "1. Seguridade social: três áreas",
+        paragrafos: [
+          "A seguridade reúne saúde, previdência e assistência social (CF, art. 194).",
+          "Saúde é direito de todos, sem contribuição. Assistência é para quem dela precisar, também sem contribuição. Previdência é para quem contribui e para seus dependentes.",
+          "Entre os objetivos da seguridade estão a universalidade da cobertura e do atendimento, a equidade na forma de participação no custeio, a irredutibilidade do valor dos benefícios e a gestão quadripartite, com trabalhadores, empregadores, aposentados e governo."
+        ],
+        simples: "Saúde: todos. Assistência: quem precisa. Previdência: quem contribui.",
+        contraexemplo: "O benefício de um salário mínimo pago à pessoa idosa ou com deficiência sem meios de se manter é assistência, e não aposentadoria. Não exige contribuição.",
+        checagem: {
+          pergunta: "Quem nunca contribuiu pode ser atendido num posto de saúde pública?",
+          resposta: "Pode. Saúde não depende de contribuição."
+        },
+        tabela: {
+          colunas: [
+            "Área",
+            "Para quem",
+            "Exige contribuição"
+          ],
+          linhas: [
+            [
+              "Saúde",
+              "todos",
+              "não"
+            ],
+            [
+              "Assistência social",
+              "quem precisar",
+              "não"
+            ],
+            [
+              "Previdência social",
+              "segurados e dependentes",
+              "sim"
+            ]
+          ]
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "2. Quem paga a conta",
+        paragrafos: [
+          "A seguridade é financiada por toda a sociedade: recursos dos orçamentos públicos e contribuições sociais (CF, art. 195).",
+          "Contribuem o empregador e a empresa, o trabalhador e os demais segurados, as loterias (concursos de prognósticos) e o importador. A partir de 2027, a CBS ocupa o lugar de PIS e Cofins.",
+          "Duas regras caem muito. Nenhum benefício pode ser criado ou aumentado sem a fonte de custeio total. E as contribuições podem ser cobradas 90 dias depois da publicação da lei, sem esperar o ano seguinte."
+        ],
+        simples: "Benefício novo precisa dizer de onde vem o dinheiro.",
+        contraexemplo: "Não aplique a anterioridade anual às contribuições da seguridade. Para elas, valem só os 90 dias.",
+        checagem: {
+          pergunta: "Lei publicada em 1º de março aumenta uma contribuição social. Precisa esperar janeiro?",
+          resposta: "Não. Bastam 90 dias."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "3. Segurados obrigatórios e facultativo",
+        paragrafos: [
+          "São segurados obrigatórios do Regime Geral (RGPS): empregado, empregado doméstico, contribuinte individual, trabalhador avulso e segurado especial.",
+          "Contribuinte individual é quem trabalha por conta própria ou sem vínculo, como o autônomo. Avulso presta serviço a várias empresas com intermediação de sindicato ou órgão gestor, como no porto.",
+          "Segurado especial é o pequeno produtor rural e o pescador artesanal que trabalham em regime de economia familiar.",
+          "Facultativo é quem não exerce atividade que obriga a filiação e escolhe contribuir, como o estudante sem renda."
+        ],
+        simples: "Trabalhou com remuneração: em regra, é obrigatório. Não trabalha e quer se proteger: facultativo.",
+        contraexemplo: "Desempregado não vira facultativo sozinho. Ele só é facultativo se passar a contribuir por escolha.",
+        checagem: {
+          pergunta: "Uma dentista atende por conta própria no consultório dela. Que segurada ela é?",
+          resposta: "Contribuinte individual, que é obrigatória."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "4. Período de graça: segurado sem contribuir",
+        paragrafos: [
+          "Quem para de contribuir continua segurado por um tempo. É o período de graça (Lei 8.213/1991, art. 15).",
+          "A regra é de 12 meses após a última contribuição de quem deixou de trabalhar. Sobe para 24 meses se a pessoa já pagou mais de 120 contribuições sem perder a qualidade de segurado. Com desemprego registrado, soma mais 12.",
+          "Para o facultativo, são 6 meses. Para quem sai do serviço militar, 3 meses. Quem recebe benefício mantém a qualidade sem prazo, exceto no caso do auxílio-acidente."
+        ],
+        simples: "É a validade do seguro depois da última parcela.",
+        contraexemplo: "Os 12 meses do desemprego se somam aos outros, e não os substituem. O máximo é 36 meses.",
+        checagem: {
+          pergunta: "Um empregado com 5 anos de contribuição foi demitido e tem o desemprego registrado. Qual é o período de graça?",
+          resposta: "24 meses: 12 da regra e mais 12 pelo desemprego. Com 60 contribuições, ele não chega às 120."
+        },
+        lista: [
+          "Regra: 12 meses.",
+          "Mais de 120 contribuições: 24 meses.",
+          "Desemprego registrado: mais 12 meses.",
+          "Facultativo: 6 meses."
+        ]
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Dependentes em três classes",
+        paragrafos: [
+          "Primeira classe: cônjuge, companheiro ou companheira e filho não emancipado menor de 21 anos, inválido ou com deficiência nos termos da lei.",
+          "Segunda classe: os pais. Terceira classe: o irmão não emancipado menor de 21 anos, inválido ou com deficiência.",
+          "Havendo alguém de uma classe, as seguintes ficam de fora. Dentro da mesma classe, o valor é dividido.",
+          "A dependência econômica da primeira classe é presumida. Pais e irmãos precisam comprovar."
+        ],
+        simples: "É uma fila com três portas. Se tem gente na primeira, as outras não abrem.",
+        contraexemplo: "Mãe que dependia do filho não recebe pensão se ele deixou esposa. A classe da esposa exclui a dos pais.",
+        checagem: {
+          pergunta: "O segurado deixou companheira e um filho de 10 anos. Quem recebe a pensão?",
+          resposta: "Os dois, em partes iguais. Estão na mesma classe."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "6. Carência: o número mínimo de contribuições",
+        paragrafos: [
+          "Carência é a quantidade mínima de contribuições mensais para ter direito a certo benefício. Qualidade de segurado é outra coisa: é estar coberto no momento do fato.",
+          "Não há carência para pensão por morte, salário-família e auxílio-acidente. Também não há para os benefícios por incapacidade quando a causa é acidente de qualquer natureza, doença do trabalho ou doença grave da lista oficial.",
+          "O salário-maternidade tinha carência de 10 contribuições para contribuinte individual, especial e facultativa. O STF derrubou essa exigência nas ADIs 2.110 e 2.111, embora o texto ainda apareça na lei."
+        ],
+        simples: "Carência é quantas parcelas pagou. Qualidade de segurado é se o seguro está valendo.",
+        contraexemplo: "A pensão por morte dispensa carência, mas não dispensa a qualidade de segurado de quem morreu.",
+        checagem: {
+          pergunta: "Um empregado sofre um acidente no segundo mês de trabalho e fica incapaz por três meses. Precisa ter 12 contribuições?",
+          resposta: "Não. Acidente de qualquer natureza dispensa a carência."
+        },
+        tabela: {
+          colunas: [
+            "Benefício",
+            "Carência"
+          ],
+          linhas: [
+            [
+              "auxílio por incapacidade temporária",
+              "12 contribuições, em regra"
+            ],
+            [
+              "aposentadoria por incapacidade permanente",
+              "12 contribuições, em regra"
+            ],
+            [
+              "aposentadoria por idade",
+              "180 contribuições"
+            ],
+            [
+              "auxílio-reclusão",
+              "24 contribuições"
+            ],
+            [
+              "pensão por morte",
+              "não há"
+            ],
+            [
+              "auxílio-acidente",
+              "não há"
+            ]
+          ]
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "7. Benefícios e o que muda em 2027",
+        paragrafos: [
+          "Para o segurado: aposentadorias, auxílio por incapacidade temporária, auxílio-acidente, salário-família e salário-maternidade. Para o dependente: pensão por morte e auxílio-reclusão.",
+          "A idade para se aposentar no Regime Geral é de 65 anos para homens e 62 para mulheres. Para o trabalhador rural, 60 e 55 (CF, art. 201, § 7º).",
+          "A Lei 15.371/2026 criou o salário-paternidade, com vigência a partir de 1º de janeiro de 2027. Começa com 10 dias, passa a 15 em 2028 e chega a 20 em 2029, neste último caso com condição ligada à meta fiscal."
+        ],
+        simples: "Pensão e auxílio-reclusão são de quem depende do segurado. O resto é do próprio segurado.",
+        contraexemplo: "Auxílio-reclusão não é pago ao preso. É pago aos dependentes do segurado de baixa renda.",
+        checagem: {
+          pergunta: "Quem recebe o auxílio-reclusão?",
+          resposta: "Os dependentes do segurado preso, se cumpridos os requisitos."
+        },
+        lista: [
+          "Confira no seu edital até que data a legislação é cobrada: a lei do salário-paternidade é de 2026 e só vale a partir de 2027."
+        ]
+      }
+    ],
+    exemplos: [
+      {
+        titulo: "Qualidade de segurado",
+        passos: [
+          "Carla trabalhou 3 anos com carteira assinada e saiu em janeiro. O desemprego não foi registrado. Sofreu um acidente 8 meses depois.",
+          "Ela tem 36 contribuições, menos de 120. Vale a regra de 12 meses.",
+          "8 meses estão dentro dos 12. Ela continua segurada.",
+          "Acidente dispensa carência."
+        ],
+        resposta: "Carla pode receber o auxílio por incapacidade temporária.",
+        porque: "Primeiro se vê se está segurada; depois, a carência."
+      },
+      {
+        titulo: "Quem fica com a pensão",
+        passos: [
+          "José morreu segurado. Deixou a esposa, um filho de 25 anos sem deficiência e a mãe, que dependia dele.",
+          "Esposa: primeira classe.",
+          "Filho de 25 anos: passou dos 21 e não é inválido nem tem deficiência. Não é dependente.",
+          "Mãe: segunda classe, excluída porque existe alguém na primeira."
+        ],
+        resposta: "Só a esposa recebe.",
+        porque: "A classe anterior exclui as seguintes."
+      },
+      {
+        titulo: "Contribuição nova",
+        passos: [
+          "Uma lei publicada em 1º de abril aumenta uma contribuição da seguridade social.",
+          "Não se aplica a espera pelo ano seguinte.",
+          "Contam-se 90 dias a partir da publicação."
+        ],
+        resposta: "A cobrança pode começar no fim de junho do mesmo ano.",
+        porque: "A Constituição tem regra própria para essas contribuições no art. 195, § 6º."
+      }
+    ],
+    macete: "Três perguntas, nesta ordem: está segurado? Tem a carência, se for exigida? Aconteceu o fato que o benefício cobre?",
+    pegadinha: "A banca diz que a pensão por morte exige 12 contribuições, ou que assistência social exige contribuição. As duas afirmações são falsas.",
+    fechamento: [
+      "Seguridade é saúde, previdência e assistência.",
+      "Contribuição da seguridade espera 90 dias, e não o ano seguinte.",
+      "Período de graça: 12 meses, com aumentos que levam a no máximo 36.",
+      "A primeira classe de dependentes exclui as outras.",
+      "Carência e qualidade de segurado são exigências diferentes."
+    ],
+    fontes: [
+      {
+        titulo: "Constituição Federal compilada (Planalto)",
+        url: "https://www.planalto.gov.br/ccivil_03/constituicao/ConstituicaoCompilado.htm",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "Lei 8.213/1991 compilada (Planalto)",
+        url: "https://www.planalto.gov.br/ccivil_03/LEIS/L8213CONS.htm",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "Lei 15.371/2026, salário-paternidade (Planalto)",
+        url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15371.htm",
+        conferidoEm: "2026-12-28"
+      }
+    ],
+    questoes: [
       {
         id: "rec-trib-q4",
         enunciado: "A seguridade social, nos termos da Constituição, compreende:",
@@ -8150,13 +9956,148 @@ const ESPECIFICOS_RECEITA = [
           "saúde, previdência e assistência social",
           "saúde e educação pública",
           "previdência privada, capitalização e fundos de pensão",
-          "assistência e segurança pública",
+          "assistência e segurança pública"
         ],
         correta: 1,
         explicacao: "A) A previdência é apenas um dos pilares, e restringi-la aos trabalhadores formais deixa de fora saúde e assistência. B) Certa: nos termos do art. 194 da Constituição, a seguridade social compreende saúde, previdência e assistência social. C) Educação pública não integra a seguridade social, e a alternativa ainda omite previdência e assistência. D) Previdência privada e capitalização são complementares, e a alternativa omite saúde e assistência social. E) Segurança pública não faz parte da seguridade social, ainda que a assistência faça, e faltam saúde e previdência.",
-        banca: "Estilo FGV: seguridade social.",
+        banca: "Estilo FGV: seguridade social."
       },
-    ],
+      {
+        id: "rec-previdenciario-n1",
+        nivel: 1,
+        enunciado: "É segurado facultativo do Regime Geral:",
+        alternativas: [
+          "o empregado doméstico",
+          "o autônomo que presta serviços a empresas",
+          "o estudante sem renda que decide contribuir",
+          "o pescador artesanal em economia familiar",
+          "o trabalhador avulso portuário"
+        ],
+        correta: 2,
+        explicacao: "A) É segurado obrigatório. B) É contribuinte individual, obrigatório. C) Certa: não exerce atividade que obrigue a filiação e escolheu contribuir. D) É segurado especial, obrigatório. E) É segurado obrigatório.",
+        banca: "Estilo FGV: tipos de segurado."
+      },
+      {
+        id: "rec-previdenciario-n2",
+        nivel: 1,
+        enunciado: "Independe de contribuição do beneficiário:",
+        alternativas: [
+          "a assistência social",
+          "a aposentadoria por idade",
+          "o auxílio por incapacidade temporária",
+          "o salário-maternidade",
+          "a pensão por morte"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: é prestada a quem dela necessitar. B) Exige contribuições. C) Exige qualidade de segurado. D) É benefício previdenciário, de quem é segurada. E) Exige que quem morreu fosse segurado.",
+        banca: "Estilo FGV: seguridade e contribuição."
+      },
+      {
+        id: "rec-previdenciario-n3",
+        nivel: 2,
+        enunciado: "Um empregado com 130 contribuições, sem perda da qualidade de segurado, foi demitido e registrou o desemprego. Seu período de graça é de:",
+        alternativas: [
+          "12 meses",
+          "18 meses",
+          "24 meses",
+          "6 meses",
+          "36 meses"
+        ],
+        correta: 4,
+        explicacao: "A) Ignora as mais de 120 contribuições e o desemprego. B) Não corresponde a nenhum prazo da lei. C) Considera só um dos dois aumentos. D) É o prazo do segurado facultativo. E) Certa: são 24 meses pelas mais de 120 contribuições e mais 12 pelo desemprego.",
+        banca: "Estilo FGV: período de graça."
+      },
+      {
+        id: "rec-previdenciario-n4",
+        nivel: 2,
+        enunciado: "Quanto à carência, é correto afirmar que:",
+        alternativas: [
+          "a pensão por morte exige 24 contribuições",
+          "o auxílio-acidente dispensa carência",
+          "a aposentadoria por idade exige 12 contribuições",
+          "o salário-família exige 10 contribuições",
+          "carência é o mesmo que qualidade de segurado"
+        ],
+        correta: 1,
+        explicacao: "A) A pensão não tem carência; 24 é a do auxílio-reclusão. B) Certa: está entre os benefícios sem carência do art. 26 da Lei 8.213/1991. C) São 180. D) Não há carência. E) Uma é número de contribuições; a outra é estar coberto.",
+        banca: "Estilo FGV: carência."
+      },
+      {
+        id: "rec-previdenciario-n5",
+        nivel: 2,
+        enunciado: "Um segurado morreu e deixou o pai, que dependia dele, e uma companheira. A pensão por morte cabe:",
+        alternativas: [
+          "ao pai e à companheira, em partes iguais",
+          "somente ao pai",
+          "à companheira apenas se provar dependência econômica",
+          "somente à companheira",
+          "a ninguém, porque não havia casamento"
+        ],
+        correta: 3,
+        explicacao: "A) Eles estão em classes diferentes. B) A classe dos pais é excluída pela da companheira. C) Na primeira classe, a dependência é presumida. D) Certa: ela é da primeira classe, que exclui a dos pais. E) União estável dá direito à pensão.",
+        banca: "Estilo FGV: classes de dependentes."
+      },
+      {
+        id: "rec-previdenciario-n6",
+        nivel: 2,
+        enunciado: "Lei publicada em 10 de maio aumentou uma contribuição destinada à seguridade social. Ela pode ser exigida:",
+        alternativas: [
+          "90 dias depois da publicação, no mesmo ano",
+          "no primeiro dia do ano seguinte",
+          "na data da publicação da lei",
+          "no ano seguinte e depois de 90 dias",
+          "30 dias depois da publicação da lei"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: é a regra do art. 195, § 6º, da Constituição. B) Essa contribuição não segue a anterioridade anual. C) É preciso esperar 90 dias. D) É a regra geral dos tributos, que não se aplica aqui. E) O prazo é de 90 dias.",
+        banca: "Estilo FGV: anterioridade das contribuições."
+      },
+      {
+        id: "rec-previdenciario-n7",
+        nivel: 3,
+        enunciado: "Um segurado empregado há dois meses sofreu acidente fora do trabalho e ficou temporariamente incapaz. Sobre o auxílio por incapacidade temporária:",
+        alternativas: [
+          "é indevido, pois faltam 12 contribuições",
+          "é indevido, pois o acidente não foi no trabalho",
+          "é devido, e a carência fica dispensada",
+          "é devido só se completar 12 contribuições depois",
+          "é substituído pelo auxílio-acidente desde o início"
+        ],
+        correta: 2,
+        explicacao: "A) Acidente de qualquer natureza dispensa a carência. B) A dispensa vale para acidente de qualquer natureza. C) Certa: ele tem qualidade de segurado, e o acidente afasta a carência. D) Não se exige complementar. E) O auxílio-acidente exige sequela que reduza a capacidade.",
+        banca: "Estilo FGV: acidente e carência."
+      },
+      {
+        id: "rec-previdenciario-n8",
+        nivel: 3,
+        enunciado: "Sobre o salário-paternidade criado pela Lei 15.371/2026, é correto afirmar que ele:",
+        alternativas: [
+          "vale desde a publicação da lei, com 20 dias",
+          "é benefício da assistência social",
+          "é pago só a servidores públicos",
+          "substitui o salário-maternidade a partir de 2028",
+          "começa em 2027, com duração que aumenta aos poucos"
+        ],
+        correta: 4,
+        explicacao: "A) A vigência começa em 2027, com 10 dias. B) Foi criado no âmbito da Previdência Social. C) A lei trata de segurados da Previdência. D) Os dois convivem. E) Certa: são 10 dias em 2027, 15 em 2028 e 20 em 2029, com condição fiscal para a última etapa.",
+        banca: "Estilo FGV: legislação recente."
+      },
+      {
+        id: "rec-previdenciario-n9",
+        nivel: 3,
+        enunciado: "Uma lei criou um benefício previdenciário sem indicar de onde viria o dinheiro. Essa lei:",
+        alternativas: [
+          "é válida, pois a União cobre o que faltar",
+          "contraria a exigência de fonte de custeio total",
+          "é válida se o valor for de um salário mínimo",
+          "contraria a anterioridade anual",
+          "é válida se aprovada por lei complementar"
+        ],
+        correta: 1,
+        explicacao: "A) A regra não admite essa saída. B) Certa: o art. 195, § 5º, impede criar benefício sem custeio. C) Não há exceção pelo valor. D) Anterioridade trata de cobrança de tributo, e não de benefício. E) A espécie da lei não substitui a fonte de custeio.",
+        banca: "Estilo FGV: precedência da fonte de custeio."
+      }
+    ]
   },
   {
     id: "rec-legislacao-tributaria-aduaneira",
@@ -8984,11 +10925,12 @@ const RECEITA_APROFUNDAMENTO = [
       {
         titulo: "2. Suspensão, extinção e exclusão do crédito tributário",
         paragrafos: [
-          "Suspensão pausa a exigibilidade — a dívida existe, mas não pode ser cobrada naquele momento: moratória (prorrogação legal do prazo), depósito integral do valor discutido, reclamação e recurso no processo administrativo fiscal, liminar em mandado de segurança ou tutela judicial, parcelamento. Com suspensão, em regra cabe certidão positiva com efeito de negativa. Extinção apaga o crédito: pagamento, compensação (crédito do contribuinte contra débito), transação, remissão (perdão legal do crédito), decadência, prescrição, conversão do depósito em renda, pagamento antecipado com homologação, consignação em pagamento aceita, decisão administrativa irreformável ou judicial transitada em julgado favorável ao contribuinte. Exclusão impede o crédito de nascer apesar do fato gerador: isenção (lei dispensa o pagamento) e anistia (perdão de penalidade por infração já cometida — não perdoa o tributo em si). Garantias e privilégios: crédito tributário tem preferência sobre outros, com exceções legais; a Fazenda pode inscrever em dívida ativa e executar judicialmente após o processo administrativo.",
+          "Suspensão pausa a exigibilidade — a dívida existe, mas não pode ser cobrada naquele momento: moratória (prorrogação legal do prazo), depósito integral do valor discutido, reclamação e recurso no processo administrativo fiscal, liminar em mandado de segurança ou tutela judicial, parcelamento. A Lei Complementar 236/2026 acrescentou a arbitragem especial tributária e aduaneira, a proposta de transação aceita, o acordo de mediação e o seguro-garantia ou a fiança bancária aceitos em execução fiscal. Com suspensão, em regra cabe certidão positiva com efeito de negativa. Extinção apaga o crédito: pagamento, compensação (crédito do contribuinte contra débito), transação, remissão (perdão legal do crédito), decadência, prescrição, conversão do depósito em renda, pagamento antecipado com homologação, consignação em pagamento aceita, decisão administrativa irreformável ou judicial transitada em julgado favorável ao contribuinte. Exclusão impede o crédito de nascer apesar do fato gerador: isenção (lei dispensa o pagamento) e anistia (perdão de penalidade por infração já cometida — não perdoa o tributo em si). Garantias e privilégios: crédito tributário tem preferência sobre outros, com exceções legais; a Fazenda pode inscrever em dívida ativa e executar judicialmente após o processo administrativo.",
         ],
         lista: [
           "Suspende: moratória, depósito integral, impugnação/recurso administrativo, liminar, parcelamento.",
           "Extingue: pagamento, compensação, prescrição, decadência, remissão, decisão final favorável.",
+          "Novidade de setembro de 2026 (LC 236): confira no edital até que data a legislação é cobrada.",
           "Exclui: isenção (tributo) e anistia (penalidade). Anistia não apaga o tributo devido.",
         ],
       },
@@ -9485,7 +11427,8 @@ const PLANO = [
       { id: "s7m2", texto: "Lição: CETESB · Ato administrativo, agentes e poderes", licaoId: "cet-ato-agentes-poderes" },
       { id: "s7m3", texto: "Lição: Administração geral e gestão estratégica", licaoId: "cet-adm-geral-estrategica" },
       { id: "s7m4", texto: "Lição: IA generativa — usar bem, conferir sempre", licaoId: "info-ia-lgpd" },
-      { id: "s7m5", texto: "Sábado · Receita: Direito Tributário e Previdenciário — os alicerces", licaoId: "rec-direito-tributario" },
+      { id: "s7m5", texto: "Sábado · Receita: Direito Tributário, os alicerces", licaoId: "rec-direito-tributario" },
+      { id: "s7m6", texto: "Receita: Direito Previdenciário, seguridade e benefícios", licaoId: "rec-previdenciario" },
     ],
   },
   {
@@ -10810,7 +12753,7 @@ const DESAFIO = {
 ["Assinale a frase correta:",["Fazem três meses que o processo aguarda análise.","Houveram muitos inscritos no concurso.","A maioria dos candidatos chegou cedo ao local.","Segue anexo as certidões solicitadas.","É proibido a entrada de animais no prédio."],2,"A) 'Faz três meses' (tempo impessoal). B) 'Houve muitos inscritos'. C) Certa: concordância com 'maioria' (também caberia 'chegaram'). D) 'Seguem anexas as certidões'. E) 'É proibida a entrada' (com artigo, concorda).","Desafio estilo FCC: concordância com impessoais e particípios."],
 ["Em 'Alugam-se salas comerciais', o verbo está no plural porque:",["o sujeito é indeterminado e pede verbo no plural.","'salas comerciais' é o sujeito da passiva sintética.","'se' é sujeito da oração e comanda a concordância.","salas é objeto direto e atrai o verbo para o plural.","é regra geral de concordância do verbo com o objeto direto."],1,"A) Indeterminação do sujeito não explica o plural aqui. B) Certa: 'salas comerciais' é sujeito paciente, pois as salas são alugadas. C) O 'se' é pronome apassivador, não sujeito. D) 'Salas' não é objeto direto; é o sujeito que comanda a concordância. E) Não existe regra de concordância do verbo com o objeto direto.","Desafio estilo Vunesp: concordância na passiva sintética."]],
 "pt-regencia-colocacao":[
-["Assinale a frase correta quanto à regência:",["Prefiro estudar de manhã do que à noite.","Ele assistiu o filme e depois assistiu à mãe.","Obedeça as normas do edital e vise o cargo.","Informei-lhe de que o prazo foi prorrogado.","Chegamos no local antes do horário previsto."],3,"A) Preferir X a Y: 'prefiro manhã à noite'. B) Assistir a filme (presenciar); assistir a mãe (ajudar) sem preposição. C) Obedecer às normas; visar ao cargo. D) Certa: informar alguém de algo. E) Chegar a, não 'chegar em' na norma-padrão.","Desafio estilo FCC: regência verbal."],
+["Assinale a frase correta quanto à regência:",["Prefiro estudar de manhã do que à noite.","Ele assistiu o filme e depois assistiu à mãe.","Obedeça as normas do edital e vise o cargo.","Informei-o de que o prazo foi prorrogado.","Chegamos no local antes do horário previsto."],3,"A) Preferir não aceita 'do que': 'prefiro estudar de manhã a estudar à noite'. B) Assistir, no sentido de presenciar, pede 'a': 'assistiu ao filme'. C) Faltam as preposições: 'obedeça às normas' e 'vise ao cargo'. D) Certa: informar alguém de algo; 'o' é a pessoa e 'de que' traz a informação. E) Chegar a, não 'chegar em' na norma-padrão.","Desafio estilo FCC: regência verbal."],
 ["Assinale a colocação pronominal correta:",["Não disseram-me nada sobre a mudança.","Me disseram que o prazo mudou.","Disseram-me que o prazo mudou.","Que disseram-me sobre o prazo?","Jamais disseram-me a verdade."],2,"A) 'Não' atrai: 'não me disseram'. B) Início de frase não admite pronome oblíquo átono na norma-padrão. C) Certa: ênclise sem palavra atrativa. D) 'Que' atrai: 'que me disseram'. E) 'Jamais' atrai: 'jamais me disseram'.","Desafio estilo Vunesp: colocação pronominal."]],
 "pt-pontuacao":[
 ["Assinale a frase pontuada corretamente:",["Os candidatos, que estudaram, foram, aprovados.","Os candidatos que estudaram foram aprovados.","Os candidatos que estudaram, foram aprovados.","Os candidatos, que estudaram foram aprovados.","Os, candidatos que estudaram, foram aprovados."],1,"A) Vírgula entre verbo e particípio ('foram, aprovados') está errada; e a explicativa mudaria o sentido. B) Certa: restritiva sem vírgulas (só os que estudaram). C) Vírgula entre sujeito e verbo. D) Vírgula abrindo sem fechar. E) Vírgula absurda após artigo.","Desafio estilo FCC: restritiva × explicativa."],
@@ -10937,8 +12880,8 @@ const TRILHAS=[
   mkTrilha("sertaozinho-procurador-juridico","sertaozinho","Procurador Jurídico","introdutoria",INTRO+" Prova só com Português e Específicos (40 questões) + peça prático-profissional; sem Matemática.",["ser2-procurador","ser2-legislacao-municipal","rec-constitucional"],null,PORTUGUES.map(l=>l.id)),
   mkTrilha("sertprev-analista-previdenciario","sertprev","Analista Previdenciário","completa","Trilha completa: comuns (Português, Matemática/RL e Informática) + específicos de RPPS, benefícios, custeio e atuária, investimentos, compensação, legislação municipal, orçamento/contabilidade e Direito Administrativo.",["sp-mapa-rpps","sp-beneficios","sp-custeio-atuarial","sp-investimentos-governanca","sp-compensacao-cadastro","sp-legislacao-municipal","sp-orcamento-contabilidade","sp-adm-licitacoes-processo"]),
   mkTrilha("sertprev-tecnico-administrativo","sertprev","Técnico Administrativo Previdenciário","introdutoria",INTRO+" Prova de manhã (9h, 40 questões: Português 10, Matemática/RL 5, Informática 5, Específicos 20), no mesmo horário da CETESB.",["sp-tecnico-rotinas","sp-mapa-rpps","sp-beneficios","sp-compensacao-cadastro","sp-legislacao-municipal","sp-adm-licitacoes-processo","ser-arquivologia-protocolo","ser-redacao-oficial","cor-atendimento-lbi-lai-lgpd"]),
-  mkTrilha("receita-analista-tributario","receita","Analista-Tributário","completa","Trilha completa original: Básicos e Específicos peso 2, com discursiva de Direito Tributário e Previdenciário.",["rec-mapa-prova","rec-direito-tributario","rec-legislacao-tributaria-aduaneira","rec-contabilidade","rec-basicos","rec-constitucional","rec-adm-financas","rec-ingles","rec-fluencia-dados","rec-contabilidade-operacoes","rec-tributario-credito-processo","rec-legislacao-tributaria-regimes","rec-aduaneira","rec-discursiva"]),
-  mkTrilha("receita-auditor-fiscal","receita","Auditor-Fiscal","introdutoria",INTRO+" Reaproveita a base do Analista e soma Economia, Auditoria/Contabilidade Avançada e Comércio Internacional; a discursiva do Auditor é de Direito Tributário e Legislação Aduaneira.",["rec-direito-tributario","rec-legislacao-tributaria-aduaneira","rec-contabilidade","rec-basicos","rec-constitucional","rec-adm-financas","rec-ingles","rec-fluencia-dados","rec-contabilidade-operacoes","rec-tributario-credito-processo","rec-legislacao-tributaria-regimes","rec-aduaneira","rec2-auditor-economia","rec2-auditor-auditoria-avancada","rec2-auditor-comercio"]),
+  mkTrilha("receita-analista-tributario","receita","Analista-Tributário","completa","Trilha completa original: Básicos e Específicos peso 2, com discursiva de Direito Tributário e Previdenciário.",["rec-mapa-prova","rec-direito-tributario","rec-previdenciario","rec-legislacao-tributaria-aduaneira","rec-contabilidade","rec-basicos","rec-constitucional","rec-adm-financas","rec-ingles","rec-fluencia-dados","rec-contabilidade-operacoes","rec-tributario-credito-processo","rec-legislacao-tributaria-regimes","rec-aduaneira","rec-discursiva"]),
+  mkTrilha("receita-auditor-fiscal","receita","Auditor-Fiscal","introdutoria",INTRO+" Reaproveita a base do Analista e soma Economia, Auditoria/Contabilidade Avançada e Comércio Internacional; a discursiva do Auditor é de Direito Tributário e Legislação Aduaneira.",["rec-direito-tributario","rec-previdenciario","rec-legislacao-tributaria-aduaneira","rec-contabilidade","rec-basicos","rec-constitucional","rec-adm-financas","rec-ingles","rec-fluencia-dados","rec-contabilidade-operacoes","rec-tributario-credito-processo","rec-legislacao-tributaria-regimes","rec-aduaneira","rec2-auditor-economia","rec2-auditor-auditoria-avancada","rec2-auditor-comercio"]),
 ];
 function trilhasFor(concursoId){return TRILHAS.filter(t=>t.concurso===concursoId);}
 function trilhaById(id){return TRILHAS.find(t=>t.id===id)||null;}
