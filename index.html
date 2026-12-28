@@ -13131,7 +13131,16 @@ function cartoesGerados(){
 let flashIdx=0,flashAberto=false;
 function renderFlashcards(){
   const devidas=revisoesDevidas();
-  const cartoes=cartoesGerados().concat(progress.flashcards||[]);
+  const vencimento={};devidas.forEach(({licao,r})=>{vencimento[licao.id]=r.due;});
+  const cartoes=cartoesGerados().concat(progress.flashcards||[])
+    .map((c,i)=>({c,i})).sort((a,b)=>{
+      const da=a.c.licaoId&&vencimento[a.c.licaoId]!=null?vencimento[a.c.licaoId]:null;
+      const db=b.c.licaoId&&vencimento[b.c.licaoId]!=null?vencimento[b.c.licaoId]:null;
+      if(da!=null&&db!=null)return da-db||a.i-b.i;
+      if(da!=null)return -1;
+      if(db!=null)return 1;
+      return a.i-b.i;
+    }).map(x=>x.c);
   const card=cartoes[flashIdx%cartoes.length];
   shell("Flashcards",cabecalho("Flashcards e revisão",devidas.length?devidas.length+" revisões vencidas esperando você.":"Nenhuma revisão vencida agora. Aproveite para adiantar cartões.")+
   (devidas.length?'<section class="ov-section"><div class="list-card">'+devidas.slice(0,8).map(({licao})=>'<div class="list-row"><div class="grow"><strong>'+esc2(licao.titulo)+'</strong><div class="sub">'+esc2(MATERIAS[licao.materia].nome)+'</div></div><a class="btn small" href="#/licao/'+licao.id+'">Revisar lição</a></div>').join("")+'</div></section>':"")+
@@ -13148,8 +13157,12 @@ function renderFlashcards(){
     const nota=Number(b.dataset.flashNota);
     if(card.licaoId){
       const atual=progress.revisoes[card.licaoId]||{etapa:0};
-      const etapa=nota===0?0:nota===1?Math.max(0,atual.etapa):Math.min(INTERVALOS.length-1,(atual.etapa||0)+(nota===3?2:1));
-      progress.revisoes[card.licaoId]={etapa,due:Date.now()+INTERVALOS[etapa]*86400000,ultima:Date.now()};
+      const hoje=hojeISO();
+      let etapa;
+      if(nota===0)etapa=0;
+      else if(atual.ultimoAvancoDia===hoje)etapa=Math.min(INTERVALOS.length-1,Math.max(0,atual.etapa||0));
+      else etapa=nota===1?Math.max(0,atual.etapa||0):Math.min(INTERVALOS.length-1,(atual.etapa||0)+(nota===3?2:1));
+      progress.revisoes[card.licaoId]={etapa,due:Date.now()+INTERVALOS[etapa]*86400000,ultima:Date.now(),ultimoAvancoDia:hoje};
     }
     saveProgress();flashIdx++;flashAberto=false;renderFlashcards();
   }));
