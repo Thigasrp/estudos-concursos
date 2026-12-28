@@ -1358,11 +1358,12 @@ const PORTUGUES = [
             "tipo": "conceito",
             "titulo": "1. Primeiro ache a sílaba forte (tônica)",
             "paragrafos": [
-                  "Toda palavra tem uma sílaba mais forte, a tônica. Se a forte é a última, a palavra é oxítona: ca-FÉ, ja-CA-RÉ. Se é a penúltima, paroxítona: CA-sa; em facilmente, fa-cil-MEN-te, a forte é men. Se é a antepenúltima, proparoxítona: MÉ-di-co, LÂM-pa-da. Regra de ouro: toda proparoxítona é acentuada, sem exceção. Se você identificou proparoxítona e não há acento, a grafia está errada.",
-                  "Nas paroxítonas, cuidado com a regra resumida demais. Não basta dizer que paroxítona terminada em a, e ou o não leva acento: história, série, água, farmácia e lírio levam. Elas terminam em ditongo oral crescente, nas sequências -ia, -ie, -io, -ua, -uo e semelhantes, e paroxítona terminada em ditongo oral é acentuada. O Acordo chama essas palavras de proparoxítonas aparentes, porque, se você pronunciar a sequência final como hiato, his-TÓ-ri-a, sé-ri-e, á-gu-a, a forte cai na antepenúltima sílaba. Para a prova, a posição segura é uma só: história, série e água sempre com acento, sem brigar pela classificação quando a questão só pede a grafia. Se a questão cobrar a classificação, lembre que há gramáticas que as tratam como paroxítonas terminadas em ditongo crescente e o texto do Acordo as trata como proparoxítonas aparentes; o acento não muda em nenhuma das duas leituras."
+                  "Toda palavra tem uma sílaba mais forte, a tônica. Se a forte é a última, a palavra é oxítona: ca-FÉ, ja-ca-RÉ. Se é a penúltima, paroxítona: CA-sa; em facilmente, fa-cil-MEN-te, a forte é men. Se é a antepenúltima, proparoxítona: MÉ-di-co, LÂM-pa-da. Regra de ouro: toda proparoxítona é acentuada, sem exceção. Se você identificou proparoxítona e não há acento, a grafia está errada.",
+                  "Nas paroxítonas, cuidado com a regra resumida demais. Não basta dizer que paroxítona terminada em a, e ou o não leva acento: história, série, água, farmácia e lírio levam. Elas terminam em ditongo oral crescente, nas sequências -ia, -ie, -io, -ua, -uo e semelhantes, e paroxítona terminada em ditongo oral é acentuada. O Acordo chama essas palavras de proparoxítonas aparentes, porque, se você pronunciar a sequência final como hiato, his-TÓ-ri-a, sé-ri-e, á-gu-a, a forte cai na antepenúltima sílaba. Para a prova, a posição segura é uma só: história, série e água sempre com acento, sem brigar pela classificação quando a questão só pede a grafia. Se a questão cobrar a classificação, lembre que há gramáticas que as tratam como paroxítonas terminadas em ditongo crescente e o texto do Acordo as trata como proparoxítonas aparentes; o acento não muda em nenhuma das duas leituras.",
+                  "Atenção: terminar em -ia, -io ou -ua não garante acento. O que decide é onde está a força. Em his-TÓ-ria, SÉ-rie e Á-gua, a sílaba forte vem antes da sequência final, e há acento. Em a-le-GRI-a, pa-da-RI-a, TI-o e LU-a, a força está no próprio i ou u: a palavra é paroxítona terminada em a ou o, com as duas vogais em sílabas separadas, e não leva acento."
             ],
-            "simples": "Ache a sílaba forte, olhe a terminação e só então decida. História, série e água têm acento porque terminam em ditongo crescente, mesmo terminando em a ou e.",
-            "contraexemplo": "Casa, parede e livro são paroxítonas terminadas em a, e e o sem ditongo final, e não levam acento. Já história termina em -ia e leva. A diferença não é a última letra sozinha: é a sequência vocálica final inteira.",
+            "simples": "Ache a sílaba forte, olhe a terminação e só então decida. História, série e água têm acento porque a força vem antes do ditongo crescente final. Alegria e lua não têm, porque a força está no i e no u.",
+            "contraexemplo": "Casa, parede e livro são paroxítonas terminadas em a, e e o sem ditongo final, e não levam acento. Já história leva. E não basta olhar o final -ia: alegria e padaria também terminam assim e não têm acento, porque a força cai no i (a-le-GRI-a). Em história, a força vem antes (his-TÓ-ria).",
             "checagem": {
                   "pergunta": "Qual grafia está certa: farmacia ou farmácia? E parede leva acento?",
                   "resposta": "Farmácia, com acento, porque termina em ditongo crescente -ia. Parede não leva: é paroxítona terminada em e, sem ditongo final."
@@ -1579,6 +1580,11 @@ const PORTUGUES = [
     ],
     fontes: [
       {
+            "titulo": "Planalto — Decreto nº 6.583/2008, que promulga o Acordo Ortográfico de 1990 (Bases VIII a XVII)",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6583.htm",
+            "conferidoEm": "2026-12-28"
+      },
+      {
             "titulo": "ABL — Nota editorial da 5ª edição do VOLP (acentuação, trema e hífen no Acordo de 1990)",
             "url": "https://www.academia.org.br/sites/default/files/conteudo/nota_editorial.pdf",
             "conferidoEm": "2026-12-28"
@@ -1589,10 +1595,10 @@ const PORTUGUES = [
             "conferidoEm": "2026-12-28"
       }
     ],
-    macete: "Proparoxítona sem acento não existe, e história, série e água têm acento pelo ditongo crescente final. Achou a forte na antepenúltima, ou a palavra termina em -ia, -ie, -io, -ua, já sabe que tem acento.",
+    macete: "Proparoxítona sem acento não existe, e história, série e água têm acento pelo ditongo crescente final. Cuidado: isso só vale quando a sílaba forte vem antes do -ia, -ie, -io ou -ua (his-TÓ-ria). Se a força está no próprio i ou u, não há acento: alegria, padaria, lua.",
     pegadinha: "A banca mistura palavra certa com grafia antiga (idéia, vôo, assembléia) e com a regra resumida demais, que faz você tirar o acento de história e série. Desde o Acordo, ditongo aberto em paroxítona e vogais dobradas não têm acento: ideia, voo, assembleia, leem, veem. Mas ditongo crescente final mantém: história, série, água.",
     fechamento: [
-      "Toda proparoxítona é acentuada. História, série e água levam acento pelo ditongo crescente final, mesmo terminando em a ou e.",
+      "Toda proparoxítona é acentuada. História, série e água levam acento porque a força vem antes do ditongo crescente final; alegria, padaria e lua não levam, porque a força está no i ou no u.",
       "Oxítona em a, e, o, em, ens e ditongo aberto: acentua. Paroxítona terminada em l, n, r, x, ps, ã, ão, i, um, us ou ditongo oral: acentua.",
       "Hiato com i ou u sozinho na sílaba: acentua, como saúde e país. Antes de nh ou formando sílaba com l, m, n, r, z: não acentua, como rainha, juiz e ruim.",
       "Depois de ditongo: feiura sem acento, por ser paroxítona; Piauí com acento, por ser oxítona terminada em i.",
@@ -1664,14 +1670,14 @@ const PORTUGUES = [
               "nivel": 1,
               "enunciado": "Assinale a alternativa em que todas as palavras estão acentuadas corretamente:",
               "alternativas": [
-                      "historia, série, água, farmacia",
+                      "historia, série, água",
                       "história, serie, água",
                       "história, série, água",
                       "historia, série, agua",
                       "história, série, agua"
               ],
               "correta": 2,
-              "explicacao": "A) Errada: faltam os acentos de história e farmácia, palavras terminadas em ditongo crescente. B) Errada: série também termina em ditongo crescente e leva acento. C) Certa: história, série e água são acentuadas por terminarem em sequência vocálica pós-tônica do tipo -ia, -ie e -ua. D) Errada: história e água precisam de acento. E) Errada: água precisa de acento, embora história e série estejam certas.",
+              "explicacao": "A) Errada: falta o acento de história, em que a força vem antes do ditongo crescente final. B) Errada: série também termina em ditongo crescente e leva acento. C) Certa: história, série e água são acentuadas por terminarem em sequência vocálica pós-tônica do tipo -ia, -ie e -ua. D) Errada: história e água precisam de acento. E) Errada: água precisa de acento, embora história e série estejam certas.",
               "banca": "Estilo FCC: paroxítonas terminadas em ditongo crescente."
       },
       {
@@ -1686,7 +1692,7 @@ const PORTUGUES = [
                       "raínha, juiz, ruim, Piauí"
               ],
               "correta": 1,
-              "explicacao": "A) Errada: rainha, juiz e ruim não levam acento no i do hiato, pelas exceções da regra. B) Certa: rainha vem antes de nh, juiz e ruim formam sílaba com a consoante seguinte, e saúde tem u tônico sozinho na sílaba. C) Errada: saúde precisa de acento no u do hiato. D) Errada: juiz não leva acento e feiura, paroxítona com i depois de ditongo, também não. E) Errada: rainha não leva acento, embora Piauí esteja certo por ser oxítona terminada em i depois de ditongo.",
+              "explicacao": "A) Errada: rainha, juiz e ruim não levam acento no i do hiato, pelas exceções da regra. B) Certa: rainha vem antes de nh, juiz e ruim formam sílaba com a consoante seguinte, e saúde tem u tônico sozinho na sílaba. C) Errada: saúde precisa de acento no u do hiato. D) Errada: juiz não leva acento e feiura, paroxítona com u depois de ditongo, também não. E) Errada: rainha não leva acento, embora Piauí esteja certo por ser oxítona terminada em i depois de ditongo.",
               "banca": "Estilo Vunesp: hiato com i e u e suas exceções."
       },
       {
@@ -1713,10 +1719,10 @@ const PORTUGUES = [
                       "microondas, antissocial, anti-higiênico, ex-presidente",
                       "micro-ondas, anti-social, anti-higiênico, ex-presidente",
                       "micro-ondas, antissocial, antihigiênico, ex presidente",
-                      "micro-ondas, antissocial, anti-higiênico, expresidente, pré-escolar"
+                      "micro-ondas, antissocial, anti-higiênico, expresidente"
               ],
               "correta": 0,
-              "explicacao": "A) Certa: vogais iguais pedem hífen em micro-ondas, o s dobra sem hífen em antissocial, o h pede hífen em anti-higiênico e ex- sempre leva hífen. B) Errada: micro-ondas leva hífen porque o prefixo termina na mesma vogal que inicia o segundo elemento. C) Errada: depois de prefixo terminado em vogal, o s dobra e o hífen some, como em antissocial. D) Errada: anti-higiênico e ex-presidente levam hífen. E) Errada: ex-presidente leva hífen, embora pré-escolar esteja certo.",
+              "explicacao": "A) Certa: vogais iguais pedem hífen em micro-ondas, o s dobra sem hífen em antissocial, o h pede hífen em anti-higiênico e ex- sempre leva hífen. B) Errada: micro-ondas leva hífen porque o prefixo termina na mesma vogal que inicia o segundo elemento. C) Errada: depois de prefixo terminado em vogal, o s dobra e o hífen some, como em antissocial. D) Errada: anti-higiênico e ex-presidente levam hífen. E) Errada: ex-presidente leva hífen, pois o prefixo ex- nunca se junta à palavra seguinte.",
               "banca": "Estilo Quadrix: hífen com prefixos."
       },
       {
@@ -1726,7 +1732,7 @@ const PORTUGUES = [
               "alternativas": [
                       "bem estar, mal-criado, além-mar, fim-de-semana, girassol",
                       "bem-estar, malcriado, além mar, fim de semana, gira-sol",
-                      "bem-estar, malcriado, além-mar, fim de semana, girassol, recém casado",
+                      "bem-estar, malcriado, além-mar, fim de semana, recém casado",
                       "bem-estar, mal-criado, além-mar, fim-de-semana, para-quedas",
                       "bem-estar, malcriado, além-mar, fim de semana, girassol"
               ],
@@ -1743,7 +1749,7 @@ const PORTUGUES = [
                       "linguiça, tranquilo, cinqüenta, mulleriano",
                       "linguiça, tranquilo, cinquenta, mülleriano",
                       "linguiça, tranqüilo, cinquenta, Müller",
-                      "linguiça, tranquilo, cinquenta, mülleriano, freqüência"
+                      "linguiça, tranquilo, cinquenta, freqüência"
               ],
               "correta": 2,
               "explicacao": "A) Errada: linguiça e tranquilo perderam o trema, como toda palavra portuguesa ou aportuguesada. B) Errada: cinquenta não leva trema e mülleriano, derivado de nome próprio estrangeiro, conserva o sinal. C) Certa: o trema sumiu das palavras portuguesas e só se conserva em nomes próprios estrangeiros e derivados, como Müller e mülleriano. D) Errada: tranquilo não leva trema, embora Müller esteja certo. E) Errada: frequência também perdeu o trema.",
@@ -9846,7 +9852,7 @@ const DESAFIO = {
 ["Texto: 'Embora o relatório reconheça avanços no atendimento, ele adverte que os prazos médios escondem esperas muito superiores nos casos complexos.' A relação estabelecida por 'embora' é de:",["causa, pois os avanços no atendimento provocaram as esperas longas.","concessão, pois reconhecer avanços não impede a advertência feita.","conclusão, pois a advertência decorre diretamente dos avanços citados.","condição, pois só haverá avanço se os prazos médios caírem.","alternância entre os avanços obtidos e as esperas enfrentadas."],1,"A) O texto não afirma que os avanços provocaram as esperas nos casos complexos. B) Certa: embora introduz concessão, pois reconhecer avanços não impede a advertência. C) A advertência não é conclusão decorrente dos avanços, e sim ressalva a eles. D) Não há condição do tipo só haverá avanço se algo acontecer. E) Não há alternância entre duas possibilidades, como ocorreria com ou.","Desafio estilo FCC: valor do conectivo."]],
 "pt-ortografia-acentuacao":[
 ["Assinale a alternativa em que todas as palavras estão grafadas corretamente:",["excessão, previlégio, beneficiente","exceção, privilégio, beneficente","excessão, privilégio, beneficiente","exceção, previlégio, beneficente","exceção, privilégio, beneficiente"],1,"A) Três erros: exceção, privilégio, beneficente. B) Certa. C) 'excessão' e 'beneficiente' erradas. D) 'previlégio' errada. E) 'beneficiente' errada (o correto é beneficente).","Desafio estilo FCC: ortografia de palavras que confundem."],
-["Em 'Ele não pôde comparecer, mas pode enviar o documento amanhã', o acento em 'pôde' serve para:",["marcar a sílaba tônica de uma palavra proparoxítona qualquer.","diferenciar o pretérito (pôde) do presente (pode) do verbo.","indicar hiato com vogal aberta na sílaba tônica da palavra.","regra das oxítonas terminadas em -e.","marcar ditongo aberto em monossílabo tônico terminado em -e."],1,"A) 'Pôde' é paroxítona de duas sílabas (pô-de), não proparoxítona nem monossílabo, portanto o acento não decorre dessa regra. B) Certa: é acento diferencial mantido pelo acordo ortográfico, que distingue o pretérito 'pôde' do presente 'pode'. C) Não há hiato na palavra, logo o acento não serve para indicá-lo. D) 'Pôde' não é oxítona, e oxítonas terminadas em -e são acentuadas, como 'café'; logo, essa regra não explica o acento. E) Não há ditongo aberto na palavra, portanto essa justificativa não se aplica.","Desafio estilo Vunesp: acento diferencial."]],
+["Em 'Ele não pôde comparecer, mas pode enviar o documento amanhã', o acento em 'pôde' serve para:",["marcar a sílaba tônica de uma palavra proparoxítona qualquer.","diferenciar o pretérito (pôde) do presente (pode) do verbo.","indicar hiato com vogal aberta na sílaba tônica da palavra.","cumprir a regra das oxítonas terminadas em -e.","marcar ditongo aberto em monossílabo tônico terminado em -e."],1,"A) 'Pôde' é paroxítona de duas sílabas (pô-de), não proparoxítona nem monossílabo, portanto o acento não decorre dessa regra. B) Certa: é acento diferencial mantido pelo acordo ortográfico, que distingue o pretérito 'pôde' do presente 'pode'. C) Não há hiato na palavra, logo o acento não serve para indicá-lo. D) 'Pôde' não é oxítona, e oxítonas terminadas em -e são acentuadas, como 'café'; logo, essa regra não explica o acento. E) Não há ditongo aberto na palavra, portanto essa justificativa não se aplica.","Desafio estilo Vunesp: acento diferencial."]],
 "pt-crase":[
 ["Assinale a frase correta quanto ao uso da crase:",["Chegamos à uma conclusão após à reunião.","Entreguei o relatório à diretora e à seu assessor.","Refiro-me à decisão tomada ontem, não à de hoje.","O atendimento será das 8h as 12h, de segunda à sexta.","Ele foi à pé até à repartição mais próxima."],2,"A) 'a uma conclusão' sem crase (artigo indefinido) e 'após a reunião' sem crase. B) 'a seu assessor' sem crase (masculino). C) Certa: à decisão (a+ a) e à de hoje (elipse de decisão). D) 'às 12h' com crase e 'a sexta' sem crase. E) 'a pé' sem crase; 'à repartição' estaria certa isolada.","Desafio estilo FCC: crase com elipse e casos proibidos."],
 ["Em 'À medida que o prazo se aproxima, aumenta a procura', a crase ocorre porque:",["'medida' é feminina e toda palavra feminina pede crase.","há fusão da preposição 'a' com o artigo 'a' na locução conjuntiva.","o verbo 'aproxima' exige objeto indireto feminino introduzido por 'a'.","trata-se de hora determinada.","'à medida que' é exceção sem explicação gramatical."],1,"A) Palavra feminina sozinha não gera crase, pois é preciso haver preposição mais artigo. B) Certa: na locução 'à medida que' fundem-se a preposição 'a' e o artigo 'a'. C) O verbo 'aproxima' não rege a expressão inicial da frase. D) Não há indicação de hora determinada no trecho. E) A locução tem explicação gramatical, a fusão de preposição com artigo.","Desafio estilo Quadrix: justificativa da crase."]],
