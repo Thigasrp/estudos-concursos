@@ -9338,14 +9338,16 @@ const DESAFIO = {
 (function aplicarProfessor(){
   const todas=[...PORTUGUES,...MATEMATICA_REFORCO,...MATEMATICA,...INFORMATICA,...ESPECIFICOS_CETESB,...ESPECIFICOS_COREN,...ESPECIFICOS_SERTAOZINHO,...ESPECIFICOS_RECEITA,...RECEITA_APROFUNDAMENTO,...NOVAS_LICOES,...TEXTOS_DENSOS];
   todas.forEach(licao=>{
-    const extra=PROFESSOR_EXTRA[licao.id]||PROFESSOR_POR_MATERIA[licao.materia]||PROFESSOR_POR_MATERIA.especificos;
+    const extra=PROFESSOR_EXTRA[licao.id];
     licao.professorAbertura=licao.id.startsWith("mat-ref-")
       ?"Aula de reforço, sem pressa e sem vergonha de voltar um passo. Vou partir do dia a dia, desenhar a ideia, resolver exemplos comentados e fechar com exercícios em escada, do aquecimento à questão de banca. Travou? Pergunta ao tutor aqui na lição mesmo."
       :"Aqui a matéria é explicada passo a passo, com o que todo mundo mistura e os erros que mais derrubam em prova. Travou, pergunta ao tutor sem sair da lição.";
-    licao.secoes=[...licao.secoes,
-      {titulo:"Comparando o que a banca mistura",paragrafos:[extra[0]]},
-      {titulo:"Erros clássicos de aluno (não seja esse aluno)",paragrafos:[extra[1],"Antes de marcar a alternativa, faça a pergunta do professor: o que exatamente a questão pediu, e qual detalhe a alternativa errada trocou? Se você não sabe dizer onde a errada erra, ainda não sabe a questão — mesmo tendo acertado."]},
-    ];
+    if(extra){
+      licao.secoes=[...licao.secoes,
+        {titulo:"Comparando o que a banca mistura",paragrafos:[extra[0]]},
+        {titulo:"Erros clássicos de aluno (não seja esse aluno)",paragrafos:[extra[1]]},
+      ];
+    }
     licao.minutos=(licao.minutos||25)+10;
     const desafios=DESAFIO[licao.id];
     if(desafios){
