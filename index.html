@@ -505,8 +505,8 @@ body.speech-on .toast{bottom:calc(var(--nav-h) + 92px + max(env(safe-area-inset-
   tr{border-bottom:1px solid var(--line);padding:10px 0}
   tr:last-child{border-bottom:0}
   td{border:0;padding:2px 0}
-  td:nth-child(2)::before{content:"Questões: ";color:var(--muted);font-weight:700}
-  td:nth-child(3)::before{content:"Peso/mínimo: ";color:var(--muted);font-weight:700}
+  td[data-rotulo]::before{content:attr(data-rotulo) ": ";color:var(--muted);font-weight:700}
+  table.table{min-width:0!important}
   .modal-backdrop{place-items:end center;padding:0}
   .modal{border-radius:24px 24px 0 0;max-width:none;padding:24px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .speechbar{left:8px;right:8px}
@@ -11686,7 +11686,7 @@ function renderConcurso(id){
     '<section class="grid two" style="margin-top:16px"><article class="card"><h2 style="font-size:1.35rem">Formato da prova</h2><p>'+esc(c.formato)+'</p><p class="muted">'+esc(c.minimo)+'</p></article>'+
     '<article class="card"><h2 style="font-size:1.35rem">Estilo da banca</h2><p>'+esc(c.estiloBanca)+'</p></article></section>'+
     '<section class="card" style="margin-top:16px"><h2 style="font-size:1.35rem">Distribuição da prova de '+esc(c.cargo)+'</h2><p class="muted small">Formato e distribuição acima são do cargo da trilha completa; os demais cargos seguem o mesmo edital, com específicos e, em alguns casos, etapas próprias — confira a descrição da trilha escolhida e o edital oficial.</p><table><thead><tr><th>Matéria/bloco</th><th>Questões</th><th>Peso/mínimo</th></tr></thead><tbody>'+
-    c.distribuicao.map(d=>'<tr><td><strong>'+esc(d.materia)+'</strong></td><td>'+esc(d.questoes)+'</td><td>'+esc(d.peso)+'</td></tr>').join("")+'</tbody></table></section>'+
+    c.distribuicao.map(d=>'<tr><td><strong>'+esc(d.materia)+'</strong></td><td data-rotulo="Questões">'+esc(d.questoes)+'</td><td data-rotulo="Peso/mínimo">'+esc(d.peso)+'</td></tr>').join("")+'</tbody></table></section>'+
     '<div class="section-head" id="licoesTrilha"><div><h2>Lições da trilha</h2><p>'+lessonsHead+'</p></div></div>'+
     '<div class="filters" role="group" aria-label="Filtrar por matéria">'+materias.map(m=>'<button type="button" data-filter="'+m+'" class="'+(concursoFilter===m?"active":"")+'">'+(m==="todas"?"Todas":esc(MATERIAS[m].nome))+'</button>').join("")+'</div>'+
     lessonsHTML);
@@ -11704,7 +11704,7 @@ function secaoLicaoHTML(sec,i){
   if(sec.contraexemplo)html+='<div class="callout pegadinha"><h3>Contraexemplo: quando não vale</h3><p style="margin-bottom:0">'+esc(sec.contraexemplo)+'</p></div>';
   if(sec.tabela&&sec.tabela.colunas&&sec.tabela.linhas){
     html+='<div style="overflow-x:auto;margin:16px 0"><table><thead><tr>'+sec.tabela.colunas.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'
-      +sec.tabela.linhas.map(l=>'<tr>'+l.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+      +sec.tabela.linhas.map(l=>'<tr>'+l.map((c,j)=>'<td'+(j?' data-rotulo="'+esc(sec.tabela.colunas[j]||"")+'"':'')+'>'+(j?esc(c):'<strong>'+esc(c)+'</strong>')+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
   }
   if(sec.lista)html+='<ul>'+sec.lista.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul>';
   if(sec.checagem)html+='<details class="callout" style="margin:16px 0"><summary style="cursor:pointer;font-weight:700">Checagem rápida: '+esc(sec.checagem.pergunta)+'</summary><p style="margin-bottom:0">'+esc(sec.checagem.resposta)+'</p></details>';
@@ -11884,7 +11884,7 @@ function renderPerformance(){
     '<article class="card"><h2 style="font-size:1.35rem">Por concurso</h2>'+CONCURSOS.map(c=>{const p=concursoProgress(c.id);const t=selectedTrilha(c)||trilhaPadrao(c.id);return '<div class="bar-row"><strong>'+esc(c.nome)+'<br><span class="small muted">'+esc(t.nome)+'</span></strong><div class="progress"><span style="width:'+p.percent+'%"></span></div><span>'+p.percent+'%</span><span class="small muted">'+p.done+'/'+p.total+' lições · prova '+esc(c.dataLabel)+'</span></div>';}).join("")+'</article></section>'+
     '<section class="card" style="margin-top:16px"><h2 style="font-size:1.35rem">Histórico de simulados</h2>'+
       (progress.simulados.length?'<table><thead><tr><th>Data</th><th>Concurso</th><th>Resultado</th><th>Acertos</th><th>Tempo</th></tr></thead><tbody>'+
-        progress.simulados.slice().reverse().map(sim=>'<tr><td>'+esc(fmtDateTime(sim.at))+'</td><td><strong>'+esc(concursoById(sim.concurso).nome)+'</strong>'+(sim.cargoNome?'<br><span class="small muted">'+esc(sim.cargoNome)+'</span>':"")+'</td><td>'+esc(sim.score)+' de '+esc(sim.maxScore)+' pontos</td><td>'+sim.correct+' acertos · '+sim.wrong+' erros · '+sim.blank+' em branco</td><td>'+Math.floor(sim.durationSec/60)+' min</td></tr>').join("")+'</tbody></table>'
+        progress.simulados.slice().reverse().map(sim=>'<tr><td data-rotulo="Data">'+esc(fmtDateTime(sim.at))+'</td><td data-rotulo="Concurso"><strong>'+esc(concursoById(sim.concurso).nome)+'</strong>'+(sim.cargoNome?'<br><span class="small muted">'+esc(sim.cargoNome)+'</span>':"")+'</td><td data-rotulo="Resultado">'+esc(sim.score)+' de '+esc(sim.maxScore)+' pontos</td><td data-rotulo="Acertos">'+sim.correct+' acertos · '+sim.wrong+' erros · '+sim.blank+' em branco</td><td data-rotulo="Tempo">'+Math.floor(sim.durationSec/60)+' min</td></tr>').join("")+'</tbody></table>'
       :'<p class="muted">Nenhum simulado finalizado ainda. Comece por um simulado reduzido para medir a base.</p><button class="btn primary" type="button" data-go-simulado>Fazer simulado</button>')+'</section>'+
     (progress.simulados.length&&progress.simulados[progress.simulados.length-1].diagnostico&&progress.simulados[progress.simulados.length-1].diagnostico.length?
       '<section class="card diag-card" style="margin-top:16px"><h2 style="font-size:1.35rem">Foco do último simulado</h2><p class="muted">Pelo diagnóstico mais recente, estude nesta ordem:</p><ol class="diag-list">'+
@@ -14146,7 +14146,7 @@ function renderComparar(){
   '<button class="btn" id="cfSalvar" type="button">Salvar filtros</button></div>'+
   '<div class="list-card" style="margin-bottom:16px">'+lista.map(c=>'<label class="list-row" style="cursor:pointer"><input type="checkbox" data-comp="'+c.id+'" '+(compSel.has(c.id)?"checked":"")+'><span class="grow"><strong>'+esc3(c.nome)+' · '+esc3(c.cargo)+'</strong><span class="sub" style="display:block">'+esc3(c.salario)+' · prova '+esc3(c.dataLabel)+'</span></span></label>').join("")+'</div>'+
   (sel.length>=2?'<div style="overflow-x:auto"><table class="table" style="min-width:560px"><thead><tr><th>Campo</th>'+sel.map(c=>'<th>'+esc3(c.nome)+'</th>').join("")+'</tr></thead><tbody>'+
-    linhas.map(([rotulo,fn])=>'<tr><th style="text-align:left">'+rotulo+'</th>'+sel.map(c=>'<td>'+fn(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'
+    linhas.map(([rotulo,fn])=>'<tr><th style="text-align:left">'+rotulo+'</th>'+sel.map(c=>'<td data-rotulo="'+esc3(c.nome)+'">'+fn(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'
     :'<div class="list-card"><div class="empty-state">Selecione pelo menos dois concursos para comparar.</div></div>')+
   (compat?'<section class="ov-section"><h2>Compatibilidade entre os selecionados</h2><div class="card"><p style="margin-top:0"><strong>'+compat.pct+'% de disciplinas em comum</strong> entre '+sel.map(c=>esc3(c.nome)).join(" e ")+'.</p>'+
     '<p class="small muted">Em comum: '+esc3(compat.comuns.join(", ")||"nenhuma")+'. Exclusivas: '+esc3(compat.exclusivas.join(", ")||"nenhuma")+'. '+(compat.conflito?"Atenção: há provas no mesmo dia ("+compat.conflito+").":"Sem conflito de data entre eles.")+'</p>'+
