@@ -1,4 +1,6 @@
 # Changelog
+## Revisão das lições antigas — 2026-12-28
+Lidas as questões das lições ainda não aprofundadas. Atualizações de norma: acumulação de cargo de professor (EC 138/2025), licenças da Lei 15.190/2025, SP Águas no lugar do DAEE, padrões de ar da CONAMA 506/2024, prioridade da Lei 10.048/2000, IRPF da Lei 15.270/2025, fim de PIS/Cofins em 2027 e padrão ofício da 3ª edição do Manual. Correções: data de corte da integralidade (31/12/2003), "natureza singular" na inexigibilidade, conceito de estoque mínimo. 4 questões novas (568). Cache v35.
 ## Segunda leva de lições aprofundadas — 2026-12-28
 Regência e colocação, Pontuação, Regra de três, Raciocínio lógico e Excel reescritas no formato aprofundado. Direito Tributário dividido: alicerces e uma lição nova de Direito Previdenciário (rec-previdenciario). Total: 104 lições e 564 questões. Correções: gabarito de regência com "Informei-lhe de que" (alternativa reescrita), anistia retirada da lista de extinção do crédito (é exclusão, CTN art. 175) e novidades da LC 236/2026. Cache v34.
 ## Lições mais profundas e página de lição nova — 2026-12-28
