@@ -1,4 +1,6 @@
 # Changelog
+## Leis de Sertãozinho e específicas dos demais cargos — 2026-12-28
+Duas lições novas feitas a partir do texto das leis: LC 366/2025 (previdência municipal) e Estatuto dos Servidores (LC 320/2016) com a Lei 7.356/2024. As 28 lições resumidas dos outros cargos (CETESB, Coren-SP, Câmara de Sertãozinho, Receita e Técnico do SERTPREV) passaram ao formato aprofundado. 128 questões novas; total de 106 lições e 806 questões. Alíquotas, transição e pensão do SERTPREV confirmadas na lei. Cache v37.
 ## Específicas da CETESB, do Coren e do SERTPREV aprofundadas — 2026-12-28
 20 lições de conhecimentos específicos no formato aprofundado, com 110 questões novas (678), fontes e 3 exemplos cada. SERTPREV atualizado com a LC municipal 366/2025, as Emendas 136/2025 e 140/2026 e a Resolução CMN 5.272/2025. Defeito corrigido: o quadro "Exemplo resolvido" aparecia vazio em 36 lições resumidas. Parágrafos longos passam a ser divididos em blocos ao abrir a lição. Correções de texto: atalhos de localizar e substituir do Word, sanções e critérios de julgamento da Lei 13.303, presentes no código de ética do Cofen. Cache v36.
 ## Revisão das lições antigas — 2026-12-28
