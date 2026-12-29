@@ -1,4 +1,6 @@
 # Changelog
+## Específicas da CETESB, do Coren e do SERTPREV aprofundadas — 2026-12-28
+20 lições de conhecimentos específicos no formato aprofundado, com 110 questões novas (678), fontes e 3 exemplos cada. SERTPREV atualizado com a LC municipal 366/2025, as Emendas 136/2025 e 140/2026 e a Resolução CMN 5.272/2025. Defeito corrigido: o quadro "Exemplo resolvido" aparecia vazio em 36 lições resumidas. Parágrafos longos passam a ser divididos em blocos ao abrir a lição. Correções de texto: atalhos de localizar e substituir do Word, sanções e critérios de julgamento da Lei 13.303, presentes no código de ética do Cofen. Cache v36.
 ## Revisão das lições antigas — 2026-12-28
 Lidas as questões das lições ainda não aprofundadas. Atualizações de norma: acumulação de cargo de professor (EC 138/2025), licenças da Lei 15.190/2025, SP Águas no lugar do DAEE, padrões de ar da CONAMA 506/2024, prioridade da Lei 10.048/2000, IRPF da Lei 15.270/2025, fim de PIS/Cofins em 2027 e padrão ofício da 3ª edição do Manual. Correções: data de corte da integralidade (31/12/2003), "natureza singular" na inexigibilidade, conceito de estoque mínimo. 4 questões novas (568). Cache v35.
 ## Segunda leva de lições aprofundadas — 2026-12-28

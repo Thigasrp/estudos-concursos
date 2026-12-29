@@ -5,3 +5,4 @@
 - Auditoria conceitual das 104 lições (inclui as 9 novas do SERTPREV; conferir legislação municipal nos textos oficiais) em andamento contínuo.
 - Alerta do GitHub no index.html: é a chave web do Firebase, pública por projeto. Conferir no Google Cloud se ela está restrita às APIs do Firebase (sem Generative Language API) e revisar as regras do Firestore; depois, fechar o alerta.
 - Aprofundar as demais lições no formato novo (conceito, linguagem simples, contraexemplo, checagem, 3 exemplos e fontes).
+- SERTPREV: conferir no Diário Oficial de Sertãozinho o texto integral da LC 320/2016, da Lei 7.356/2024 e a pontuação da regra de transição da LC 366/2025 (textos não acessíveis durante a revisão; a lição avisa o aluno).
