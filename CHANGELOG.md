@@ -1,4 +1,6 @@
 # Changelog
+## Todas as lições no formato aprofundado — 2026-12-28
+As 45 lições que faltavam (Português, Matemática e reforço, Informática, Câmara de Sertãozinho e Receita) passaram ao formato com resumo simples, contraexemplo, checagem, tabelas, 3 exemplos e fontes. LC 366/2025 de Sertãozinho lida até o último artigo: seção nova sobre reajuste e paridade, abono de permanência, 13º, prova de vida e prazo de revisão. Processo administrativo fiscal atualizado: impugnação e recurso voluntário em 20 dias úteis (LC 227/2026). 168 questões novas; total de 106 lições e 974 questões. Cache v38.
 ## Leis de Sertãozinho e específicas dos demais cargos — 2026-12-28
 Duas lições novas feitas a partir do texto das leis: LC 366/2025 (previdência municipal) e Estatuto dos Servidores (LC 320/2016) com a Lei 7.356/2024. As 28 lições resumidas dos outros cargos (CETESB, Coren-SP, Câmara de Sertãozinho, Receita e Técnico do SERTPREV) passaram ao formato aprofundado. 128 questões novas; total de 106 lições e 806 questões. Alíquotas, transição e pensão do SERTPREV confirmadas na lei. Cache v37.
 ## Específicas da CETESB, do Coren e do SERTPREV aprofundadas — 2026-12-28
