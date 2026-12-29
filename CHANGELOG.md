@@ -1,4 +1,6 @@
 # Changelog
+## Raio-X das bancas e lição de IA — 2026-12-29
+Cada concurso ganhou o quadro "O que caiu em provas anteriores", com assunto, quantidade, link para a lição, dicas e fontes (Quadrix 2026, Avança SP 2025, Vunesp Sertãozinho 2025, FGV 2023 e contagem da FCC). Lição nova: IA na prova, com tipos de aprendizado, técnicas de prompt, RAG, Copilot e riscos. 31 questões novas nos assuntos encontrados; total de 107 lições e 1005 questões. Guia da rodada semanal em ROTINA.md. Cache v39.
 ## Todas as lições no formato aprofundado — 2026-12-28
 As 45 lições que faltavam (Português, Matemática e reforço, Informática, Câmara de Sertãozinho e Receita) passaram ao formato com resumo simples, contraexemplo, checagem, tabelas, 3 exemplos e fontes. LC 366/2025 de Sertãozinho lida até o último artigo: seção nova sobre reajuste e paridade, abono de permanência, 13º, prova de vida e prazo de revisão. Processo administrativo fiscal atualizado: impugnação e recurso voluntário em 20 dias úteis (LC 227/2026). 168 questões novas; total de 106 lições e 974 questões. Cache v38.
 ## Leis de Sertãozinho e específicas dos demais cargos — 2026-12-28

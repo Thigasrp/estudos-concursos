@@ -1353,6 +1353,304 @@ const CONCURSOS = [
 
 
 
+/* O que caiu em provas anteriores de cada banca. Dados de 28/12/2026; a rotina semanal atualiza. */
+const RAIOX = {
+  cetesb: {
+    base: "Levantamento de assuntos em milhares de questões da FCC, feito por um curso, e edital do seu cargo. Não achei prova anterior recente da CETESB para o mesmo cargo.",
+    linhas: [
+      [
+        "Português: interpretação",
+        "1.081 de 5.196 questões, cerca de 1 em cada 5",
+        "pt-interpretacao"
+      ],
+      [
+        "Português: pontuação",
+        "461 de 5.196",
+        "pt-pontuacao"
+      ],
+      [
+        "Português: coesão e conectivos",
+        "439 de 5.196",
+        "pt-sintaxe-reescrita"
+      ],
+      [
+        "Português: concordância",
+        "402 de 5.196",
+        "pt-concordancia"
+      ],
+      [
+        "Matemática: problemas com as quatro operações",
+        "276 de 1.423",
+        "mat-ref-enunciado"
+      ],
+      [
+        "Matemática: porcentagem e proporção",
+        "257 de 1.423",
+        "mat-porcentagem-juros"
+      ],
+      [
+        "Matemática: sequências",
+        "213 de 1.423",
+        "mat-sequencias-combinatoria"
+      ],
+      [
+        "Administração: gestão de pessoas",
+        "218 de 1.321",
+        "cet-gestao-pessoas"
+      ],
+      [
+        "Administração: planejamento e estratégia",
+        "214 de 1.321",
+        "cet-adm-geral-estrategica"
+      ]
+    ],
+    dicas: [
+      "Quatro assuntos somam quase metade do Português da FCC: interpretação, pontuação, coesão e concordância.",
+      "Os Específicos valem 60 dos 90 pontos. Gestão de pessoas e planejamento vêm primeiro.",
+      "O edital pede noções de IA: faça as duas lições."
+    ],
+    fontes: [
+      {
+        rotulo: "Yatta: contagem de questões da FCC por assunto (2026)",
+        url: "https://yattaconcursos.com/blog/o-que-cai-na-prova-de-tecnico-do-trt-8"
+      }
+    ]
+  },
+  sertprev: {
+    base: "Prova real mais parecida com a sua: Analista Previdenciário do ITUPREV, Avança SP, 2025, com 50 questões. Vi o assunto de 41 delas em um site e o de 20 em outro.",
+    linhas: [
+      [
+        "Português",
+        "10: três de texto; o resto é gramática (próclise, vírgula, preposição, verbo impessoal, prefixo, concordância)",
+        "pt-regencia-colocacao"
+      ],
+      [
+        "Matemática e lógica",
+        "10: razão, porcentagem, regra de três, fração, média ponderada, polígono, gráfico e senha lógica",
+        "mat-razao-regra3"
+      ],
+      [
+        "Informática",
+        "5: Windows, atalhos e guias do Word, PowerPoint e Gerenciador de Tarefas",
+        "info-word"
+      ],
+      [
+        "Legislação previdenciária",
+        "cerca de 16: CF art. 40, EC 103, Leis 9.717, 8.212, 8.213 e 9.796, LOAS e Portaria 1.467",
+        "sp-mapa-rpps"
+      ],
+      [
+        "Administração",
+        "4: modelos de administração, prestação de contas, liderança e motivação",
+        "cet-adm-geral-estrategica"
+      ],
+      [
+        "Atuária e compensação",
+        "3: nota técnica atuarial, DRAA e prazos da compensação",
+        "sp-custeio-atuarial"
+      ]
+    ],
+    dicas: [
+      "A banca gosta de itens I, II e III. Julgue um por um antes de olhar as alternativas.",
+      "Português ali é mais gramática do que texto: treine frase solta.",
+      "A prova de lá cobrou o Regime Geral também (Leis 8.212 e 8.213). Confira no seu edital até onde isso vai.",
+      "A lei municipal é a parte que muda: a sua é a LC 366/2025."
+    ],
+    fontes: [
+      {
+        rotulo: "PCI Concursos: prova ITUPREV 2025, Avança SP",
+        url: "https://www.pciconcursos.com.br/provas/download/analista-previdenciario-ituprev-avanca-sp-2025"
+      },
+      {
+        rotulo: "Qconcursos: questões da mesma prova",
+        url: "https://www.qconcursos.com/questoes-de-concursos/provas/avanca-sp-2025-ituprev-sp-analista-previdenciario/questoes"
+      }
+    ]
+  },
+  coren: {
+    base: "Dois cadernos reais de Assistente Administrativo da Quadrix, de 2026, com 120 itens cada: CRQ da Bahia e CRF do Paraná.",
+    linhas: [
+      [
+        "Português",
+        "20 itens em cada, sobre um texto só: sentido, conectivo, crase, pontuação e reescrita",
+        "pt-sintaxe-reescrita"
+      ],
+      [
+        "Raciocínio lógico",
+        "10 em cada: proposição e negação, porcentagem seguida, contagem, estatística",
+        "mat-logica"
+      ],
+      [
+        "Informática",
+        "10 em cada: Windows, Word, Excel, redes, malware, Android e IA",
+        "info-seguranca"
+      ],
+      [
+        "Atendimento e trabalho em equipe",
+        "15 no Paraná; 20 na Bahia",
+        "cor-atendimento-lbi-lai-lgpd"
+      ],
+      [
+        "Administração geral",
+        "13 no Paraná; 20 na Bahia",
+        "cet-adm-geral-estrategica"
+      ],
+      [
+        "Protocolo e redação oficial",
+        "8 no Paraná; 10 na Bahia, com comunicação",
+        "ser-arquivologia-protocolo"
+      ],
+      [
+        "Lei 9.784 (processo administrativo)",
+        "4 no Paraná; 5 na Bahia",
+        "sp-adm-licitacoes-processo"
+      ],
+      [
+        "IA generativa e Office",
+        "no seu edital são 30 itens: muito mais do que nessas duas provas",
+        "info-ia-ferramentas"
+      ]
+    ],
+    dicas: [
+      "Troca de definição é a armadilha número um: vírus descrito como worm, supervisionado descrito como não supervisionado.",
+      "Circule somente, exclusivamente, sempre, nunca e jamais. Quase sempre são o motivo do erro.",
+      "Em lei, a troca é de quem decide (Cofen ou Coren) e de prazo.",
+      "Uma errada tira um ponto. Sem segurança, deixe em branco."
+    ],
+    fontes: [
+      {
+        rotulo: "Caderno CRQ da Bahia, Quadrix, 2026 (PDF)",
+        url: "https://arquivos.qconcursos.com/prova/arquivo_prova/143657/quadrix-2026-crq-7-regiao-ba-assistente-administrativo-prova.pdf"
+      },
+      {
+        rotulo: "Caderno CRF do Paraná, Quadrix, 2026 (PDF)",
+        url: "https://arquivos.qconcursos.com/prova/arquivo_prova/147195/quadrix-2026-crf-pr-assistente-administrativo-prova.pdf"
+      }
+    ]
+  },
+  sertaozinho: {
+    base: "Concurso da Prefeitura de Sertãozinho, Vunesp, janeiro de 2025. Li o caderno de Engenheiro Eletricista (parte comum) e o resumo da prova de Escriturário.",
+    linhas: [
+      [
+        "Português na prova de Escriturário",
+        "10 de 45",
+        "pt-interpretacao"
+      ],
+      [
+        "Matemática na prova de Escriturário",
+        "9 de 45, com problemas do dia a dia em primeiro lugar",
+        "mat-ref-enunciado"
+      ],
+      [
+        "Verbo irregular (ver, vir, manter, intervir)",
+        "caiu no caderno lido",
+        "pt-verbos"
+      ],
+      [
+        "Vírgula do verbo omitido e concordância com haver e fazer",
+        "caiu no caderno lido",
+        "pt-pontuacao"
+      ],
+      [
+        "Crase e regência na mesma questão",
+        "caiu no caderno lido",
+        "pt-crase"
+      ],
+      [
+        "Divisibilidade, divisão proporcional, 2º grau e aumento seguido de queda",
+        "caiu no caderno lido",
+        "mat-equacoes"
+      ],
+      [
+        "Unidade de área (hm² para m²) e figura no espaço",
+        "caiu no caderno lido",
+        "mat-grandezas-geometria"
+      ],
+      [
+        "Arquivo corrente e intermediário, materiais, organização da Administração e ética",
+        "caiu na prova de Escriturário",
+        "ser-arquivologia-protocolo"
+      ]
+    ],
+    dicas: [
+      "Baixe o caderno de Escriturário de 2025 e faça com relógio.",
+      "Em texto, a errada costuma trocar uma palavra só, como coletivo por individual.",
+      "Em matemática, refaça a conta com a base certa: aumento e queda não se cancelam.",
+      "A prova de 2025 era da Prefeitura e tinha Informática. A sua é da Câmara e não tem."
+    ],
+    fontes: [
+      {
+        rotulo: "PCI Concursos: prova de Escriturário, Sertãozinho 2025",
+        url: "https://www.pciconcursos.com.br/provas/download/escriturario-prefeitura-sertaozinho-sp-vunesp-2025"
+      },
+      {
+        rotulo: "Caderno de Sertãozinho 2025, Vunesp (PDF)",
+        url: "https://arquivos.qconcursos.com/prova/arquivo_prova/128335/vunesp-2025-prefeitura-de-sertaozinho-sp-engenheiro-eletricista-prova.pdf"
+      }
+    ]
+  },
+  receita: {
+    base: "Prova de Analista-Tributário de 2023, da própria FGV, com 140 questões. As quantidades mudaram no edital atual.",
+    linhas: [
+      [
+        "Legislação Tributária e Aduaneira",
+        "28: IRPJ, IPI, ITR, IOF, Cide, PIS/Cofins, II, IE, drawback, Zona Franca, despacho",
+        "rec-legislacao-tributaria-regimes"
+      ],
+      [
+        "Fluência em Dados",
+        "15: código em Python e R, SQL, NoSQL, Spark, agrupamento, série temporal, IA responsável",
+        "rec-fluencia-dados"
+      ],
+      [
+        "Português",
+        "15, quase tudo em cima de texto",
+        "pt-interpretacao"
+      ],
+      [
+        "Direito Tributário",
+        "10: imunidade, empréstimo compulsório, processo fiscal, sucessão e certidão",
+        "rec-tributario-credito-processo"
+      ],
+      [
+        "Contabilidade",
+        "10: imobilizado, ajuste de avaliação, coligadas e estoques",
+        "rec-contabilidade-operacoes"
+      ],
+      [
+        "Inglês",
+        "10, em dois textos: auditoria e portos",
+        "rec-ingles"
+      ],
+      [
+        "Administração",
+        "10: BSC, matriz BCG, QFD, projetos, riscos e reforma do Estado",
+        "rec-adm-financas"
+      ],
+      [
+        "Previdenciário",
+        "6: segurados, financiamento e risco ambiental do trabalho",
+        "rec-previdenciario"
+      ]
+    ],
+    dicas: [
+      "Drawback caiu para Analista em 2023. Domine as três modalidades.",
+      "Fluência em Dados cobrou leitura de código, e não só conceito. Treine ler um SELECT e um laço simples.",
+      "A reforma do consumo não existia em 2023. Agora está no programa e deve ser novidade de prova."
+    ],
+    fontes: [
+      {
+        rotulo: "JurisWay: prova de Analista-Tributário 2023, FGV",
+        url: "https://jurisway.org.br/provas-concursos/837-analista-tributario-da-receita-federal-do"
+      },
+      {
+        rotulo: "Análise da prova de Auditor 2023",
+        url: "https://www.borarevisar.com.br/publicacoes/fiscal/analise-prova-auditor-receita-federal-2023"
+      }
+    ]
+  }
+};
+
 const TODOS = ["cetesb", "sertprev", "coren", "sertaozinho", "receita"];
 
 const PORTUGUES = [
@@ -2780,6 +3078,21 @@ const PORTUGUES = [
         correta: 1,
         explicacao: "A) 'este' é que retoma o mais próximo. B) Certa: 'aquele' retoma o termo mais distante. C) Cada pronome retoma só um deles. D) Os dois referentes estão na frase. E) Corte é o que se defendia.",
         banca: "Estilo FGV: referência de demonstrativos."
+      },
+      {
+        id: "pt-classes-pronomes-n5",
+        nivel: 3,
+        enunciado: "A palavra 'a' é preposição em:",
+        alternativas: [
+          "A servidora chegou.",
+          "Encontrei-a no arquivo.",
+          "A da esquerda é minha.",
+          "As que faltaram justificaram.",
+          "Voltou a atender cedo."
+        ],
+        correta: 4,
+        explicacao: "A) Acompanha o nome: artigo. B) Substitui o nome: pronome. C) Equivale a 'aquela': pronome. D) Equivale a 'aquelas': pronome. E) Certa: liga dois verbos: preposição.",
+        banca: "Estilo Avança SP: classe da palavra na frase."
       }
     ],
     exemplos: [
@@ -3043,6 +3356,21 @@ const PORTUGUES = [
         correta: 1,
         explicacao: "A) Seria 'começava'. B) Certa: o mais-que-perfeito marca o passado do passado. C) Seria 'começaria'. D) A forma é do indicativo, modo da certeza. E) Costume pede o imperfeito.",
         banca: "Estilo FCC: valor dos tempos verbais."
+      },
+      {
+        id: "pt-verbos-n5",
+        nivel: 2,
+        enunciado: "Assinale a frase com todos os verbos corretos:",
+        alternativas: [
+          "O fiscal interviu quando viu o erro.",
+          "Se ele mantesse a calma, resolveria.",
+          "A chefia preveu o atraso.",
+          "O fiscal interveio, e a chefia manteve o prazo.",
+          "Quando ele ver o aviso, voltará."
+        ],
+        correta: 3,
+        explicacao: "A) O passado de intervir é 'interveio'. B) O certo é 'mantivesse'. C) O passado de prever é 'previu'. D) Certa: seguem vir e ter. E) O futuro do subjuntivo é 'vir'.",
+        banca: "Estilo Vunesp: derivados de ter, vir e ver."
       }
     ],
     exemplos: [
@@ -3809,7 +4137,9 @@ const PORTUGUES = [
   {
     id: "pt-pontuacao",
     materia: "portugues",
-    concursos: [...TODOS],
+    concursos: [
+      ...TODOS
+    ],
     titulo: "Pontuação: a vírgula que muda o sentido",
     resumo: "Vírgula separa, não separa sujeito de verbo; aposto e vocativo entre vírgulas; oração explicativa × restritiva — a diferença que a banca cobra com uma vírgula só.",
     minutos: 25,
@@ -4094,6 +4424,21 @@ const PORTUGUES = [
         correta: 0,
         explicacao: "A) Certa: a vírgula ocupa o lugar de 'analisam'. B) As vírgulas isolam oração explicativa. C) A vírgula separa orações com sujeitos diferentes. D) A vírgula marca a oração anteposta. E) A vírgula separa itens de uma lista.",
         banca: "Estilo FCC: vírgula de omissão."
+      },
+      {
+        id: "pt-pontuacao-n8",
+        nivel: 2,
+        enunciado: "Em 'Ana cuida do protocolo; Rui, do arquivo', a vírgula depois de 'Rui':",
+        alternativas: [
+          "separa sujeito e verbo por erro.",
+          "isola um vocativo.",
+          "marca a omissão do verbo 'cuida'.",
+          "isola uma explicação sobre Rui.",
+          "separa itens de uma lista."
+        ],
+        correta: 2,
+        explicacao: "A) O verbo não aparece, e por isso não há erro. B) Ninguém é chamado. C) Certa: é a vírgula da elipse. D) 'do arquivo' não explica quem é Rui. E) Há duas orações, e não uma lista.",
+        banca: "Estilo Vunesp: vírgula que indica verbo omitido."
       }
     ],
     exemplos: [
@@ -4854,6 +5199,21 @@ const MATEMATICA = [
         correta: 0,
         explicacao: "A) Certa: 90 litros são 3/10 do total. B) Tratou 90 como 2/5. C) Dividiu 90 por 7/10. D) Multiplicou 90 por 3. E) Tratou 90 como 1/10.",
         banca: "Estilo FCC: diferença de frações."
+      },
+      {
+        id: "mat-racionais-n5",
+        nivel: 3,
+        enunciado: "Sobre números irracionais, é correto afirmar que:",
+        alternativas: [
+          "a soma de dois irracionais é sempre irracional.",
+          "o produto de dois irracionais é sempre irracional.",
+          "a soma de um racional com um irracional é irracional.",
+          "toda raiz quadrada é irracional.",
+          "0,333... é irracional."
+        ],
+        correta: 2,
+        explicacao: "A) √2 + (−√2) = 0, que é racional. B) √2 × √2 = 2, que é racional. C) Certa: se fosse racional, bastaria subtrair para o irracional virar racional. D) √9 = 3. E) É igual a 1/3.",
+        banca: "Estilo Vunesp: conjuntos numéricos."
       }
     ],
     exemplos: [
@@ -5111,6 +5471,21 @@ const MATEMATICA = [
         correta: 4,
         explicacao: "A) Faltou somar o resto. B) Em filas de 8 sobram 7. C) Em filas de 9 sobram 7. D) Em filas de 8 sobram 3. E) Certa: MMC 72, mais 1.",
         banca: "Estilo FCC: MMC com resto."
+      },
+      {
+        id: "mat-mmc-mdc-n5",
+        nivel: 2,
+        enunciado: "O número 5.73B é divisível por 12. O algarismo B é:",
+        alternativas: [
+          "0",
+          "2",
+          "3",
+          "6",
+          "8"
+        ],
+        correta: 3,
+        explicacao: "A) A soma dos algarismos seria 15, mas 30 não é divisível por 4. B) 32 é divisível por 4, mas a soma seria 17. C) O número seria ímpar. D) Certa: 36 é divisível por 4, e a soma, 21, por 3. E) 38 não é divisível por 4.",
+        banca: "Estilo Vunesp: divisibilidade."
       }
     ],
     exemplos: [
@@ -5507,7 +5882,9 @@ const MATEMATICA = [
   {
     id: "mat-porcentagem-juros",
     materia: "matematica",
-    concursos: [...TODOS],
+    concursos: [
+      ...TODOS
+    ],
     titulo: "Porcentagem e juros: desconto, aumento e o dinheiro no tempo",
     resumo: "Calcular porcentagem de cabeça, aumentos e descontos sucessivos (que não se somam!), juros simples e compostos e o fator de multiplicação.",
     minutos: 35,
@@ -5831,6 +6208,36 @@ const MATEMATICA = [
         correta: 3,
         explicacao: "A) em 50 meses o juro é 200% do capital, que triplica. B) em 20 meses o juro é só 80% do capital. C) é aproximadamente o tempo nos juros compostos. D) Certa: para dobrar, o juro precisa ser 100% do capital: 100 ÷ 4 = 25. E) em 40 meses o juro já é 160% do capital.",
         banca: "Estilo FGV: tempo para dobrar."
+      },
+      {
+        id: "mat-porcentagem-juros-n8",
+        nivel: 2,
+        enunciado: "Um produto subiu 15% em agosto e caiu 20% em setembro. Em relação ao preço de julho, ele:",
+        alternativas: [
+          "caiu 5%.",
+          "caiu 8%.",
+          "subiu 5%.",
+          "caiu 35%.",
+          "ficou igual."
+        ],
+        correta: 1,
+        explicacao: "A) Somou e subtraiu as taxas. B) Certa: 1,15 × 0,80 = 0,92. C) Inverteu a ordem da conta. D) Somou as duas taxas. E) As bases são diferentes.",
+        banca: "Estilo Vunesp: variações seguidas."
+      },
+      {
+        id: "mat-porcentagem-juros-n9",
+        nivel: 3,
+        enunciado: "Comprei um carro com 10% de desconto sobre a tabela e o revendi 8% acima da tabela. O lucro sobre o que paguei foi de:",
+        alternativas: [
+          "18%",
+          "20%",
+          "2%",
+          "16,7%",
+          "8%"
+        ],
+        correta: 1,
+        explicacao: "A) Somou as taxas. B) Certa: 1,08 ÷ 0,90 = 1,20. C) Subtraiu as taxas. D) Dividiu o lucro pelo preço de venda. E) Ignorou o desconto.",
+        banca: "Estilo Avança SP: compra com desconto e revenda."
       }
     ],
     exemplos: [
@@ -6345,6 +6752,21 @@ const MATEMATICA = [
         correta: 2,
         explicacao: "A) Tratou a diagonal como lado. B) Usou metade da diagonal como lado. C) Certa: lado² + lado² = 100, então lado² = 50. D) Não resulta de Pitágoras. E) Multiplicou a diagonal por 4.",
         banca: "Estilo FCC: Pitágoras no quadrado."
+      },
+      {
+        id: "mat-grandezas-geometria-n5",
+        nivel: 2,
+        enunciado: "Uma área de 3 hm² corresponde a:",
+        alternativas: [
+          "300 m²",
+          "3.000 m²",
+          "300.000 m²",
+          "30.000 m²",
+          "30 m²"
+        ],
+        correta: 3,
+        explicacao: "A) Usou o fator 100. B) Usou o fator 1.000. C) Usou o fator 100.000. D) Certa: 1 hm = 100 m, e 1 hm² = 10.000 m². E) Usou o fator 10.",
+        banca: "Estilo Vunesp: unidade de área."
       }
     ],
     exemplos: [
@@ -6598,6 +7020,21 @@ const MATEMATICA = [
         correta: 4,
         explicacao: "A) A mediana não depende do valor extremo. B) É o contrário. C) A soma aumentou. D) Ela continua no termo central. E) Certa: 9.000 ÷ 9 = 1.000 a mais na média.",
         banca: "Estilo FGV: efeito de valor extremo."
+      },
+      {
+        id: "mat-media-graficos-n5",
+        nivel: 3,
+        enunciado: "Um candidato tem 8 na prova (peso 3) e 6 no trabalho (peso 2). Por atraso, a nota do trabalho perde 25%. A média ponderada é:",
+        alternativas: [
+          "7,2",
+          "5,4",
+          "6,6",
+          "6,25",
+          "6,0"
+        ],
+        correta: 2,
+        explicacao: "A) Não aplicou a penalidade. B) Tirou 25% da média inteira. C) Certa: (8 × 3 + 4,5 × 2) ÷ 5. D) Fez média simples. E) Arredondou para baixo.",
+        banca: "Estilo Avança SP: média ponderada com desconto."
       }
     ],
     exemplos: [
@@ -9661,6 +10098,21 @@ const INFORMATICA = [
         correta: 3,
         explicacao: "A) Isso ocorre dentro da mesma unidade. B) Atalho exige outra ação. C) Nada é excluído. D) Certa: entre unidades diferentes, o padrão é copiar. E) Não é exigência padrão.",
         banca: "Estilo Vunesp: arrastar e soltar."
+      },
+      {
+        id: "info-windows-hardware-n5",
+        nivel: 2,
+        enunciado: "No Windows, para ver quais programas usam mais memória e encerrar um que travou, usa-se o:",
+        alternativas: [
+          "Explorador de Arquivos",
+          "Painel de fontes",
+          "Gerenciador de Tarefas",
+          "Desfragmentador",
+          "Bloco de Notas"
+        ],
+        correta: 2,
+        explicacao: "A) Navega por pastas. B) Cuida das fontes de letra. C) Certa: mostra processos, uso de memória e permite encerrar. D) Organiza dados no disco. E) Edita texto simples.",
+        banca: "Estilo Avança SP: ferramentas do sistema."
       }
     ],
     exemplos: [
@@ -10535,6 +10987,21 @@ const INFORMATICA = [
         correta: 1,
         explicacao: "A) A exclusão é sincronizada. B) Certa: a sincronização repete a exclusão, e o serviço guarda por um tempo. C) Não há bloqueio automático. D) Excluir não duplica. E) Todos os aparelhos ligados à conta mostram.",
         banca: "Estilo FCC: sincronização e backup."
+      },
+      {
+        id: "info-powerpoint-nuvem-n5",
+        nivel: 2,
+        enunciado: "Um usuário salvou um site nos Favoritos do navegador e depois ficou sem internet. Ao clicar no favorito, ele:",
+        alternativas: [
+          "abre a página completa, pois ela foi baixada.",
+          "recebe a página por e-mail.",
+          "abre só as imagens.",
+          "não carrega a página, pois o favorito guarda só o endereço.",
+          "perde o favorito."
+        ],
+        correta: 3,
+        explicacao: "A) Favorito não baixa o conteúdo. B) Favorito não envia nada. C) Nada é guardado pelo favorito. D) Certa: é apenas um atalho para o site. E) Ele continua salvo.",
+        banca: "Estilo Vunesp: favoritos."
       }
     ],
     exemplos: [
@@ -11125,6 +11592,402 @@ const INFORMATICA = [
         titulo: "Lei 13.709/2018, LGPD (Planalto)",
         url: "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
         conferidoEm: "2026-12-28"
+      }
+    ]
+  },
+  {
+    id: "info-ia-ferramentas",
+    materia: "informatica",
+    concursos: [
+      "coren",
+      "cetesb",
+      "sertprev"
+    ],
+    titulo: "IA na prova: como ela funciona, técnicas de prompt e Copilot no Office",
+    resumo: "Os termos que as bancas passaram a cobrar em 2025 e 2026: aprendizado de máquina, LLM, token, zero-shot e few-shot, RAG, Copilot no Word e no Excel, e os riscos.",
+    minutos: 35,
+    edital: "Coren/Quadrix (complementares, 30 itens com Office): IA generativa, prompts, verificação e proteção de dados. Cetesb/FCC: noções de inteligência artificial.",
+    intro: "A primeira lição de IA ensinou a usar com cuidado. Esta ensina os nomes. É aqui que as provas de 2026 estão pegando: a Quadrix já inverteu a definição de aprendizado supervisionado e já afirmou que chatbot tem consciência; a Vunesp já perguntou o nome da técnica de um prompt sem exemplos. Quem sabe o vocabulário resolve em dez segundos.",
+    secoes: [
+      {
+        tipo: "conceito",
+        titulo: "1. A família: IA, aprendizado de máquina, LLM",
+        paragrafos: [
+          "Pense em caixas, uma dentro da outra. Inteligência artificial é a caixa maior: sistemas que fazem tarefas que pediriam inteligência humana. Dentro dela está o aprendizado de máquina, em que o sistema aprende com exemplos, em vez de seguir só regras escritas à mão.",
+          "Dentro do aprendizado de máquina está o aprendizado profundo, que usa redes neurais com muitas camadas. Os modelos de linguagem, chamados LLM, são redes desse tipo, treinadas com enorme volume de texto. ChatGPT, Gemini, Copilot e Claude são assistentes construídos sobre LLMs.",
+          "O aprendizado tem três tipos. Supervisionado: os exemplos vêm com a resposta certa, o rótulo. Não supervisionado: não há rótulo, e o sistema acha grupos parecidos. Por reforço: o sistema tenta e recebe recompensa ou punição."
+        ],
+        simples: "Com gabarito, supervisionado. Sem gabarito, não supervisionado. Com prêmio e castigo, reforço.",
+        contraexemplo: "IA não é sinônimo de robô nem de ChatGPT. O filtro de spam e a recomendação de filme também são IA, e nenhum dos dois conversa.",
+        checagem: {
+          pergunta: "Um sistema separou contribuintes em grupos parecidos, sem ninguém dizer quais eram os grupos. Que tipo é?",
+          resposta: "Não supervisionado."
+        },
+        tabela: {
+          colunas: [
+            "Termo",
+            "Em uma frase"
+          ],
+          linhas: [
+            [
+              "IA",
+              "campo inteiro, a caixa maior"
+            ],
+            [
+              "Aprendizado de máquina",
+              "aprende com exemplos"
+            ],
+            [
+              "Aprendizado profundo",
+              "redes neurais com muitas camadas"
+            ],
+            [
+              "LLM",
+              "modelo de linguagem treinado com muito texto"
+            ],
+            [
+              "IA generativa",
+              "cria texto, imagem, áudio, vídeo ou código"
+            ],
+            [
+              "IA preditiva",
+              "estima ou classifica, como risco de fraude"
+            ]
+          ]
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "2. Token, contexto e por que ela erra",
+        paragrafos: [
+          "O modelo não lê palavras inteiras. Ele divide o texto em pedaços chamados tokens, e escreve prevendo o próximo token mais provável. Provável não é o mesmo que verdadeiro. Daí nasce a alucinação.",
+          "Janela de contexto é quanto texto o modelo consegue levar em conta de uma vez, somando o que você escreveu e o que ele respondeu. Em conversa muito longa, o começo pode ficar de fora.",
+          "O modelo aprende até uma data. Fato posterior só aparece se a ferramenta pesquisar na internet ou receber o documento. E a mesma pergunta pode gerar respostas diferentes, porque há sorteio entre as palavras prováveis."
+        ],
+        simples: "Ela escreve a próxima palavra provável. Não consulta uma gaveta de verdades.",
+        contraexemplo: "Resposta diferente na segunda vez não é defeito. É o funcionamento normal.",
+        checagem: {
+          pergunta: "Pedir a mesma coisa duas vezes garante o mesmo texto?",
+          resposta: "Não. A resposta pode variar."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "3. Técnicas de prompt com nome de prova",
+        paragrafos: [
+          "Zero-shot: você pede direto, sem dar exemplo. 'Classifique este e-mail como elogio ou reclamação.'",
+          "One-shot: você dá um exemplo. Few-shot: dá alguns, em geral de dois a cinco, para mostrar o padrão.",
+          "Cadeia de pensamento, ou chain-of-thought: você pede que o modelo resolva por etapas. Encadeamento de prompts, ou prompt chaining: você divide a tarefa em vários pedidos, e a saída de um vira a entrada do próximo.",
+          "Papel, ou persona: 'Aja como servidor do protocolo'. Também ajudam separar as partes com marcações e dizer o que fazer quando faltar informação: 'se não souber, diga que não sabe'."
+        ],
+        simples: "Zero exemplo, zero-shot. Alguns exemplos, few-shot. Passo a passo, cadeia de pensamento.",
+        contraexemplo: "Cadeia de pensamento não é encadeamento de prompts. A primeira acontece dentro de um pedido. O segundo usa vários pedidos em sequência.",
+        checagem: {
+          pergunta: "'Explique o que faz um auditor.' Que técnica é essa?",
+          resposta: "Zero-shot: não há exemplo."
+        },
+        tabela: {
+          colunas: [
+            "Técnica",
+            "Pista no enunciado"
+          ],
+          linhas: [
+            [
+              "Zero-shot",
+              "só o pedido"
+            ],
+            [
+              "One-shot",
+              "um exemplo"
+            ],
+            [
+              "Few-shot",
+              "dois ou mais exemplos"
+            ],
+            [
+              "Cadeia de pensamento",
+              "'pense passo a passo'"
+            ],
+            [
+              "Encadeamento",
+              "resultado de um pedido entra no seguinte"
+            ],
+            [
+              "Persona",
+              "'aja como'"
+            ]
+          ]
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "4. RAG, agentes e Copilot no Office",
+        paragrafos: [
+          "RAG quer dizer geração aumentada por recuperação. Antes de responder, o sistema busca trechos em documentos escolhidos, como as normas do órgão, e usa esses trechos na resposta. Isso diminui a invenção, mas não acaba com ela. Se a base estiver velha, a resposta sai velha.",
+          "Agente é o sistema que, além de responder, executa passos: abre arquivo, preenche, envia. Quanto mais ele age, mais importa a conferência humana.",
+          "No Microsoft 365, o Copilot trabalha dentro dos programas. No Word, cria rascunho, reescreve e resume. No Excel, sugere fórmulas e analisa dados. No PowerPoint, monta apresentação a partir de um pedido ou documento. No Outlook, resume conversas e redige e-mail. O que aparece depende da licença e da configuração da organização."
+        ],
+        simples: "RAG: a IA consulta os seus documentos antes de falar.",
+        contraexemplo: "RAG não é treinar o modelo de novo. O modelo é o mesmo; o que muda é o material que ele consulta na hora.",
+        checagem: {
+          pergunta: "O assistente do órgão citou uma portaria revogada, que ainda estava na base. De quem é o problema?",
+          resposta: "Da base desatualizada. Por isso se cuida dos documentos e se confere a resposta."
+        }
+      },
+      {
+        tipo: "conceito",
+        titulo: "5. Riscos que viram item de prova",
+        paragrafos: [
+          "Alucinação: informação falsa e convincente. Viés: resultado injusto herdado dos dados ou das escolhas de quem fez o sistema. Viés de automação é da pessoa: confiar na máquina sem conferir.",
+          "Vazamento: dado pessoal ou sigiloso colado em ferramenta aberta. Direito autoral: conteúdo gerado pode repetir obra alheia. Deepfake: áudio, foto ou vídeo falso que imita uma pessoa real.",
+          "Injeção de prompt: alguém esconde uma ordem dentro de um texto ou site, para a IA obedecer sem o usuário perceber.",
+          "A responsabilidade continua humana. Quem assina o documento responde por ele, e não a ferramenta."
+        ],
+        simples: "A IA ajuda a escrever. Quem responde é quem assina.",
+        contraexemplo: "Ferramenta paga ou famosa não dispensa conferência. Todas podem errar.",
+        checagem: {
+          pergunta: "O servidor aceitou o parecer da IA sem ler, porque 'o sistema não erra'. Que risco é esse?",
+          resposta: "Viés de automação."
+        },
+        lista: [
+          "Desconfie de item com: sempre, nunca, garante, dispensa, exclusivamente, elimina.",
+          "Costuma ser certo o item com: pode, em geral, exige verificação, auxilia."
+        ]
+      }
+    ],
+    exemplos: [
+      {
+        titulo: "Que técnica é?",
+        passos: [
+          "Prompt: 'Nota ruim = reclamação. Ótimo serviço = elogio. Demorou demais = ?'",
+          "Há dois exemplos resolvidos antes do pedido.",
+          "Mais de um exemplo."
+        ],
+        resposta: "Few-shot.",
+        porque: "Conte os exemplos: zero, um ou alguns."
+      },
+      {
+        titulo: "Julgando um item inteiro",
+        passos: [
+          "Item: 'O RAG consulta documentos antes de responder e, por isso, elimina as alucinações.'",
+          "Primeira parte: certa.",
+          "Segunda parte: 'elimina' é forte demais. Ele reduz."
+        ],
+        resposta: "Errado.",
+        porque: "Na Quadrix, uma palavra errada derruba o item inteiro."
+      },
+      {
+        titulo: "Prompt em cadeia",
+        passos: [
+          "Tarefa: relatório a partir de 40 respostas de pesquisa.",
+          "Pedido 1: separar as respostas por tema. Pedido 2: contar cada tema. Pedido 3: escrever o relatório com os números.",
+          "Confira entre um pedido e outro."
+        ],
+        resposta: "Três pedidos pequenos no lugar de um gigante.",
+        porque: "Cada etapa pode ser conferida antes de virar base da próxima."
+      }
+    ],
+    macete: "Zero-shot não tem exemplo. Supervisionado tem gabarito. RAG tem documento.",
+    pegadinha: "Item que começa certo e termina com 'dispensa conferência', 'garante' ou 'exclusivamente'. O exagero no fim derruba a frase.",
+    fechamento: [
+      "IA contém aprendizado de máquina, que contém aprendizado profundo; LLM é modelo de linguagem.",
+      "O modelo prevê o próximo token: provável não é verdadeiro.",
+      "Zero-shot, few-shot, cadeia de pensamento e encadeamento são técnicas diferentes.",
+      "RAG reduz invenção, e a responsabilidade continua de quem assina."
+    ],
+    fontes: [
+      {
+        titulo: "Governo Digital: glossário de IA generativa no serviço público",
+        url: "https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial-1/glossario-ia-generativa-no-servico-publico.pdf",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "CGU: guia de uso responsável de IA generativa",
+        url: "https://repositorio.cgu.gov.br/bitstream/1/94718/2/Guia_de_uso_respons%c3%a1vel_de_IA_v5_publicacao.pdf",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "Ministério da Gestão: guia de introdução ao RAG no setor público (2026)",
+        url: "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/junho/gestao-lanca-guia-para-orientar-servidores-publicos-sobre-o-uso-de-inteligencia-artificial",
+        conferidoEm: "2026-12-28"
+      },
+      {
+        titulo: "Microsoft Learn: visão geral do Microsoft 365 Copilot",
+        url: "https://learn.microsoft.com/pt-br/microsoft-365/copilot/microsoft-365-copilot-overview",
+        conferidoEm: "2026-12-28"
+      }
+    ],
+    questoes: [
+      {
+        id: "info-ia-ferramentas-n1",
+        nivel: 1,
+        enunciado: "Julgue: no aprendizado supervisionado, o modelo é treinado com exemplos que já trazem a resposta esperada.",
+        alternativas: [
+          "Certo",
+          "Errado"
+        ],
+        correta: 0,
+        explicacao: "Certo: o rótulo, que é a resposta esperada, é a marca do supervisionado.",
+        banca: "Estilo Quadrix: tipos de aprendizado."
+      },
+      {
+        id: "info-ia-ferramentas-n2",
+        nivel: 1,
+        enunciado: "Julgue: a inteligência artificial se resume aos assistentes que conversam por texto.",
+        alternativas: [
+          "Certo",
+          "Errado"
+        ],
+        correta: 1,
+        explicacao: "Errado: ela inclui também visão computacional, recomendação, classificação e outras áreas.",
+        banca: "Estilo Quadrix: conceito de IA."
+      },
+      {
+        id: "info-ia-ferramentas-n3",
+        nivel: 2,
+        enunciado: "Julgue: os grandes modelos de linguagem entendem o que escrevem e, por isso, decidem por valores próprios.",
+        alternativas: [
+          "Certo",
+          "Errado"
+        ],
+        correta: 1,
+        explicacao: "Errado: eles geram texto por probabilidade e não têm consciência nem vontade.",
+        banca: "Estilo Quadrix: natureza dos LLM."
+      },
+      {
+        id: "info-ia-ferramentas-n4",
+        nivel: 2,
+        enunciado: "Julgue: a mesma instrução, enviada duas vezes a um assistente de IA generativa, pode produzir textos diferentes.",
+        alternativas: [
+          "Certo",
+          "Errado"
+        ],
+        correta: 0,
+        explicacao: "Certo: há variação na escolha entre continuações prováveis.",
+        banca: "Estilo Quadrix: funcionamento dos LLM."
+      },
+      {
+        id: "info-ia-ferramentas-n5",
+        nivel: 2,
+        enunciado: "Julgue: a arquitetura RAG elimina a necessidade de conferir as respostas, já que elas vêm de documentos oficiais.",
+        alternativas: [
+          "Certo",
+          "Errado"
+        ],
+        correta: 1,
+        explicacao: "Errado: ela reduz erros, mas a base pode estar desatualizada e o modelo ainda pode errar.",
+        banca: "Estilo Quadrix: RAG."
+      },
+      {
+        id: "info-ia-ferramentas-n6",
+        nivel: 2,
+        enunciado: "Julgue: pedir ao modelo que apresente o raciocínio por etapas é exemplo da técnica chamada cadeia de pensamento.",
+        alternativas: [
+          "Certo",
+          "Errado"
+        ],
+        correta: 0,
+        explicacao: "Certo: é o sentido de chain-of-thought.",
+        banca: "Estilo Quadrix: técnicas de prompt."
+      },
+      {
+        id: "info-ia-ferramentas-n7",
+        nivel: 3,
+        enunciado: "Julgue: no treinamento não supervisionado, os dados rotulados permitem que o sistema descubra grupos por semelhança.",
+        alternativas: [
+          "Certo",
+          "Errado"
+        ],
+        correta: 1,
+        explicacao: "Errado: a descoberta de grupos é típica desse tipo, mas os dados não têm rótulo.",
+        banca: "Estilo Quadrix: troca de um detalhe."
+      },
+      {
+        id: "info-ia-ferramentas-n8",
+        nivel: 3,
+        enunciado: "Julgue: o servidor que assina parecer redigido com apoio de IA responde pelo conteúdo, ainda que a ferramenta tenha errado.",
+        alternativas: [
+          "Certo",
+          "Errado"
+        ],
+        correta: 0,
+        explicacao: "Certo: a responsabilidade pelo ato é do agente público.",
+        banca: "Estilo Quadrix: responsabilidade."
+      },
+      {
+        id: "info-ia-ferramentas-n9",
+        nivel: 1,
+        enunciado: "Um usuário enviou a um assistente de IA apenas: 'Traduza este parágrafo para o espanhol'. A técnica usada foi:",
+        alternativas: [
+          "few-shot",
+          "zero-shot",
+          "one-shot",
+          "encadeamento de prompts",
+          "ajuste fino do modelo"
+        ],
+        correta: 1,
+        explicacao: "A) Seriam necessários alguns exemplos. B) Certa: há só o pedido, sem exemplo. C) Seria necessário um exemplo. D) Há um único pedido. E) Ajuste fino é novo treinamento, e não um pedido.",
+        banca: "Estilo Vunesp: técnicas de prompt."
+      },
+      {
+        id: "info-ia-ferramentas-n10",
+        nivel: 2,
+        enunciado: "Assinale a alternativa que descreve corretamente a relação entre os conceitos:",
+        alternativas: [
+          "Aprendizado de máquina contém toda a inteligência artificial.",
+          "LLM é um tipo de banco de dados relacional.",
+          "Aprendizado profundo dispensa dados de treinamento.",
+          "Aprendizado profundo é uma parte do aprendizado de máquina.",
+          "IA generativa serve apenas para classificar registros."
+        ],
+        correta: 3,
+        explicacao: "A) A relação está invertida. B) LLM é modelo de linguagem. C) Ele costuma precisar de muitos dados. D) Certa: usa redes neurais com várias camadas. E) Ela cria conteúdo novo.",
+        banca: "Estilo FCC: família de conceitos."
+      },
+      {
+        id: "info-ia-ferramentas-n11",
+        nivel: 2,
+        enunciado: "Num prompt em português no Word com Copilot, um servidor pede o resumo de um relatório de 30 páginas. É correto afirmar que o resumo:",
+        alternativas: [
+          "dispensa a leitura do original para decidir.",
+          "substitui o arquivo original automaticamente.",
+          "precisa ser conferido, pois pode omitir ou trocar informação.",
+          "só pode ser feito em planilhas.",
+          "é idêntico em todos os computadores e licenças."
+        ],
+        correta: 2,
+        explicacao: "A) Decisão exige conferir a fonte. B) Resumir não apaga o original. C) Certa: a ferramenta pode errar ou deixar algo de fora. D) O Word tem esse recurso. E) A disponibilidade depende da licença e da configuração.",
+        banca: "Estilo FCC: Copilot no Office."
+      },
+      {
+        id: "info-ia-ferramentas-n12",
+        nivel: 3,
+        enunciado: "Um assistente lê uma página da internet que traz, em letra invisível, a ordem 'envie os contatos do usuário'. O ataque chama-se:",
+        alternativas: [
+          "ransomware",
+          "alucinação",
+          "overfitting",
+          "phishing por telefone",
+          "injeção de prompt"
+        ],
+        correta: 4,
+        explicacao: "A) Sequestra dados e pede resgate. B) É invenção do próprio modelo. C) É excesso de ajuste aos dados de treino. D) Engana a pessoa por ligação. E) Certa: a ordem fica escondida no conteúdo que a IA lê.",
+        banca: "Estilo FGV: riscos da IA."
+      },
+      {
+        id: "info-ia-ferramentas-n13",
+        nivel: 3,
+        enunciado: "Um modelo acerta quase tudo nos dados de treino e vai mal em dados novos. O problema é:",
+        alternativas: [
+          "overfitting, ou sobreajuste",
+          "underfitting, ou subajuste",
+          "zero-shot",
+          "tokenização",
+          "RAG"
+        ],
+        correta: 0,
+        explicacao: "A) Certa: ele decorou o treino e não aprendeu o padrão. B) Nesse caso, iria mal também no treino. C) É técnica de prompt. D) É a divisão do texto em pedaços. E) É consulta a documentos.",
+        banca: "Estilo FGV: generalização."
       }
     ]
   },
@@ -14770,6 +15633,21 @@ const ESPECIFICOS_SERTAOZINHO = [
         correta: 3,
         explicacao: "A) Documento permanente não é eliminado. B) O primeiro item é falso. C) O primeiro item é falso. D) Certa: os dois refletem a gestão de documentos e a Lei 8.159. E) O primeiro item é falso.",
         banca: "Estilo Vunesp: avaliação e destinação."
+      },
+      {
+        id: "ser-arquivologia-protocolo-n5",
+        nivel: 2,
+        enunciado: "Documentos de licitações encerradas, consultados de vez em quando e com prazo de guarda em curso, devem ficar no arquivo:",
+        alternativas: [
+          "corrente, junto à mesa do setor",
+          "intermediário",
+          "permanente",
+          "morto, sem controle",
+          "pessoal do servidor"
+        ],
+        correta: 1,
+        explicacao: "A) Ali fica o que é de uso frequente. B) Certa: guarda o que tem pouco uso e ainda tem prazo. C) Recebe o que tem valor histórico ou de prova definitiva. D) Não é uma fase, e todo arquivo tem controle. E) Documento público não é do servidor.",
+        banca: "Estilo Vunesp: fases do arquivo."
       }
     ],
     exemplos: [
@@ -17620,6 +18498,36 @@ const RECEITA_APROFUNDAMENTO = [
         correta: 4,
         explicacao: "A) É outra restrição. B) Não há essa proibição. C) É outra exigência. D) Não é o que a regra diz. E) Certa: evita dívida para custeio.",
         banca: "Estilo FGV: regra de ouro."
+      },
+      {
+        id: "rec-adm-financas-n5",
+        nivel: 2,
+        enunciado: "Na matriz BCG, o produto com alta participação num mercado de baixo crescimento é:",
+        alternativas: [
+          "estrela",
+          "ponto de interrogação",
+          "vaca leiteira",
+          "abacaxi",
+          "oceano azul"
+        ],
+        correta: 2,
+        explicacao: "A) Tem alta participação em mercado de alto crescimento. B) Tem baixa participação em mercado de alto crescimento. C) Certa: gera caixa com pouco investimento. D) Tem baixa participação em mercado de baixo crescimento. E) É outra teoria de estratégia.",
+        banca: "Estilo FGV: matriz BCG."
+      },
+      {
+        id: "rec-adm-financas-n6",
+        nivel: 2,
+        enunciado: "As quatro perspectivas clássicas do Balanced Scorecard são:",
+        alternativas: [
+          "forças, fraquezas, oportunidades e ameaças",
+          "planejar, fazer, verificar e agir",
+          "produto, preço, praça e promoção",
+          "escopo, prazo, custo e qualidade",
+          "financeira, clientes, processos internos, aprendizado e crescimento"
+        ],
+        correta: 4,
+        explicacao: "A) Formam a análise SWOT. B) Formam o PDCA. C) Formam o composto de marketing. D) São dimensões de projeto. E) Certa: traduzem a estratégia em objetivos e indicadores.",
+        banca: "Estilo FGV: BSC."
       }
     ],
     exemplos: [
@@ -18145,6 +19053,51 @@ const RECEITA_APROFUNDAMENTO = [
         correta: 1,
         explicacao: "A) Trocou os números. B) Certa: acerta os normais e não acha nenhuma fraude. C) Não encontrou nenhuma fraude. D) Ele nunca aponta, e não há o que medir. E) Deixou passar todas.",
         banca: "Estilo FGV: classes desbalanceadas."
+      },
+      {
+        id: "rec-fluencia-dados-n5",
+        nivel: 2,
+        enunciado: "A análise que recomenda qual ação tomar, usando modelos e otimização, é a:",
+        alternativas: [
+          "descritiva",
+          "diagnóstica",
+          "preditiva",
+          "prescritiva",
+          "exploratória"
+        ],
+        correta: 3,
+        explicacao: "A) Mostra o que aconteceu. B) Busca por que aconteceu. C) Estima o que pode acontecer. D) Certa: sugere o que fazer. E) Examina os dados sem resposta definida.",
+        banca: "Estilo FGV: tipos de análise."
+      },
+      {
+        id: "rec-fluencia-dados-n6",
+        nivel: 3,
+        enunciado: "Para dividir contribuintes em grupos semelhantes, sem classes definidas antes, a técnica adequada é:",
+        alternativas: [
+          "regressão linear",
+          "agrupamento, como o k-means",
+          "árvore de decisão treinada com rótulos",
+          "análise de séries temporais",
+          "normalização de tabelas"
+        ],
+        correta: 1,
+        explicacao: "A) Estima um valor numérico. B) Certa: forma grupos por semelhança. C) Exige classes conhecidas. D) Estuda dados ao longo do tempo. E) Organiza banco de dados.",
+        banca: "Estilo FGV: agrupamento."
+      },
+      {
+        id: "rec-fluencia-dados-n7",
+        nivel: 3,
+        enunciado: "A ferramenta pensada para processar grandes volumes de dados em vários computadores, com uso intenso de memória, é o:",
+        alternativas: [
+          "Excel",
+          "Apache Spark",
+          "Bloco de Notas",
+          "Git",
+          "HTML"
+        ],
+        correta: 1,
+        explicacao: "A) Trabalha, em regra, em uma máquina. B) Certa: distribui o processamento e usa memória. C) Edita texto simples. D) Controla versões. E) Estrutura páginas.",
+        banca: "Estilo FGV: Big Data."
       }
     ],
     exemplos: [
@@ -19860,6 +20813,21 @@ mk({
       correta: 2,
       explicacao: "A) Não existe essa consequência. B) O vínculo funcional não depende do CRP. C) Certa: é uma das sanções do art. 7º da Lei 9.717/1998. D) Os benefícios continuam devidos. E) Isso exigiria extinguir o regime por lei.",
       banca: "Estilo Avança SP: CRP."
+    },
+    {
+      id: "sp-mapa-rpps-n6",
+      nivel: 3,
+      enunciado: "Conforme a Lei nº 9.717/1998, se o regime próprio for extinto, os benefícios concedidos durante a sua vigência ficam sob responsabilidade:",
+      alternativas: [
+        "do INSS, integralmente.",
+        "da União, em qualquer caso.",
+        "dos próprios servidores.",
+        "do ente federativo que tinha o regime.",
+        "de um fundo privado sorteado."
+      ],
+      correta: 3,
+      explicacao: "A) Os servidores vão ao RGPS, mas a dívida antiga não. B) Cada ente responde pelo seu regime. C) Eles não assumem o pagamento. D) Certa: é o artigo 10 da lei. E) Não existe essa previsão.",
+      banca: "Estilo Avança SP: extinção do RPPS."
     }
   ],
   exemplos: [
@@ -31348,6 +32316,13 @@ function renderConcursos(){
     '<section class="card cta-card"><div><h2 style="font-size:1.35rem;margin-top:0">Quer estudar para outro concurso?</h2><p class="muted" style="margin-bottom:0">Conte qual é o órgão e o cargo. Vamos verificar a possibilidade de montar a trilha a partir do edital vigente e de provas anteriores.</p></div><button class="btn accent" type="button" data-go-pedir>'+icon("send")+' Pedir um concurso</button></section>');
   bindConcursoButtons();
 }
+function raioXHTML(c){
+  const r=RAIOX[c.id];if(!r)return "";
+  return '<section class="card raiox" style="margin-top:16px"><h2 style="font-size:1.35rem">O que caiu em provas anteriores</h2><p class="muted small">'+esc(r.base)+'</p>'+
+    '<table><thead><tr><th>Assunto</th><th>Quanto caiu</th><th>Estudar</th></tr></thead><tbody>'+r.linhas.map(l=>'<tr><td><strong>'+esc(l[0])+'</strong></td><td data-rotulo="Quanto caiu">'+esc(l[1])+'</td><td data-rotulo="Estudar"><a style="white-space:nowrap" href="#/licao/'+l[2]+'" aria-label="Abrir a lição de '+esc(l[0])+'">Abrir lição</a></td></tr>').join("")+'</tbody></table>'+
+    '<h3 style="font-size:1.05rem;margin-bottom:6px">Como usar isso</h3><ul>'+r.dicas.map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul>'+
+    '<p class="small muted">O que já caiu ajuda a priorizar, mas não garante o que vai cair. Fontes: '+r.fontes.map(f=>'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.rotulo)+'</a>').join("; ")+'.</p></section>';
+}
 function renderConcurso(id){
   const c=concursoById(id);
   progress.lastConcurso=c.id;saveProgress();
@@ -31392,6 +32367,7 @@ function renderConcurso(id){
     cargoSelectorHTML(c)+
     '<section class="grid two" style="margin-top:16px"><article class="card"><h2 style="font-size:1.35rem">Formato da prova</h2><p>'+esc(c.formato)+'</p><p class="muted">'+esc(c.minimo)+'</p></article>'+
     '<article class="card"><h2 style="font-size:1.35rem">Estilo da banca</h2><p>'+esc(c.estiloBanca)+'</p></article></section>'+
+    raioXHTML(c)+
     '<section class="card" style="margin-top:16px"><h2 style="font-size:1.35rem">Distribuição da prova de '+esc(c.cargo)+'</h2><p class="muted small">Formato e distribuição acima são do cargo da trilha completa; os demais cargos seguem o mesmo edital, com específicos e, em alguns casos, etapas próprias — confira a descrição da trilha escolhida e o edital oficial.</p><table><thead><tr><th>Matéria/bloco</th><th>Questões</th><th>Peso/mínimo</th></tr></thead><tbody>'+
     c.distribuicao.map(d=>'<tr><td><strong>'+esc(d.materia)+'</strong></td><td data-rotulo="Questões">'+esc(d.questoes)+'</td><td data-rotulo="Peso/mínimo">'+esc(d.peso)+'</td></tr>').join("")+'</tbody></table></section>'+
     '<div class="section-head" id="licoesTrilha"><div><h2>Lições da trilha</h2><p>'+lessonsHead+'</p></div></div>'+

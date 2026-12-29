@@ -31,7 +31,7 @@ Editais com trilha hoje:
 | Câmara Municipal de Sertãozinho/SP | Vunesp | 5 cargos |
 | Receita Federal (Analista-Tributário e Auditor-Fiscal) | FGV | 2 cargos |
 
-São **31 trilhas selecionáveis, 106 lições e 974 exercícios**, cobrindo Português, Matemática/Raciocínio Lógico, Informática e Conhecimentos Específicos de cada cargo. As trilhas dos cargos principais são completas; as dos demais cargos são introdutórias nos conhecimentos específicos e vão sendo aprofundadas com o tempo.
+São **31 trilhas selecionáveis, 107 lições e 1005 exercícios**, cobrindo Português, Matemática/Raciocínio Lógico, Informática e Conhecimentos Específicos de cada cargo. As trilhas dos cargos principais são completas; as dos demais cargos são introdutórias nos conhecimentos específicos e vão sendo aprofundadas com o tempo.
 
 Novos concursos entram sob demanda, pelo sistema de pedidos explicado abaixo — qualidade antes de quantidade.
 
